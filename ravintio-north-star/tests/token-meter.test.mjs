@@ -88,6 +88,15 @@ function project(t, { log, transcripts = {} }) {
 
 const meter = (cwd, args) => runScript(SCRIPT, args, { cwd });
 
+// A refusal exits 2 with no stdout and exactly one stderr line that starts with the script name.
+function assertRefusal(r) {
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.equal(r.stdout, "");
+  const lines = r.stderr.split("\n").filter(Boolean);
+  assert.equal(lines.length, 1, r.stderr);
+  assert.match(lines[0], /^token-meter:/);
+}
+
 // The phase split: P0 and P1 each keep their own responses, and the total adds them.
 const SPLIT_LOG = buildLog([
   ["P0: Discovery", "2026-12-06T10:00:00Z", "2026-12-06T10:10:00Z"],
@@ -160,11 +169,7 @@ test("req-001-token-meter: AC-3 an empty transcript folder gives zero in every r
   const missing = project(t, { log: SPLIT_LOG, transcripts: SPLIT_TRANSCRIPTS });
   const gone = join(missing.dir, "no-such-build-log.md");
   const bad = meter(missing.dir, [gone, "--transcripts", missing.transcripts, "--json"]);
-  assert.equal(bad.status, 2, bad.stdout + bad.stderr);
-  assert.equal(bad.stdout, "");
-  const lines = bad.stderr.split("\n").filter(Boolean);
-  assert.equal(lines.length, 1, bad.stderr);
-  assert.match(lines[0], /^token-meter:/);
+  assertRefusal(bad);
 });
 
 test("req-001-token-meter: the default output is a markdown table that ends with a Total row and holds no message text", (t) => {
@@ -193,19 +198,11 @@ test("req-001-token-meter: a missing transcript folder exits 2 with one stderr l
   const p = project(t, { log: SPLIT_LOG });
   const gone = join(p.dir, "no-such-transcripts");
   const r = meter(p.dir, [p.log, "--transcripts", gone]);
-  assert.equal(r.status, 2, r.stdout + r.stderr);
-  assert.equal(r.stdout, "");
-  const lines = r.stderr.split("\n").filter(Boolean);
-  assert.equal(lines.length, 1, r.stderr);
-  assert.match(lines[0], /^token-meter:/);
+  assertRefusal(r);
 });
 
 test("req-001-token-meter: --transcripts with no value exits 2", (t) => {
   const p = project(t, { log: SPLIT_LOG, transcripts: SPLIT_TRANSCRIPTS });
   const r = meter(p.dir, [p.log, "--transcripts"]);
-  assert.equal(r.status, 2, r.stdout + r.stderr);
-  assert.equal(r.stdout, "");
-  const lines = r.stderr.split("\n").filter(Boolean);
-  assert.equal(lines.length, 1, r.stderr);
-  assert.match(lines[0], /^token-meter:/);
+  assertRefusal(r);
 });
