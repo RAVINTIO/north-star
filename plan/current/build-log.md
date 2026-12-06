@@ -41,3 +41,4 @@ Track: light. Reason: one new pack script with its test and docs. No new compone
 P0 exchange (behaviour): Q: What does the meter do? / A: `token-meter.mjs` reads every transcript of a run, main sessions and subagents, and prints input tokens per build-log phase and in total. It splits uncached, cache-read, and cache-write tokens and counts each API response once by `message.id`. Source: roadmap row 1, ADR-0035, transcript format in discovery.md.
 P0 exchange (acceptance): Q: How is it checked? / A: node:test cases run on fixture transcripts with known sums. They cover the phase split, subagents, and duplicate message ids. They also cover entries outside the run and exit 2 on a missing build log. Source: pack standards (node:test, exit codes as in other scripts).
 P0 exchange (version): Q: What bump? / A: Minor, 0.1.0 to 0.2.0. A new script, no breaking change. Source: product.yml and p0-start-version-bump.
+Design confirmed: agent (2026-12-06T23:51:52Z)
