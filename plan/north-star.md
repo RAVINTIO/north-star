@@ -9,15 +9,17 @@ speed: "standard"
 
 ## Goal
 
-{{What the product should do at the end, in a few sentences.}}
+Reduce the input tokens of a run.
+
+Measure a baseline first with a very small run, such as a one-line text change. Count the input tokens from the session transcript, including cache reads and cache writes. Measure the same small run again after each change, and compare it with the baseline.
 
 ## Limits
 
-{{What the agent must not do: a stack to avoid, a cost cap, data that stays out, an area it must not touch. Write "None" if there are none.}}
+None.
 
 ## Quality bar
 
-{{What "done" means for each feature: tests, docs, accessibility, performance. Write "Pack defaults" to keep the pack standards.}}
+Pack defaults.
 
 ## Status
 
