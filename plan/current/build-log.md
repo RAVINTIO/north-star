@@ -35,3 +35,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+Baseline: started 2026-12-06T23:50:15Z, output in the session scratchpad (`baseline.txt`). Result: 163 tests, 163 pass, 0 fail. `baseline-failures.mjs record` exited 2 because the spec reporter prints `ℹ tests 163`, not `# tests`. The agent wrote `baseline-failures.md` by hand.
+Backlog pickup: no entries. Skills inbox: empty. Repo instructions: none (`ravintio-overrides/instructions/` absent).
+Track: light. Reason: one new pack script with its test and docs. No new component, no schema change.
