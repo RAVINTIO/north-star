@@ -43,3 +43,18 @@ P0 exchange (acceptance): Q: How is it checked? / A: node:test cases run on fixt
 P0 exchange (version): Q: What bump? / A: Minor, 0.1.0 to 0.2.0. A new script, no breaking change. Source: product.yml and p0-start-version-bump.
 Design confirmed: agent (2026-12-06T23:51:52Z)
 - Complete: P0 (2026-12-06T23:52:03Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T23:52:07Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
