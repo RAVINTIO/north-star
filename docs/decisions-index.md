@@ -41,6 +41,7 @@
 | [ADR-0033](adr/0033-run-scripts.md) | Start and archive each run from pack scripts | accepted |
 | [ADR-0034](adr/0034-park-dry-run.md) | Park dry run | accepted |
 | [ADR-0035](adr/0035-token-roadmap.md) | Three-feature roadmap to cut run input tokens | accepted |
+| [ADR-0036](adr/0036-token-meter-count.md) | Count each response once and place it by build-log phase | proposed |
 
 ## Status key
 
