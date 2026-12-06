@@ -59,13 +59,14 @@ flowchart LR
 | `ravintio-north-star/tests/token-meter.test.mjs` | new | U1 |
 | `ravintio-north-star/docs/token-meter.md` | new | U2 |
 | `ravintio-north-star/component.yml` | 15113a4 | U2 |
+| `docs/decisions-index.md` | 15113a4 | U2 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `ravintio-north-star/scripts/token-meter.mjs`, `ravintio-north-star/tests/token-meter.test.mjs` | 1 | The docs describe the finished script | none |
-| U2 (living docs) | U1 | `ravintio-north-star/docs/token-meter.md`, `ravintio-north-star/component.yml` | 2 | It documents the output of U1 | none |
+| U2 (living docs) | U1 | `ravintio-north-star/docs/token-meter.md`, `ravintio-north-star/component.yml`, `docs/adr/0036-token-meter-count.md`, `docs/decisions-index.md` | 2 | It documents the output of U1 | none |
 
 ## Assumptions
 
