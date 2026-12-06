@@ -48,9 +48,11 @@ function readText(path) {
   }
 }
 
+const field = (text, label) => new RegExp(`\\| ${label} \\| \`([^\`]+)\` \\|`).exec(text)?.[1];
+
 function parsePipelineStart(text) {
-  const match = /\| Pipeline start \| `([^`]+)` \|/.exec(text);
-  const start = match ? Date.parse(match[1]) : NaN;
+  const value = field(text, 'Pipeline start');
+  const start = value === undefined ? NaN : Date.parse(value);
   if (Number.isNaN(start)) refuse('the log has no readable Pipeline start');
   return start;
 }
@@ -59,11 +61,11 @@ function parsePhases(text, now) {
   const phases = [];
   for (const block of text.split(/^(?=### P\d+:)/m).filter((b) => /^### P\d+:/.test(b))) {
     const name = /^### (P\d+):/.exec(block)[1];
-    const start = /\| Start \| `([^`]+)` \|/.exec(block);
-    const end = /\| End \| `([^`]+)` \|/.exec(block);
-    if (!start || !end) continue;
-    const from = Date.parse(start[1]);
-    const to = end[1] === 'pending' ? now : Date.parse(end[1]);
+    const start = field(block, 'Start');
+    const end = field(block, 'End');
+    if (start === undefined || end === undefined) continue;
+    const from = Date.parse(start);
+    const to = end === 'pending' ? now : Date.parse(end);
     if (Number.isNaN(from) || Number.isNaN(to)) continue;
     phases.push({ phase: name, from, to });
   }
