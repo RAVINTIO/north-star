@@ -199,3 +199,13 @@ test("req-001-token-meter: a missing transcript folder exits 2 with one stderr l
   assert.equal(lines.length, 1, r.stderr);
   assert.match(lines[0], /^token-meter:/);
 });
+
+test("req-001-token-meter: --transcripts with no value exits 2", (t) => {
+  const p = project(t, { log: SPLIT_LOG, transcripts: SPLIT_TRANSCRIPTS });
+  const r = meter(p.dir, [p.log, "--transcripts"]);
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.equal(r.stdout, "");
+  const lines = r.stderr.split("\n").filter(Boolean);
+  assert.equal(lines.length, 1, r.stderr);
+  assert.match(lines[0], /^token-meter:/);
+});
