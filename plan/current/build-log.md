@@ -65,14 +65,14 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T23:53:45Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T23:59:17Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `332` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `6` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - Batches: 2 (U1 then U2, from the concurrency plan)
 - In progress: REQ-001 test-writer (2026-12-06T23:54:04Z)
@@ -94,3 +94,5 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 - Improve: REQ-001: cycle 2: three build-log field regexes repeat: shared field helper: suite pass (2026-12-06T23:58:59Z)
 - Done: REQ-001 improve cycle 2 (code, primary, medium, 2026-12-06T23:58:59Z)
 - Backlog: filed 0000046-baseline-spec-reporter (2026-12-06T23:58:59Z)
+- Tests run: full suite: 169 passed, 0 failed (2026-12-06T23:59:17Z)
+- Complete: P2 (2026-12-06T23:59:17Z)
