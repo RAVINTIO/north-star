@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T23:50:06Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T23:52:03Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `117` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -42,3 +42,4 @@ P0 exchange (behaviour): Q: What does the meter do? / A: `token-meter.mjs` reads
 P0 exchange (acceptance): Q: How is it checked? / A: node:test cases run on fixture transcripts with known sums. They cover the phase split, subagents, and duplicate message ids. They also cover entries outside the run and exit 2 on a missing build log. Source: pack standards (node:test, exit codes as in other scripts).
 P0 exchange (version): Q: What bump? / A: Minor, 0.1.0 to 0.2.0. A new script, no breaking change. Source: product.yml and p0-start-version-bump.
 Design confirmed: agent (2026-12-06T23:51:52Z)
+- Complete: P0 (2026-12-06T23:52:03Z)
