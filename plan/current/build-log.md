@@ -96,3 +96,18 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 - Backlog: filed 0000046-baseline-spec-reporter (2026-12-06T23:58:59Z)
 - Tests run: full suite: 169 passed, 0 failed (2026-12-06T23:59:17Z)
 - Complete: P2 (2026-12-06T23:59:17Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T23:59:21Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
