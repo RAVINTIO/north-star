@@ -1,0 +1,28 @@
+---
+title: "North Star"
+status: "active"
+speed: "standard"
+---
+# North Star
+
+> The human writes this file. A few loose lines are enough. The agent plans, builds, and merges features towards it without a human gate. The agent stops only for a real risk or a north-star conflict.
+
+## Goal
+
+Reduce the input tokens of a run.
+
+Measure a baseline first with a very small run, such as a one-line text change. Count the input tokens from the session transcript, including cache reads and cache writes. Measure the same small run again after each change, and compare it with the baseline.
+
+## Limits
+
+None.
+
+## Quality bar
+
+Pack defaults.
+
+## Status
+
+`status` in the front matter takes `active` or `achieved`. The agent sets `achieved` when the roadmap holds no planned feature. Set it back to `active`, and extend the goal, to restart the loop.
+
+`speed` takes `standard` or `fast`. A missing or unknown value counts as `standard`.
