@@ -40,6 +40,7 @@
 | [ADR-0032](adr/0032-archive-log-check.md) | Skip the history checks on a merged build log | accepted |
 | [ADR-0033](adr/0033-run-scripts.md) | Start and archive each run from pack scripts | accepted |
 | [ADR-0034](adr/0034-park-dry-run.md) | Park dry run | accepted |
+| [ADR-0035](adr/0035-token-roadmap.md) | Three-feature roadmap to cut run input tokens | accepted |
 
 ## Status key
 

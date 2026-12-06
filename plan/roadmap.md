@@ -12,8 +12,12 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
+| 1 | 0000043-token-meter | Token meter | A pack script reads a run's session transcripts, subagents included, and reports its input tokens per phase | planned | - |
+| 2 | 0000044-baseline-run | Baseline run | A one-line text change runs P0 to P4, and the meter records its input tokens as the baseline | planned | - |
+| 3 | 0000045-first-token-cut | First token cut | The largest input source in the baseline shrinks, and the same small run measures lower | planned | - |
 
 ## Change log
 
 One line per change to the table after the first commit: `{ISO-8601 time}: {change} ({reason})`.
 
+- 2026-12-06T23:38:26Z: roadmap written from the north star (ADR-0035).
