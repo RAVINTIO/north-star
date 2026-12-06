@@ -74,3 +74,5 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Batches: 2 (U1 then U2, from the concurrency plan)
+- In progress: REQ-001 test-writer (2026-12-06T23:54:04Z)
