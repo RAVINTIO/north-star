@@ -20,6 +20,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 6 | 0000051-remeasure-run-2 | Second re-measure run | A one-line text change runs P0 to P4 after the response cut, and its meter total compares with the baseline | shipped | [#7](https://github.com/RAVINTIO/ravintio-north-star/pull/7) |
 | 7 | 0000053-context-cut | Context cut | The largest pack-owned source of context per response shrinks, and a small run reads a lower mean per response | shipped | [#9](https://github.com/RAVINTIO/ravintio-north-star/pull/9) |
 | 8 | 0000054-remeasure-run-3 | Third re-measure run | A one-line text change runs P0 to P4 after the context cut, and its meter total compares with the baseline | shipped | [#10](https://github.com/RAVINTIO/ravintio-north-star/pull/10) |
+| 9 | 0000057-body-trim | Body trim | `CLAUDE.md` and the skill bodies lose waffle, change history, and script descriptions, and the tests stop pinning that text | planned | - |
+| 10 | 0000058-remeasure-run-4 | Fourth re-measure run | A one-line text change runs P0 to P4 after the body trim, and its meter total compares with the baseline | planned | - |
 
 ## Change log
 
@@ -45,3 +47,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T16:58:32Z: 0000053-context-cut set to shipped (PR 9 squashed into main).
 - 2026-12-07T17:49:24Z: 0000054-remeasure-run-3 set to active (first planned row).
 - 2026-12-07T17:55:19Z: 0000054-remeasure-run-3 set to shipped (PR 10 squashed into main).
+- 2026-12-07T19:00:40Z: 0000057-body-trim and 0000058-remeasure-run-4 added (the human asked to cut overexplanation from CLAUDE.md and the skill bodies, ADR-0045).
