@@ -52,6 +52,8 @@ flowchart LR
 | Output change (rule `phase-load-skill`) | none found | U1 |
 | Output change (rules `p3-commit-reports`, `ship-ci-wait`) | none found | U1 |
 | Output change (`baselineCommand`) | none found. `run-scripts.test.mjs` writes its own `product.yml` | U1 |
+| Output change (`baselineCommand`, found in P2) | `housekeeping.test.mjs` pins the printed command. U1 updates the expected string | U1 |
+| Body size (found in P2) | `skill-text-move.test.mjs` caps the four phase skill bodies at 47,891 characters. U1 keeps the added text short | U1 |
 | New test file | `ravintio-north-star/tests/response-cut.test.mjs`. The `baselineCommand` glob `ravintio-north-star/tests/*.test.mjs` picks it up | U1 |
 
 ## Branch-point reads

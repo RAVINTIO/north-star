@@ -42,7 +42,7 @@ test("req-010-housekeeping: setup writes a prose-clean feature-structure.md", (t
 test("req-009-pack-tests: baseline-command prints the pack suite command", () => {
   const r = runScript("scripts/baseline-command.mjs", [], { cwd: ROOT });
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(r.stdout.trim(), "node --test 'ravintio-north-star/tests/*.test.mjs'");
+  assert.equal(r.stdout.trim(), "node --test --test-reporter=tap 'ravintio-north-star/tests/*.test.mjs'");
 });
 
 test("req-010-housekeeping: product template describes the no-suite result", () => {

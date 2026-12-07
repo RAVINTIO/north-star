@@ -161,7 +161,7 @@ P4 Ship: Blocked: {command} failed with {exact error}. Fix the remote or the cre
 
 ### Step 10: CI and merge
 
-<!-- rule: ship-ci-wait --> Wait for the PR's checks. Read them with `gh api repos/{owner}/{repo}/commits/{sha}/check-runs`. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` in the foreground with a `timeout` of 600000, so its exit code arrives in the same response. If the call ends on the time limit, run it again.
+<!-- rule: ship-ci-wait --> Wait for the PR's checks. Read them with `gh api repos/{owner}/{repo}/commits/{sha}/check-runs`. Wait in the foreground and rerun on the time limit.
 
 - If no check run starts within 10 minutes, stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
 - A failed check counts as a failing check. Fix it on the branch, push, and wait again. Log each attempt as a `Rework:` line. After 5 attempts, take the 5-attempt stop.
