@@ -48,6 +48,7 @@
 | [ADR-0040](adr/0040-response-cut-rows.md) | Add a response cut and a second re-measure to the roadmap | accepted |
 | [ADR-0041](adr/0041-join-steps.md) | Join pipeline steps into fewer responses, and print the baseline as TAP | accepted |
 | [ADR-0042](adr/0042-context-cut-rows.md) | Add a context cut and a third re-measure to the roadmap | proposed |
+| [ADR-0043](adr/0043-context-cut-moves.md) | Move trigger-only and repeated text out of six skill bodies | proposed |
 
 ## Status key
 
