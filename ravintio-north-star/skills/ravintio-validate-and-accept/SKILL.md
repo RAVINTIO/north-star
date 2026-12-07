@@ -29,6 +29,9 @@ description: CI, security review, execution verification, and the acceptance evi
 | The design declares `Build target: docker` | `references/validate-docker.md` |
 | A report that says a program is missing | `references/validate-missing-programs.md` |
 | Dispatching a subagent, or the `fast` speed | `references/validate-dispatch.md` |
+| When a check fails | `references/validate-self-correct.md` |
+| When the run changed a pack skill or hook | `references/validate-pack-edits.md` |
+| When the code leaves a critical or high finding unmitigated | `references/validate-security-stop.md` |
 
 ## Input
 
@@ -50,19 +53,10 @@ Run the stack's declared checks in this order:
    - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report. The script reads the pack runner format and node:test TAP output. For another runner, compare the failing suites with `plan/current/baseline-failures.md` by name yourself, with the same rule.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
    - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance.
-   - <!-- rule: p3-local-copy-diff --> **Local copy.** If the run changed a pack skill or hook, run `diff -rq ravintio-north-star/skills .claude/skills` and `diff -rq ravintio-north-star/hooks/enforcement .claude/hooks/enforcement`. Only `.ravintio-manifest` may differ. Copy any other file across, then rerun the diff.
 5. **Build**
 6. <!-- rule: ob-validate-archetype-gates --> **Archetype gates**: run `node ravintio-north-star/scripts/archetype-gates.mjs`. Exit 1 fails the check. Self-correct it like any other.
 
-<!-- rule: orc-p3-self-correct --> If a check fails, self-correct: read the error, find the root cause, fix it, re-run. Record each cycle (check, error, root cause, fix, result). For each cycle whose fix touches a requirement's code or test, append `Rework: REQ-{nnn} ({unit}): {reason} ({ISO-8601 timestamp})` to the build log, as `ravintio-north-star/standards/workflow-governance-standards.md` defines. Maximum **5 cycles**. Loop mechanics (state file, run-log records, stop rules, escalation format) follow `ravintio-loop-runner`, with a cap of 5. After 5 failed cycles, STOP and escalate:
-
-```
-P3 Validate: Blocked: {check} still fails after 5 attempts. Review the cycle summary and choose the next step.
-Failing check: <check>   Error: <exact message>   Attempts: 5/5
-Cycle summary: <diagnosis -> fix -> result, per cycle>
-Root cause assessment: <code | spec-ambiguity | test-bug | environment | dependency>
-Recommended action: <what the human should decide>
-```
+If a check fails, self-correct as `references/validate-self-correct.md` sets, with at most 5 cycles. Log each cycle that touches a requirement as `Rework: REQ-{nnn} ({unit}): {reason} ({ISO-8601 timestamp})`.
 
 Never proceed while a check fails. Never weaken a test, suppress a lint rule, or loosen a type check to make an error go away.
 
@@ -111,13 +105,7 @@ Produce `plan/current/security-report.md`. Every finding names a specific file, 
 - **Dependency risk**: known vulnerabilities, abandoned maintenance, excessive permissions
 - **Data exposure**: over-broad responses, logs leaking sensitive values, open network surface
 
-Structure: a findings table (finding, location, severity Critical/High/Medium/Low, mitigation or "not mitigated"), then an overall risk rating and the top actions before production. Rate conservatively. If in doubt, rate higher. Cross-reference the risk register: confirm whether the code mitigates each identified risk or leaves it open. Be sure critical and high findings are genuine. If the code leaves any critical or high finding unmitigated, STOP:
-
-```
-P3 Validate: Blocked: {n} unmitigated critical or high security findings. Approve a mitigation or accept the risk.
-```
-
-Commit and push the security report before the stop. After the human acts, resume from the build log.
+Structure: a findings table (finding, location, severity Critical/High/Medium/Low, mitigation or "not mitigated"), then an overall risk rating and the top actions before production. Rate conservatively. If in doubt, rate higher. Cross-reference the risk register: confirm whether the code mitigates each identified risk or leaves it open. Be sure critical and high findings are genuine. If the code leaves any critical or high finding unmitigated, follow `references/validate-security-stop.md`.
 
 ## Acceptance
 
@@ -139,7 +127,6 @@ Rollbacks are human-initiated, never automatic.
 
 - **One question at a time.**
 - **Fix the actual bug.** Do not widen scope: no adjacent refactors, no extra coverage beyond the failure. Record standards violations that do not break a check as recommendations.
-- **If a failure reveals a requirements ambiguity**, record it in `src/{component-id}/docs/quirks.md` and resolve it from the north star. If the north star can't settle it, take the north-star conflict stop.
 - <!-- rule: oa-validate-build-log-track --> **Track every cycle** in `plan/current/build-log.md`, with progress markers per "Progress Markers and Interrupted Units" in `ravintio-north-star/standards/agent-dispatch-standards.md`.
 - **Capability skills**: load one if it exists for the declared testing framework.
 

@@ -19,35 +19,15 @@ description: Owns the RAVINTIO North Star outer loop. Turns the human's north st
 4. **Merge only through the two allowed shapes** in `merge-guard`, and only after a clean P3 and green CI (ADR-0007).
 5. **Stop on a north-star conflict.** See `skills/ravintio-orchestrator/references/orchestrator-exception-stops.md`.
 
-## Files
+## Pack Index
 
-| File | Owner | Purpose |
-|------|-------|---------|
-| `plan/north-star.md` | the human | The goal, limits, quality bar, status, and speed. Template: `ravintio-north-star/templates/north-star.template.md` |
-| `plan/roadmap.md` | this skill | Ordered features and their status. Template: `ravintio-north-star/templates/roadmap.template.md` |
-| `plan/north-star-report.md` | this skill | The final report. Template: `ravintio-north-star/templates/north-star-report.template.md` |
-
-The agent may update `status` in `plan/north-star.md` and nothing else in that file.
+| Before you act on… | Read first |
+|--------------------|------------|
+| When `plan/roadmap.md` does not exist | `references/north-star-roadmap.md` |
+| When you need the loop as a diagram | `references/north-star-loop-diagram.md` |
+| Before you write `plan/north-star.md`, `plan/roadmap.md`, or `plan/north-star-report.md` | `references/north-star-files.md` |
 
 ## Loop
-
-```mermaid
-flowchart TD
-    A[Session start] --> B{north-star.md has a goal?}
-    B -- no --> Q[Question: ask for the north star] --> B
-    B -- yes --> C{status achieved?}
-    C -- yes --> Z[Report and stop]
-    C -- no --> D{roadmap exists?}
-    D -- no --> E[Write and commit roadmap] --> F
-    D -- yes --> F{an active row?}
-    F -- yes --> R[Resume that feature from its build log]
-    F -- no --> G{a planned row?}
-    G -- no --> L[Loop end] --> Z
-    G -- yes --> H[Mark row active, run P0 to P4]
-    R --> M[Agent merge]
-    H --> M
-    M --> N[Mark row shipped, reset branch] --> F
-```
 
 ### Step 1: Read the north star
 
@@ -55,7 +35,7 @@ flowchart TD
 
 Run `node ravintio-north-star/scripts/resume-detect.mjs`. Act on its north-star finding:
 
-- **`north star missing`:** ask one question, then wait. `hh:mm Supervise: Question: Write the north star for this repo: the goal, any limits, and the quality bar.` Write the answer to `plan/north-star.md` from the template, and commit it.
+- **`north star missing`:** follow `references/north-star-files.md`.
 - **`north star achieved`:** print the report path and stop.
 - **`north star active`:** go on to Step 2.
 
@@ -63,13 +43,7 @@ Read the `speed` field. Write it to `plan/.run-speed` at each feature start. A m
 
 ### Step 2: Write the roadmap
 
-Skip this step if `plan/roadmap.md` exists.
-
-1. Split the goal into features that each ship one visible outcome. Prefer thin vertical slices. Put the walking skeleton first.
-2. Reserve one feature id per row with `node ravintio-north-star/scripts/reserve-id.mjs {count} --commit`.
-3. Write `plan/roadmap.md` from the template. Every row starts `planned`.
-4. Record the split in an ADR with `Decided by: agent` and the other splits you weighed.
-5. Commit the roadmap on its own.
+Skip this step if `plan/roadmap.md` exists. Otherwise follow `references/north-star-roadmap.md`.
 
 ### Step 3: Pick the next feature
 

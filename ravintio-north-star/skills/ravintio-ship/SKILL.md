@@ -27,6 +27,8 @@ description: Archive, build assessment, changelog, version, PR, green CI, and th
 |--------------------|------------|
 | A PR whose head is not `feat/*` | `references/ship-prs-into-main.md` |
 | Dispatching a subagent, or the `fast` speed | `references/ship-dispatch.md` |
+| When a local-git-only override is active, a cloud host adds a PR footer, or a push or PR create fails | `references/ship-pr-exceptions.md` |
+| When a CI check fails, no check run starts, or the merge fails | `references/ship-ci-and-merge.md` |
 
 ## Sequence
 
@@ -116,7 +118,7 @@ Do this before any push, so no PR carries the sentinels.
 
 ### Step 9: PR
 
-<!-- rule: shp-pr-local-git-only --> If a local-git-only override is active in `ravintio-overrides/instructions/`, output the description block and take the north-star conflict stop. The loop can't merge without a remote.
+If a local-git-only override is active, follow `references/ship-pr-exceptions.md`.
 
 <!-- rule: orc-ship-pr-autonomous --> Otherwise push the branch and raise the PR without asking.
 
@@ -127,8 +129,6 @@ Do this before any push, so no PR carries the sentinels.
 ```
 P4 Ship: Blocked: attribution line in the PR body.
 ```
-
-<!-- rule: shp-pr-host-footer --> A cloud host appends a footer to the PR body after the create call. CI allows that exact footer on a `claude/` or `ccr-` head (ADR-0011). Don't try to remove it.
 
 <!-- rule: orc-ship-pr-credential-scan --> Also scan the PR body for credential patterns, such as `ghp_`, `github_pat_`, `AKIA`, `sk-`, `xox`, and `-----BEGIN` private-key headers. If one matches, stop, and never print the value:
 
@@ -153,28 +153,11 @@ gh api repos/{owner}/{repo}/pulls --input {file}
 
 <!-- rule: shp-ci-duration-marker --> The CI duration marker needs the finished CI run, so ship doesn't write it. The north-star skill appends it after the merge. The build report therefore reads `not measured` in its CI row.
 
-If a push or the PR creation fails, stop. Report the exact error and do not retry with force:
-
-```
-P4 Ship: Blocked: {command} failed with {exact error}. Fix the remote or the credentials, then tell the agent to retry.
-```
+If a push or the PR creation fails, follow `references/ship-pr-exceptions.md`.
 
 ### Step 10: CI and merge
 
-<!-- rule: ship-ci-wait --> Wait for the PR's checks. Read them with `gh api repos/{owner}/{repo}/commits/{sha}/check-runs`. Wait in the foreground and rerun on the time limit.
-
-- If no check run starts within 10 minutes, stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
-- A failed check counts as a failing check. Fix it on the branch, push, and wait again. Log each attempt as a `Rework:` line. After 5 attempts, take the 5-attempt stop.
-
-<!-- rule: ship-agent-merge --> When every check passes, merge with one allowed shape, as a command on its own:
-
-```bash
-gh pr merge {n} --squash --delete-branch
-# or, where the host refuses gh pr:
-gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash
-```
-
-If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
+<!-- rule: ship-ci-wait --> Wait for the checks in the foreground, and merge, as `ravintio-north-star` Step 5 items 1 to 5 set. If a check fails, no check run starts, or the merge fails, follow `references/ship-ci-and-merge.md`.
 
 <!-- rule: orc-ship-final --> Print the summary, then hand control to the `ravintio-north-star` skill for the branch reset and the next feature:
 
