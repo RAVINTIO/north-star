@@ -86,3 +86,18 @@ Run speed: standard (2026-12-07T14:05:54Z)
 - Tests run: full suite: 172 passed, 0 failed (2026-12-07T14:08:17Z)
 - Parallel batches: 1. One inline unit, so nothing to parallelise. (2026-12-07T14:08:17Z)
 - Complete: P2 (2026-12-07T14:08:17Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T14:08:21Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
