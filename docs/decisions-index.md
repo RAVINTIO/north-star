@@ -53,6 +53,7 @@
 | [ADR-0045](adr/0045-body-trim-rows.md) | Add a body trim and a fourth re-measure to the roadmap | accepted |
 | [ADR-0046](adr/0046-body-trim-cuts.md) | Cut overexplanation from the skill bodies and the boot template | accepted |
 | [ADR-0047](adr/0047-remeasure-clean-start.md) | Start each re-measure run after `/clear` | accepted |
+| [ADR-0048](adr/0048-review-fix-rows.md) | Add seven review fixes and two re-measures to the roadmap | proposed |
 
 ## Status key
 
