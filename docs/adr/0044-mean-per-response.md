@@ -1,7 +1,7 @@
 ---
 title: "ADR 0044: Mean per response in the re-measure record"
 summary: "Each re-measure record compares the mean tokens per response with the baseline and with the run before."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

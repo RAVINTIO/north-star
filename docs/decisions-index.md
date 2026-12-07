@@ -49,7 +49,7 @@
 | [ADR-0041](adr/0041-join-steps.md) | Join pipeline steps into fewer responses, and print the baseline as TAP | accepted |
 | [ADR-0042](adr/0042-context-cut-rows.md) | Add a context cut and a third re-measure to the roadmap | accepted |
 | [ADR-0043](adr/0043-context-cut-moves.md) | Move trigger-only and repeated text out of six skill bodies | accepted |
-| [ADR-0044](adr/0044-mean-per-response.md) | Compare the mean tokens per response in each re-measure record | proposed |
+| [ADR-0044](adr/0044-mean-per-response.md) | Compare the mean tokens per response in each re-measure record | accepted |
 
 ## Status key
 
