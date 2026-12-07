@@ -104,3 +104,37 @@ Run speed: standard (2026-12-07T17:50:32Z)
 - Checks: clean-clone suite 179 tests, 178 pass, 0 fail, 1 skipped. baseline-failures check: 0 new. Archetype gates: none installed. No library standards. Lint, typecheck, and build: none declared. (2026-12-07T17:53:09Z)
 - Accepted: AC-1 and AC-2 verified, AC-3 not-verifiable before the merge. Security: low, no critical or high finding. (2026-12-07T17:53:21Z)
 - Complete: P3 (2026-12-07T17:53:21Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T17:53:26Z` |
+| End | `2026-12-07T17:53:37Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `11` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 0 (2026-12-07T17:53:37Z)
+- Complete: P4 (2026-12-07T17:53:37Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `4` |
+| Total wall clock (s) | `253` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
