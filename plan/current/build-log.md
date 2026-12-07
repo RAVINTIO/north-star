@@ -35,3 +35,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+Baseline: started 2026-12-07T00:33:20Z, output in the session scratchpad (`baseline.txt`). Result: 169 tests, 169 pass, 0 fail. `baseline-failures.mjs record` cannot read the spec reporter (backlog 0000046), so the agent wrote `baseline-failures.md` by hand.
+Backlog pickup: 0000046-baseline-spec-reporter left open. It changes a script, and this row is a one-line text change. Skills inbox: empty. Repo instructions: none (`ravintio-overrides/instructions/` absent).
+Track: light. Reason: one line of doc text plus a measured baseline record. No new component, no schema change.
+P0 exchange (behaviour): Q: Which one-line change does the run make? / A: `ravintio-north-star/docs/token-meter.md` gains one line under Commands. It tells the reader to run the meter on the archived log after the merge to count P4. Source: roadmap row 2, ADR-0035, the meter limits in discovery.md.
+P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line, the prose check passes, and the full suite still passes. After the merge the meter runs on the archived log, and `plan/token-baseline.md` records its table. Source: roadmap row 2, ADR-0036.
+P0 exchange (version): Q: What bump? / A: Minor, 0.2.0 to 0.3.0, the feature-run default. No breaking change. Source: product.yml and p0-start-version-bump.
