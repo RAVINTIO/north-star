@@ -79,3 +79,10 @@ Run speed: standard (2026-12-07T14:24:44Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-07T14:26:48Z)
+- GREEN: U1 (2026-12-07T14:27:22Z)
+- Done: U1 (content, inline, none, 2026-12-07T14:27:22Z)
+- RED: U2 (2026-12-07T14:27:22Z)
+- GREEN: U2 (2026-12-07T14:27:23Z)
+- Done: U2 (content, inline, none, 2026-12-07T14:27:23Z)
+- Tests run: REQ-001: response-cut.test.mjs, run-scripts.test.mjs, post-squash.test.mjs, phase-block.test.mjs (20 pass). docs-check ship ok. U2 landed in the U1 commit, so code and docs share one commit. (2026-12-07T14:27:23Z)
