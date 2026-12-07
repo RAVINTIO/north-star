@@ -22,9 +22,13 @@ description: CI, security review, execution verification, and the acceptance evi
 
 ---
 
-## Build target: docker
+## Pack Index
 
-<!-- rule: oa-validate-build-target --> When `plan/current/design.md` declares `Build target: docker`, run every CI check inside the container (`docker build`, then `docker run --rm {image} {check-command}`). Never run checks against the host toolchain. Expect a missing host runtime. It is not a failure. Report results from container output.
+| Before you act on… | Read first |
+|--------------------|------------|
+| The design declares `Build target: docker` | `references/validate-docker.md` |
+| A report that says a program is missing | `references/validate-missing-programs.md` |
+| Dispatching a subagent, or the `fast` speed | `references/validate-dispatch.md` |
 
 ## Input
 
@@ -85,8 +89,6 @@ Per-criterion outcomes:
 - <!-- rule: oa-validate-not-verifiable --> `not-verifiable`: recorded with the reason and listed in the acceptance evidence
 - <!-- rule: piv-p3-unverified-status --> `unverified (docs only)`: the claim rests on documentation alone and no run observed it. It never counts as `verified`.
 
-<!-- rule: piv-p3-missing-programs --> **Missing programs.** Run `command -v {program}` before a report says a program is missing. Then look in the common install folders, such as `/opt/homebrew/bin`, `/usr/local/bin`, and `~/.local/bin`. If a search finds the program, run it. A report that names a program as missing lists each command it ran.
-
 Write `plan/current/verification-report.md`: what you started and how, then per criterion the method, outcome, and observation evidence.
 
 ## Docs edit pass
@@ -140,25 +142,6 @@ Rollbacks are human-initiated, never automatic.
 - **If a failure reveals a requirements ambiguity**, record it in `src/{component-id}/docs/quirks.md` and resolve it from the north star. If the north star can't settle it, take the north-star conflict stop.
 - <!-- rule: oa-validate-build-log-track --> **Track every cycle** in `plan/current/build-log.md`, with progress markers per "Progress Markers and Interrupted Units" in `ravintio-north-star/standards/agent-dispatch-standards.md`.
 - **Capability skills**: load one if it exists for the declared testing framework.
-
-## Parallelism
-
-<!-- rule: piv-p3-parallelism --> Batch 1 (parallel): lint + typecheck, library audit + semantic check. Batch 2 (after Batch 1 passes): tests. Batch 3: build. Security analyses (dependency audit, secrets scan, input validation scan) run in parallel with each other. Never run tests before typecheck passes, the summary risk rating before all findings are in, or cycle N+1 before N's fix passes verification. File out-of-scope discoveries to `plan/backlog/` per `ravintio-north-star/standards/agent-dispatch-standards.md`.
-
-### Fast batch
-
-When `plan/.run-speed` holds `fast`, dispatch batch 1 in one message:
-
-- Execution verification in one unit.
-- The security review in one unit.
-- <!-- rule: orc-p3-fast-suite-wait --> The full test suite in the background.
-  - Wait for it on its end marker or on the process id that the launch returned. Never wait with `pgrep -f`, because the pattern also matches the shell that runs the loop.
-  - Run the suite as the background command itself. The harness wakes the step when the command exits, so no wait can expire. Never run it in a subshell that you send to the background, because the call then ends at once.
-  - A Monitor expires after 10 minutes with no event, also in persistent mode. If you watch the end marker with a Monitor, re-arm it on the same marker until the suite ends.
-
-Then run inline: CI checks in order, self-correct cycles one at a time, and the acceptance evidence.
-
-At `standard`, the paragraph above applies.
 
 ## Commit cadence
 

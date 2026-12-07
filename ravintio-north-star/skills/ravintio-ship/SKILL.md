@@ -17,9 +17,16 @@ description: Archive, build assessment, changelog, version, PR, green CI, and th
 2. Do not modify application code or pack files during this phase.
 3. Never skip the archive step. A populated `plan/current/` breaks resume detection for the next feature.
 4. <!-- rule: rm-ship-hard-limit-mode --> No human gate. Raise the PR without a stop. The PR and its ADRs are where the human reviews the run, before or after the merge.
-5. <!-- rule: shp-hard-limit-merge --> Merge only after a clean P3 and green CI, with one of the two squash-merge shapes that `merge-guard` allows. The agent never commits to `main` directly. See the PRs into main section.
+5. <!-- rule: shp-hard-limit-merge --> Merge only after a clean P3 and green CI, with one of the two squash-merge shapes that `merge-guard` allows. The agent never commits to `main` directly. See `references/ship-prs-into-main.md`.
 6. Credentials are never in your context.
 7. No routine questions. Exception stops still apply.
+
+## Pack Index
+
+| Before you act on… | Read first |
+|--------------------|------------|
+| A PR whose head is not `feat/*` | `references/ship-prs-into-main.md` |
+| Dispatching a subagent, or the `fast` speed | `references/ship-dispatch.md` |
 
 ## Sequence
 
@@ -179,22 +186,3 @@ Changelog: plan/changelog/{feature-id}-{YYYY-MM-DD}.md
 Build report: plan/_archive/{feature-id}-{YYYY-MM-DD}/build-report.md
 Version: v{version}
 ```
-
-## PRs into main
-
-A PR into `main` comes from a `feat/*`, `claude/*`, `ccr-*`, `chore/*`, or `hotfix/*` branch. Any other head fails the `squash-before-main` CI job. See `ravintio-north-star/docs/main-ruleset.md`.
-
-- <!-- rule: shp-main-squash --> A `feat/*`, `claude/*`, or `ccr-*` PR may hold many commits. The agent squash-merges it, so `main` gets one commit per feature.
-- <!-- rule: shp-main-single-commit --> A `chore/*` or `hotfix/*` branch holds one commit on `origin/main` before the merge.
-- <!-- rule: shp-main-commit-title --> Title the commit per `ravintio-north-star/standards/commit-standards.md` and name the PR number. List the squashed commit titles in the body.
-- <!-- rule: shp-main-replacement-pr --> For a `chore/*` or `hotfix/*` branch with more than one commit, cut a new branch from `origin/main` and build one squashed commit there. Raise a replacement PR. Close the old PR with a link to the new one, then delete the old branch.
-- <!-- rule: shp-main-no-force-push --> Never force-push `main`, `feat/*`, `hotfix/*`, or `chore/*`. The one exception is a host session branch (`claude/*` or `ccr-*`) after its PR merged. The `ravintio-north-star` skill resets it to `origin/main` with `--force-with-lease`.
-- <!-- rule: shp-main-wait-ci --> Wait for green CI before the merge.
-
-## Parallelism
-
-Ship steps run in order, because most steps read the one before.
-
-### Fast batch
-
-Ship has no fast batch. Its steps run in order at both speeds, because each step reads the one before.

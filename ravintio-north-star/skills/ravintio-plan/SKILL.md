@@ -51,17 +51,6 @@ Write each artifact to disk as you complete it. Do not accumulate artifacts in m
 | Domain glossary | `plan/current/domain-glossary.md` |
 | ADRs | `docs/adr/{NNNN}-{slug}.md` - one per significant decision, status `proposed` |
 
-<!-- rule: orc-plan-conditional-set --> **Conditional set - produced only when its trigger holds.** The feature brief declares a trigger, or you infer one from a stated property of the confirmed design, never from feature size or story count. Absent a trigger, omit the artifact entirely. No empty or N/A placeholder files.
-
-| Artifact | Path | Trigger |
-|---|---|---|
-| OpenAPI specification | `plan/current/openapi-spec.yaml` | The feature builds or modifies an API. Omit for pure UI, daemons, and libraries |
-| Operational model | `plan/current/operational-model.md` | The feature introduces or modifies a deployed runtime service |
-| SLO definitions | `plan/current/slo-definitions.md` | A deployed runtime service has a latency, availability, or throughput target in the design |
-| Cost model | `plan/current/cost-model.md` | New or materially changed compute, storage, or third-party spend |
-| Component manifest | `src/{component-id}/component.yml` | One per component. Populate purpose, scope, risk, and contract from the requirements set. Never modify the pre-seeded `stack` section. `purpose.notResponsibleFor` is mandatory. Leave `contract.consumedBy` empty |
-| Data contract | `src/{component-id}/docs/data-contract.md` | One per data-owning component |
-
 ## Story mapping pass
 
 <!-- rule: piv-story-map-order --> Run this pass before you write any requirement file. Write `plan/current/story-map.md` from `ravintio-north-star/templates/story-map.template.md`.
@@ -84,6 +73,9 @@ Read this file before you act on its topic.
 | Before you act on… | Read first |
 |--------------------|------------|
 | The Test impact scan | `references/test-impact-causes.md` |
+| the design holds a trigger for an OpenAPI spec, operational model, SLO, cost model, component manifest, or data contract | `references/plan-conditional-artifacts.md` |
+| A requirement judges another component by its exit code or another pass signal | `references/plan-pass-signal-paths.md` |
+| Dispatching a subagent, the `fast` speed, or a waved design | `references/plan-dispatch-and-waves.md` |
 
 ## Test impact scan
 
@@ -101,16 +93,6 @@ List every file a unit edits. Run `git fetch origin`, then read each file from t
 - Read the plan's claims about each file from this text, never from an earlier read.
 - If `origin` has no such branch, read the local base branch and write `local` after the commit.
 - If `origin/{base}` moves before P1 ends, repeat the reread and update the rows.
-
-## Pass signal paths
-
-<!-- rule: piv-plan-pass-signal-when --> Run this step when a requirement judges another component by its exit code or another pass signal. Skip it otherwise.
-
-<!-- rule: plan-pass-signal-paths -->
-1. Name the pass signal, such as exit 0 or exit 2.
-2. List each path that produces it. Include the failure paths of any launcher between the check and the component. An example is a launcher that exits with the pass code when it cannot run the component.
-3. Write one acceptance criterion for each path. A path that is a failure must fail the check.
-4. Write the list under `## Pass signal paths` in the execution plan.
 
 ## Requirements rules
 
@@ -169,37 +151,6 @@ Then append `Complete: P1 ({time})` to the build log and go on to P2.
 - Name only units from earlier batches in `Depends on`.
 
 <!-- rule: orc-plan-concurrency-check --> The consistency check validates the section (check 8).
-
-## Parallelism
-
-Dispatch subagents per `ravintio-north-star/standards/agent-dispatch-standards.md`.
-
-| MUST parallelise | Cannot parallelise |
-|---|---|
-| Requirement files for independent stories | Requirements that reference each other |
-| Scope, risk register, and domain glossary | Execution plan summary before requirements are drafted |
-| ADRs for independent decisions | An ADR that builds on another ADR's decision |
-| Component manifest drafts | Data contract and data-ownership ADRs before ownership is settled |
-
-### Fast batch
-
-When `plan/.run-speed` holds `fast`, dispatch these batches in order, each in one message. Within a batch, every unit writes its own files.
-
-1. After the story map pass: one unit per requirement file for an independent story, plus one unit for scope, risk register, and domain glossary.
-2. After the requirements: one unit per ADR for an independent decision, plus one unit per component manifest draft.
-3. Inline: the execution plan, then the consistency check and the phase end.
-
-At `standard`, the table above applies.
-
-Out-of-scope discoveries by a dispatched subagent go straight to `plan/backlog/` per the dispatch standard's filing clause.
-
-## Waved features
-
-When the confirmed design groups features into waves:
-
-- Produce artifacts for the current wave only. Later waves may change.
-- Suffix wave artifacts, for example `execution-plan-wave-2.md`. Reference prior-wave manifests and contracts rather than re-specifying them.
-- The glossary and risk register are cumulative. Add entries each wave and never remove prior ones. Risks remain unless explicitly mitigated.
 
 ## Commit cadence
 

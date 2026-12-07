@@ -78,3 +78,4 @@ Design confirmed: agent (2026-12-07T00:43:48Z)
 | Parallel task batches | `0` |
 | Notes | `none` |
 - U1 runs inline as class content: it moves agreed text verbatim, so no subagent writes it. (2026-12-07T00:45:13Z)
+- RED: U1 (2026-12-07T00:45:33Z)
