@@ -27,7 +27,7 @@ The 0000058 review found six improvements. The backlog holds two more, 0000055 a
    - 0000063: keep the docs edit pass inline for a small diff
    - 0000064: shorten the Bash output (backlog 0000056)
    - 0000065: meter the loop end
-2. Add rows 18 and 19, `0000066-remeasure-run-5` and `0000067-remeasure-run-6`. Each repeats the small run. The pair shows the spread between two like runs.
+2. Add rows 18 and 19, `0000066-remeasure-run-5` and `0000067-remeasure-run-6`. Each repeats the small run. The pair shows the spread between two matching runs, as the sixth review item asks.
 3. Each fix row pulls in its backlog entry at P0, where one exists.
 
 ## Alternatives Considered
