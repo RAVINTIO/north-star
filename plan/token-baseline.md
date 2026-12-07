@@ -159,3 +159,47 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - a sentence of 26 words in P1
   - a commit subject of 74 characters in P2
 - The P1 consistency check asked for a write under `docs/`, so the plan added ADR-0044. That added responses in P1 and P3.
+
+## Re-measure: 0000058-remeasure-run-4
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run measures the body trim (ADR-0046) and starts clean (ADR-0047).
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000058-remeasure-run-4` |
+| PR | [#13](https://github.com/RAVINTIO/ravintio-north-star/pull/13) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md`, plus ADR-0047 and its row in `docs/decisions-index.md` |
+| Run window | `2026-12-07T22:10:40Z` to `2026-12-07T22:15:10Z` |
+| Measured | `2026-12-07T22:15:40Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000058-remeasure-run-4-2026-12-07/build-log.md` |
+| Sessions | One main session and one subagent (the P3 docs edit pass) |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 20 | 697028 | 27975 | 725023 | 10 |
+| P1 | 14 | 611764 | 11344 | 623122 | 7 |
+| P2 | 6 | 288058 | 4996 | 293060 | 3 |
+| P3 | 14 | 481971 | 48720 | 530705 | 7 |
+| P4 | 16 | 947624 | 13872 | 961512 | 8 |
+| Total | 70 | 3026445 | 106907 | 3133422 | 35 |
+
+### Change from the baseline and from 0000054
+
+| Measure | Baseline | 0000054 | This run | Change from baseline | Change from 0000054 |
+|---------|----------|---------|----------|----------------------|---------------------|
+| Total input tokens | 6180115 | 5333965 | 3133422 | -3046693 (-49.3%) | -2200543 (-41.3%) |
+| Responses | 61 | 56 | 35 | -26 (-42.6%) | -21 (-37.5%) |
+| Mean tokens per response | 101313 | 95249 | 89526 | -11787 (-11.6%) | -5723 (-6.0%) |
+
+### Notes
+
+- The mean per response fell to 11.6% below the baseline. It fell by 6.0% from 0000054.
+- Both 0000054 and this run began after `/clear`, so neither carried a compacted summary. The fall in the mean from 0000054 comes from the body trim and the run's own path. The meter cannot split the two.
+- The total fell by 41.3% from 0000054, because the run used 21 fewer responses. P0 fell from 16 to 10 responses, P1 from 13 to 7, and P3 from 10 to 7.
+- The agent copied the plan files from the 0000054 archive and put more commands in each call. That cut responses in P0 and P1.
+- Three hook blocks each added a response:
+  - a sentence of 29 words in the P0 build log
+  - a sentence of 26 words in the design
+  - the strict-mode banner in P3 (backlog 0000055)
