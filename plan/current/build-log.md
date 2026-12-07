@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:31:18Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:32:07Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `49` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -41,3 +41,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (acceptance): Q: acceptance check / A: a P1 manifest commit gives no P2 finding. Early P2 code still fails (2026-12-07T23:31:33Z)
 - P0 exchange (version): Q: version bump / A: 0.14.0 to 0.15.0, the minor feature-run default (2026-12-07T23:31:33Z)
 - Design confirmed: agent (2026-12-07T23:31:53Z) (2026-12-07T23:31:54Z)
+- Complete: P0 (2026-12-07T23:32:07Z)
