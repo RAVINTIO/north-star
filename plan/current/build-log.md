@@ -89,3 +89,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: item 4 names a pipe but not a redirect, to stay under the body cap. The guard still blocks both (2026-12-07T23:28:05Z)
 - Tests run: full suite: 191 passed, 0 failed (2026-12-07T23:28:20Z) (2026-12-07T23:28:21Z)
 - Complete: P2 (2026-12-07T23:28:21Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T23:28:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
