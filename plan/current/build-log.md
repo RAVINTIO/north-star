@@ -94,11 +94,31 @@ Run speed: standard (2026-12-07T16:48:37Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T16:55:57Z` |
+| End | `2026-12-07T16:56:51Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `54` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-07T16:56:51Z)
+- Tests run: full suite in a clean clone (TAP): 178 passed, 0 failed, 1 skipped. baseline-failures check exit 0 (2026-12-07T16:56:51Z)
+- Checks: library audit, lint, typecheck, build not applicable (no code or dependency change). Archetype gates: none installed, exit 0. Local copy diff: only .ravintio-manifest. Self-correct cycles: 0 (2026-12-07T16:56:51Z)
+- Docs edit pass: 1 subagent (primary tier) on ADR-0042, ADR-0043, architecture-overview.md, and decisions-index.md. 1 cycle, 3 wording fixes, prose-check exit 0 (2026-12-07T16:56:51Z)
+- Complete: P3 (2026-12-07T16:56:51Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T16:56:51Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
