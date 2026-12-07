@@ -74,3 +74,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-07T23:18:02Z)
+- RED: U2 (2026-12-07T23:18:12Z)
+- Rework: REQ-002 (U2): the baseline test expected one of two breaches, unlike prose-check. The agent aligned it with the prose-check report (2026-12-07T23:18:23Z)
+- GREEN: U1 (2026-12-07T23:18:30Z)
