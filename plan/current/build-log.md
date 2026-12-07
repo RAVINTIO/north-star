@@ -106,3 +106,18 @@ Design confirmed: agent (2026-12-07T00:43:48Z)
 - Tests run: full suite in a clean clone (TAP): 172 passed, 0 failed. baseline-failures check exit 0 (2026-12-07T00:48:48Z) (2026-12-07T00:48:48Z)
 - Checks: local copy diff shows only .ravintio-manifest. Archetype gates: none installed. Lint, typecheck, build not applicable. Self-correct cycles: 0 (2026-12-07T00:48:48Z)
 - Complete: P3 (2026-12-07T00:49:09Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T00:49:10Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
