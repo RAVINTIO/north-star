@@ -76,10 +76,10 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | Notes | `none` |
 - Batches: 2 (U1 then U2, from the concurrency plan)
 - In progress: REQ-001 test-writer (2026-12-06T23:54:04Z)
-- RED: REQ-001 test-writer (2026-12-06T23:55:37Z)
+- RED: REQ-001 (2026-12-06T23:55:37Z)
 - Done: REQ-001 test-writer (test, cheaper, high, 2026-12-06T23:55:47Z)
 - In progress: REQ-001 implementer (2026-12-06T23:55:47Z)
-- GREEN: REQ-001 implementer (2026-12-06T23:56:24Z)
+- GREEN: REQ-001 (2026-12-06T23:56:24Z)
 - Done: REQ-001 implementer (code, primary, high, 2026-12-06T23:56:41Z)
 - In progress: REQ-001 refactor (2026-12-06T23:56:41Z)
 - Done: REQ-001 refactor (code, primary, medium, 2026-12-06T23:57:23Z)
@@ -125,12 +125,32 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T00:00:52Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T00:01:06Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `14` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 0 (2026-12-07T00:01:06Z)
+- Complete: P4 (2026-12-07T00:01:06Z)
+- Log fix: the RED and GREEN lines of REQ-001 named two different units. Both now name REQ-001 (2026-12-07T00:01:15Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `11` |
+| Total wall clock (s) | `660` |
+| Total agents spawned | `7` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `7` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
