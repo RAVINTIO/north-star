@@ -16,6 +16,7 @@ version: "0.1.0"
 
 The build log is `plan/current/build-log.md` during a run, or the archived log after ship.
 Run the meter on the archived log after the merge to count P4 as well.
+`plan/token-baseline.md` holds the baseline that each token cut compares against.
 
 ## What the script does
 
