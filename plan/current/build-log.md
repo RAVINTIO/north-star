@@ -43,3 +43,6 @@ Adoption mode: standard-iterative (signal: pack source beside the 0000049 archiv
 P0 exchange (behaviour): Q: What changes? / A: Four rules let a run join steps into fewer responses. The skill load joins the open command. P3 writes its reports in one response. Ship waits for CI in the foreground. The baseline records its failures from TAP output. Source: the 0000049 response analysis, ADR-0040.
 P0 exchange (acceptance): Q: How is it checked? / A: A new test pins each rule text and the TAP baseline command. The `.claude/` copies match. The full suite passes. Row 6 measures the effect. Source: ADR-0040.
 P0 exchange (version): Q: Which bump? / A: Minor, 0.5.0 to 0.6.0. Source: the feature-run default.
+
+Design confirmed: agent (2026-12-07T14:24:44Z)
+Run speed: standard (2026-12-07T14:24:44Z)
