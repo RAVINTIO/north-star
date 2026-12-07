@@ -1,9 +1,9 @@
 // req-002-prose-on-write: an advisory PostToolUse hook reports prose breaches after a Write or Edit.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { runHook, tempDir } from "./helpers.mjs";
+import { PACK, runHook, tempDir } from "./helpers.mjs";
 
 const HOOK = "hooks/enforcement/prose-on-write.mjs";
 
@@ -88,4 +88,11 @@ test("req-002-prose-on-write: the baseline count decides whether a rule reports"
   const loud = runHook(HOOK, post(at1, join(at1, "docs/x.md")), { cwd: at1 });
   assert.equal(loud.status, 0);
   assert.match(contextOf(loud.stdout), /docs\/x\.md: sentence-length count 2 is above the baseline 1/);
+});
+
+test("req-002-prose-on-write: setup wires the hook under PostToolUse for Write and Edit", () => {
+  const setup = readFileSync(join(PACK, "setup.sh"), "utf8");
+  assert.match(setup, /prose_write_cmd="\$launcher advisory prose-on-write\.mjs"/);
+  assert.match(setup, /\{matcher:"Write\|Edit", hooks:\[\{type:"command",command:proseWriteCmd\}\]\}/);
+  assert.match(setup, /\(clock-context\|prose-on-write\)\\\.mjs/);
 });

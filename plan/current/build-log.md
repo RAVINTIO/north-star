@@ -81,3 +81,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Refactor: U1 no change worth making (2026-12-07T23:18:57Z)
 - Rework: REQ-002 (U2): the agent's test edit left a stray fragment. The agent removed it (2026-12-07T23:19:17Z)
 - GREEN: U2 (2026-12-07T23:19:25Z)
+- U2 setup wiring: the agent wired setup.sh and the local settings inline, and ran setup twice in a temp repo with the same result (2026-12-07T23:20:17Z)
