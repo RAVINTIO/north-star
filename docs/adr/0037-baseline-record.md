@@ -1,11 +1,11 @@
 ---
-title: "ADR 0036: Baseline record"
+title: "ADR 0037: Baseline record"
 summary: "The baseline run changes one doc line and records the meter output in plan/token-baseline.md after the merge."
 status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
-# ADR-0036 - Baseline record
+# ADR-0037 - Baseline record
 
 **Skill:** orchestrator
 **Feature:** 0000044-baseline-run
