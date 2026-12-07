@@ -67,9 +67,9 @@ Design confirmed: agent (2026-12-07T00:35:03Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T00:36:28Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T00:37:16Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `48` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -80,3 +80,6 @@ Design confirmed: agent (2026-12-07T00:35:03Z)
 - GREEN: U1 (2026-12-07T00:36:55Z)
 - Done: U1 (content, inline, none, 2026-12-07T00:36:55Z)
 - Tests run: REQ-001: grep of the doc line, docs-check ship (2026-12-07T00:36:55Z) (2026-12-07T00:36:55Z)
+- Tests run: full suite: 169 passed, 0 failed (2026-12-07T00:37:16Z) (2026-12-07T00:37:16Z)
+- Parallel batches: 1. One inline unit, so nothing to parallelise. (2026-12-07T00:37:16Z)
+- Complete: P2 (2026-12-07T00:37:16Z)
