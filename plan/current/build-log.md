@@ -61,3 +61,18 @@ Design confirmed: agent (2026-12-07T00:35:03Z)
 | Notes | `none` |
 - Consistency check: clean (2026-12-07T00:36:28Z). No dependency changes, so no audit or version check. (2026-12-07T00:36:28Z)
 - Complete: P1 (2026-12-07T00:36:28Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T00:36:28Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
