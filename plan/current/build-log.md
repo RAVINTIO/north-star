@@ -103,3 +103,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 3 docs, 1 cycle. The subagent replaced an idiom in ADR-0048 and flagged a count gap. The agent tied rows 18 and 19 to review item 6. prose-check exit 0 (2026-12-07T23:12:12Z)
 - Accepted: AC-1 to AC-3 verified, NFR-001 not-verifiable until row 12 (2026-12-07T23:12:12Z)
 - Complete: P3 (2026-12-07T23:12:12Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T23:12:17Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
