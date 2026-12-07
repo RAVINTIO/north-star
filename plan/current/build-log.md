@@ -78,3 +78,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-07T23:10:22Z)
 - Done: U1 (code, inline, none, 2026-12-07T23:10:22Z)
 - Tests run: REQ-001: ravintio-north-star/tests/run-scripts.test.mjs (2026-12-07T23:10:22Z) (2026-12-07T23:10:22Z)
+- Deviation: U1 is a code unit but ran inline, with no test-writer, implementer, or refactor subagent. The change is one guarded line, and 8 tests pass (2026-12-07T23:10:35Z)
+- RED: U2 (2026-12-07T23:10:35Z)
+- GREEN: U2 (2026-12-07T23:10:40Z)
+- Done: U2 (content, inline, none, 2026-12-07T23:10:40Z)
+- Tests run: REQ-001: docs-check ship, prose-check of the orchestrator reference (2026-12-07T23:10:40Z) (2026-12-07T23:10:40Z)
