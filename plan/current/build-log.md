@@ -40,3 +40,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: one line in ravintio-north-star/docs/token-meter.md, then the meter table in plan/token-baseline.md after the merge (roadmap row 10, ADR-0039) (2026-12-07T22:11:12Z)
 - P0 exchange (acceptance): Q: acceptance check / A: the prose check and suite pass. The record compares with the baseline and 0000054 (ADR-0044) (2026-12-07T22:11:12Z)
 - P0 exchange (version): Q: version bump / A: 0.10.0 to 0.11.0, the minor feature-run default (2026-12-07T22:11:12Z)
+- Design confirmed: agent (2026-12-07T22:11:29Z) (2026-12-07T22:11:29Z)
