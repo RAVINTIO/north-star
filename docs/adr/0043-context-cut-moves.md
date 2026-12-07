@@ -38,7 +38,7 @@ A test run on a scratch copy showed that 10 tests pin the north-star Step 5 and 
 |-------------|------|------|-------------|
 | Move north-star Step 5 and Step 6 detail | About 2,600 more characters | 10 tests pin the text, and every feature runs Step 5 | The text runs in each feature, so a move saves little |
 | Rewrite the bodies in shorter words | No new files | Changes rule text that tests and the human rely on | The design keeps each rule's meaning and wording |
-| Drop the loop diagram | Same saving | Loses a picture the human may read | A reference keeps it |
+| Drop the loop diagram | Same saving as a move | Loses a picture the human may read | A reference keeps it |
 
 ## Affected Components
 

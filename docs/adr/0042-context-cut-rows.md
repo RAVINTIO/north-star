@@ -33,7 +33,7 @@ The human extended the north star. It now asks the agent to lower the context th
 
 | Component | Impact |
 |-----------|--------|
-| ravintio-north-star | Row 7 changes the source it picks. Its own P0 names which |
+| ravintio-north-star | Row 7 cuts one input source. Its own P0 names which |
 
 ## Consequences
 
