@@ -1,7 +1,7 @@
 ---
 title: "ADR 0047: A clean session start for each re-measure"
 summary: "Each re-measure run starts after /clear, so no compacted summary inflates the mean per response."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
