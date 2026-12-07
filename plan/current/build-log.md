@@ -65,9 +65,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T22:12:37Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T22:13:02Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `25` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -78,3 +78,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-07T22:12:49Z)
 - Done: U1 (content, inline, none, 2026-12-07T22:12:49Z)
 - Tests run: REQ-001: docs-check ship, grep of ravintio-north-star/docs/token-meter.md (2026-12-07T22:12:49Z) (2026-12-07T22:12:49Z)
+- Tests run: full suite: 181 passed, 0 failed (2026-12-07T22:13:02Z) (2026-12-07T22:13:02Z)
+- Complete: P2 (2026-12-07T22:13:02Z)
