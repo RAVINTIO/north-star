@@ -40,3 +40,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: build-log line refuses a prose breach before it writes. A PostToolUse hook reports breaches after a Write or Edit (2026-12-07T23:15:36Z)
 - P0 exchange (acceptance): Q: acceptance check / A: tests for each check, the setup wiring, and the full suite (2026-12-07T23:15:37Z)
 - P0 exchange (version): Q: version bump / A: 0.12.0 to 0.13.0, the minor feature-run default (2026-12-07T23:15:37Z)
+- Design confirmed: agent (2026-12-07T23:16:07Z) (2026-12-07T23:16:07Z)
