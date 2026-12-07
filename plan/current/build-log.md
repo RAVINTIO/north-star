@@ -70,9 +70,9 @@ Run speed: standard (2026-12-07T14:05:54Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T14:07:40Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T14:08:17Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `37` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -83,3 +83,6 @@ Run speed: standard (2026-12-07T14:05:54Z)
 - GREEN: U1 (2026-12-07T14:08:01Z)
 - Done: U1 (content, inline, none, 2026-12-07T14:08:01Z)
 - Tests run: REQ-001: grep of the doc line, docs-check ship (2026-12-07T14:08:01Z)
+- Tests run: full suite: 172 passed, 0 failed (2026-12-07T14:08:17Z)
+- Parallel batches: 1. One inline unit, so nothing to parallelise. (2026-12-07T14:08:17Z)
+- Complete: P2 (2026-12-07T14:08:17Z)
