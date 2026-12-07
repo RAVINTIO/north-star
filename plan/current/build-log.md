@@ -40,3 +40,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: check 10 leaves src/*/component.yml and src/*/docs/** out of the P2 paths, as the report's option 1 says (2026-12-07T23:31:32Z)
 - P0 exchange (acceptance): Q: acceptance check / A: a P1 manifest commit gives no P2 finding. Early P2 code still fails (2026-12-07T23:31:33Z)
 - P0 exchange (version): Q: version bump / A: 0.14.0 to 0.15.0, the minor feature-run default (2026-12-07T23:31:33Z)
+- Design confirmed: agent (2026-12-07T23:31:53Z) (2026-12-07T23:31:54Z)
