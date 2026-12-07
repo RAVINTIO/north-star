@@ -99,3 +99,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite (clean clone): 180 passed, 0 failed, 1 skipped (2026-12-07T22:13:48Z) (2026-12-07T22:13:48Z)
 - Accepted: AC-1 and AC-2 verified, AC-3 not-verifiable before the merge (2026-12-07T22:13:48Z)
 - Complete: P3 (2026-12-07T22:13:48Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T22:13:52Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
