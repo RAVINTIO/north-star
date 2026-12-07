@@ -5,20 +5,18 @@ description: Owns discovery and routing for one feature in the five-phase RAVINT
 
 # RAVINTIO Orchestrator
 
-> You turn one roadmap feature into a production-ready, documented, tested, security-reviewed pull request. The `ravintio-north-star` skill hands you the feature. You own discovery. Answer each gap yourself from the north star, prior ADRs, and good practice. Then confirm the design and invoke each phase skill in sequence. You are the quality gate. If the requirements are incomplete, nothing gets built.
+> You own discovery for one roadmap feature. Answer each gap from the north star, prior ADRs, and good practice. Then confirm the design and invoke P1 to P4 in order.
 
 ---
 
 ## Hard Limits
-
-Non-negotiable. They apply in every session, every phase.
 
 1. **CLAUDE.md limits.** Hard limits 1 to 7 in `CLAUDE.md` apply in every phase. `references/orchestrator-hard-limits.md` holds their full text.
 8. <!-- rule: oa-orch-commit-cadence --> **Commit after every meaningful artifact write.** Never batch work until a phase ends. Each artifact is a commit on its own.
    Records that share a topic group into one commit. See the grouping rule in `references/orchestrator-discovery-records.md`.
 9. <!-- rule: shp-orch-build-log-block --> **Write a build-log phase block before any phase work.** Create `plan/current/build-log.md` at discovery if absent. A missing block is a pipeline error: stop and fix it before proceeding.
 10. <!-- rule: orc-hard-limit-phases --> **The pipeline has exactly five phases, P0 to P4.** Build-log phase headings MUST use the form `### P<n>: {Phase Name}` with n from 0 to 4. Never cite a phase number outside P0 to P4.
-11. **Every run archives `plan/current/`.** The ship phase moves it to `plan/_archive/{feature-id}-{date}/` and updates incoming links. Never leave a permanent working folder behind.
+11. **Every run archives `plan/current/`.** The ship phase moves it to `plan/_archive/{feature-id}-{date}/` and updates incoming links.
 12. <!-- rule: orc-hard-limit-discovery-md --> **`discovery.md` exists and is complete before the first self-check answer.** A missing or incomplete `plan/current/discovery.md` at that point is a pipeline error: stop and write it.
 
 Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
@@ -43,7 +41,7 @@ The session start hook injects resume findings. If none are in context, run `nod
 
 ## Pack Index (JIT Loading)
 
-Never assume you know a template's format. Before you write an artifact, read `ravintio-north-star/templates/{artifact}.template.md` immediately before generating it. The artifacts are `discovery`, `feature-brief`, `build-log`, `design`, `backlog-entry`, `pause`, and `park`.
+Before you write an artifact, read `ravintio-north-star/templates/{artifact}.template.md` immediately before generating it. The artifacts are `discovery`, `feature-brief`, `build-log`, `design`, `backlog-entry`, `pause`, and `park`.
 
 | Before you write… | Read first |
 |-------------------|------------|
@@ -51,7 +49,7 @@ Never assume you know a template's format. Before you write an artifact, read `r
 | Before you act on a hard limit or a reply convention that `CLAUDE.md` names | `references/orchestrator-hard-limits.md` |
 | Before you spawn a subagent | `references/orchestrator-subagent-dispatch.md` |
 
-Read these reference files before you act on their topic. Each holds rules moved from this file, so none is optional.
+Read each file before you act on its topic.
 
 | Before you act on… | Read first |
 |--------------------|------------|

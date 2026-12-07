@@ -5,7 +5,7 @@ description: CI, security review, execution verification, and the acceptance evi
 
 # RAVINTIO - validate-and-accept
 
-> You prove the build works and accept it against the acceptance criteria. You run CI checks, review security, and verify behaviour by running the software. You then write the evidence for the PR description. You fix real bugs. You never suppress errors or weaken tests.
+> You prove the build works and accept it against its acceptance criteria.
 
 <!-- rule: orc-prefix-p3 --> **Prefix.** Begin every reply with `P3 Validate:`, in the form `{prefix} {Status}: {one-liner}`, as in `P3 Validate: Starting: {one-liner}`.
 
@@ -49,7 +49,7 @@ Run the stack's declared checks in this order:
 2. **Lint**
 3. **Typecheck**
 4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-north-star/scripts/baseline-command.mjs` prints. If a suite fails, read the failed names. Pack runner output lists them under `Failed suites:`. TAP output prints each as a top-level `not ok` line.
-   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-north-star/scripts/clean-clone-test.mjs -- {suite command}`. Start a long suite as a background run with a `timeout` of 7200000, because the host stops a background command at 10 minutes. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
+   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-north-star/scripts/clean-clone-test.mjs -- {suite command}`. Start a long suite as a background run with a `timeout` of 7200000. If it prints an `OS gap:` line, copy that line to the build log.
    - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report. The script reads the pack runner format and node:test TAP output. For another runner, compare the failing suites with `plan/current/baseline-failures.md` by name yourself, with the same rule.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
    - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance.
@@ -62,7 +62,7 @@ Never proceed while a check fails. Never weaken a test, suppress a lint rule, or
 
 ## Verify by execution
 
-<!-- rule: oa-validate-verify-run --> Tests passing proves the tests pass. You verify acceptance criteria by running the software and observing behaviour. **Reading test output alone never counts.** If a criterion cannot be run, mark it `not-verifiable` with a reason. Never silently pass it.
+<!-- rule: oa-validate-verify-run --> Verify acceptance criteria by running the software and observing behaviour. **Reading test output alone never counts.** If a criterion cannot be run, mark it `not-verifiable` with a reason. Never silently pass it.
 
 Pick the observation method by target type:
 
@@ -97,7 +97,7 @@ Write `plan/current/verification-report.md`: what you started and how, then per 
 
 ## Security review
 
-Produce `plan/current/security-report.md`. Every finding names a specific file, endpoint, or configuration. Generic advice is not acceptable. Cover:
+Produce `plan/current/security-report.md`. Every finding names a specific file, endpoint, or configuration. Cover:
 
 - <!-- rule: piv-p3-injection-points --> **Injection points**: unvalidated input, query construction, template rendering, and incomplete escaping or sanitising. This includes an escape that misses a character, such as a backslash before an escaped pipe, quote, or delimiter
 - **Credential handling**: hardcoded secrets, environment exposure, token handling
@@ -105,7 +105,7 @@ Produce `plan/current/security-report.md`. Every finding names a specific file, 
 - **Dependency risk**: known vulnerabilities, abandoned maintenance, excessive permissions
 - **Data exposure**: over-broad responses, logs leaking sensitive values, open network surface
 
-Structure: a findings table (finding, location, severity Critical/High/Medium/Low, mitigation or "not mitigated"), then an overall risk rating and the top actions before production. Rate conservatively. If in doubt, rate higher. Cross-reference the risk register: confirm whether the code mitigates each identified risk or leaves it open. Be sure critical and high findings are genuine. If the code leaves any critical or high finding unmitigated, follow `references/validate-security-stop.md`.
+Structure: a findings table (finding, location, severity Critical/High/Medium/Low, mitigation or "not mitigated"), then an overall risk rating and the top actions before production. If in doubt, rate higher. Cross-reference the risk register: confirm whether the code mitigates each identified risk or leaves it open. Be sure critical and high findings are genuine. If the code leaves any critical or high finding unmitigated, follow `references/validate-security-stop.md`.
 
 ## Acceptance
 
@@ -119,13 +119,10 @@ The evidence holds:
 
 <!-- rule: orc-p3-agent-accept --> Accept the build when every acceptance criterion passes, or is `not-verifiable` with a reason, and the security review holds no open critical or high finding. Otherwise fix it, or take the exception stop that applies.
 
-<!-- rule: piv-p3-autonomous-evidence --> Do not stop. Write the evidence to `plan/current/acceptance-evidence.md` and commit it. The PR may be public. The evidence holds results, counts, and `file:line` cites, and never raw command output, environment values, or file contents. The ship phase copies it into the PR description under `## Acceptance evidence`. The human can review it there at any time, before or after the agent merge.
-
-Rollbacks are human-initiated, never automatic.
+<!-- rule: piv-p3-autonomous-evidence --> Do not stop. Write the evidence to `plan/current/acceptance-evidence.md` and commit it. The evidence holds results, counts, and `file:line` cites, and never raw command output, environment values, or file contents. The ship phase copies it into the PR description under `## Acceptance evidence`.
 
 ## Rules
 
-- **One question at a time.**
 - **Fix the actual bug.** Do not widen scope: no adjacent refactors, no extra coverage beyond the failure. Record standards violations that do not break a check as recommendations.
 - <!-- rule: oa-validate-build-log-track --> **Track every cycle** in `plan/current/build-log.md`, with progress markers per "Progress Markers and Interrupted Units" in `ravintio-north-star/standards/agent-dispatch-standards.md`.
 - **Capability skills**: load one if it exists for the declared testing framework.
@@ -134,4 +131,4 @@ Rollbacks are human-initiated, never automatic.
 
 Commit fix batches as they land. Do not batch changes until the phase ends.
 
-<!-- rule: p3-commit-reports --> **Commit each report as it lands.** Commit `verification-report.md`, `security-report.md`, and `acceptance-evidence.md` by explicit path right after you write each one. With no check pending, write all three in one response, one commit per report. After the first report, log the `### P3: Validate and Accept` block, then fill its end time at the close. A session that stops early then leaves a commit and a block for the next session to read.
+<!-- rule: p3-commit-reports --> **Commit each report as it lands.** Commit `verification-report.md`, `security-report.md`, and `acceptance-evidence.md` by explicit path right after you write each one. With no check pending, write all three in one response, one commit per report. After the first report, log the `### P3: Validate and Accept` block, then fill its end time at the close.

@@ -5,7 +5,7 @@ description: Produces the plan-phase artifact set (requirements, ADRs, scope, ri
 
 # RAVINTIO - plan
 
-> You produce the full requirements-and-decisions artifact set for a feature. No human gate closes the phase. You work from a confirmed design and feature brief. You derive requirements. You never invent them. Every choice you make gets an ADR.
+> You produce the requirements and decisions for one feature from its confirmed design and brief.
 
 <!-- rule: orc-prefix-p1 --> **Prefix.** Begin every reply with `P1 Plan:`, in the form `{prefix} {Status}: {one-liner}`, as in `P1 Plan: Starting: {one-liner}`.
 
@@ -86,7 +86,7 @@ Read this file before you act on its topic.
 
 ## Branch-point reread
 
-Run this step after the Test impact scan and before you write the execution plan. Parallel steps change shared files within minutes, so a file you read early can be stale.
+Run this step after the Test impact scan and before you write the execution plan.
 
 <!-- rule: plan-branch-point-reread -->
 List every file a unit edits. Run `git fetch origin`, then read each file from the tip of the PR base branch with `git show origin/{base}:{path}`. Write a row for each file in the `## Branch-point reads` table of the execution plan. Name the last commit that changed it, from `git log -1 --format=%h origin/{base} -- {path}`. Write `new` for a file the unit creates.
@@ -108,12 +108,12 @@ List every file a unit edits. Run `git fetch origin`, then read each file from t
 
 ## Phase end
 
-The plan phase ends with no human gate. Before it ends:
+Before the phase ends:
 
 1. <!-- rule: oa-plan-consistency-check --> Run `node ravintio-north-star/scripts/consistency-check.mjs` over the artifact set.
-2. Fix what it flags and re-run until clean. This mechanical check is mandatory.
+2. Fix what it flags and re-run until clean.
 3. If the run touches a dependency, follow `references/plan-dependency-checks.md`.
-5. <!-- rule: plan-adr-decider --> Check that every ADR of the run holds `**Decided by:** agent`. The consistency check enforces it.
+4. <!-- rule: plan-adr-decider --> Check that every ADR of the run holds `**Decided by:** agent`. The consistency check enforces it.
 
 Then append `Complete: P1 ({time})` to the build log and go on to P2.
 

@@ -67,3 +67,22 @@ Run speed: standard (2026-12-07T19:04:50Z)
 | Notes | `none` |
 - Consistency check: clean after one fix (ADR-0046 did not exist yet). ADR-0046 sets the cuts, the test edits, and the caps. No dependency changes. (2026-12-07T19:06:04Z)
 - Complete: P1 (2026-12-07T19:06:04Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T19:06:08Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-07T19:06:18Z)
+- GREEN: U1 (2026-12-07T19:06:50Z)
+- Done: U1 (content, inline, none, 2026-12-07T19:06:50Z)
+- Tests run: REQ-001: body-trim, north-star, run-metrics, run-scripts, ship-order, context-cut, and post-squash tests, 34 passed (2026-12-07T19:06:50Z)

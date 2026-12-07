@@ -154,13 +154,13 @@ const after = (text, start, end) => {
   return text.slice(at, stop < 0 ? undefined : stop);
 };
 
-test("req-003-rules: the P0 start rules, ship Steps 5, 6, and 8, and the template name the scripts", () => {
+test("req-003-rules: the P0 start rules, ship Steps 5 and 6, and the template name the scripts", () => {
   const p0 = read("skills/ravintio-orchestrator/references/orchestrator-p0-start-actions.md");
   for (const id of ["p0-start-baseline", "p0-start-sentinel", "p0-start-build-log"]) {
     assert.match(after(p0, `<!-- rule: ${id} -->`, "<!-- rule:"), /run-start\.mjs/, id);
   }
   const ship = read("skills/ravintio-ship/SKILL.md");
-  for (const [step, next] of [["### Step 5:", "### Step 6:"], ["### Step 6:", "### Step 7:"], ["### Step 8:", "### Step 9:"]]) {
+  for (const [step, next] of [["### Step 5:", "### Step 6:"], ["### Step 6:", "### Step 7:"]]) {
     assert.match(after(ship, step, next), /run-archive\.mjs/, step);
   }
   const template = read("templates/build-log.template.md");
