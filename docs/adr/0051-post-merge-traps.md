@@ -1,7 +1,7 @@
 ---
 title: "ADR 0051: Post-merge trap text"
 summary: "North-star Step 5 names the PR head SHA and a bare merge, and the merge guard names a search route that works with no Grep tool."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
