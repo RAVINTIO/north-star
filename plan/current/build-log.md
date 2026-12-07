@@ -82,3 +82,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-07T23:27:26Z)
 - Deviation: U2 changes a hook message string and its pins. The agent ran it inline as text, with no TDD subagents (2026-12-07T23:27:26Z)
 - Tests run: REQ-001, REQ-002: north-star.test.mjs, host-commands.test.mjs, merge-guard.test.mjs (2026-12-07T23:27:26Z) (2026-12-07T23:27:26Z)
+- RED: U3 (2026-12-07T23:27:27Z)
+- GREEN: U3 (2026-12-07T23:27:34Z)
+- Done: U3 (content, inline, none, 2026-12-07T23:27:34Z)
