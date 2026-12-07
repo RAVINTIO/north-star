@@ -65,9 +65,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:27:01Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:28:21Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `80` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,3 +87,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (content, inline, none, 2026-12-07T23:27:34Z)
 - Rework: REQ-001 (U1): the skill bodies passed the cap by 137 characters. The agent shortened the new text and cut a script description from item 7 (2026-12-07T23:28:05Z)
 - Deviation: item 4 names a pipe but not a redirect, to stay under the body cap. The guard still blocks both (2026-12-07T23:28:05Z)
+- Tests run: full suite: 191 passed, 0 failed (2026-12-07T23:28:20Z) (2026-12-07T23:28:21Z)
+- Complete: P2 (2026-12-07T23:28:21Z)
