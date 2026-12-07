@@ -68,9 +68,9 @@ Run speed: standard (2026-12-07T16:48:37Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T16:54:37Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T16:55:57Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `80` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -85,3 +85,21 @@ Run speed: standard (2026-12-07T16:48:37Z)
 - GREEN: U2 (2026-12-07T16:55:41Z)
 - Done: U2 (content, inline, none, 2026-12-07T16:55:41Z)
 - Tests run: REQ-001: prose-check and docs-check ship on the overview (2026-12-07T16:55:41Z)
+- Tests run: full suite: 179 passed, 0 failed (2026-12-07T16:55:56Z)
+- Parallel batches: 2. U2 depends on U1, so nothing ran in parallel. (2026-12-07T16:55:56Z)
+- Complete: P2 (2026-12-07T16:55:57Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T16:55:57Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
