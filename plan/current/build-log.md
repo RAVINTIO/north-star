@@ -95,14 +95,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:28:25Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:29:13Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `48` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 3 docs, 1 cycle, 3 edits in ADR-0051, prose-check exit 0 (2026-12-07T23:29:12Z)
 - Accepted: all criteria and the NFR verified (2026-12-07T23:29:12Z)
+- Complete: P3 (2026-12-07T23:29:13Z)
