@@ -56,12 +56,14 @@ Run speed: standard (2026-12-07T19:04:50Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:04:50Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T19:06:04Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `74` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Consistency check: clean after one fix (ADR-0046 did not exist yet). ADR-0046 sets the cuts, the test edits, and the caps. No dependency changes. (2026-12-07T19:06:04Z)
+- Complete: P1 (2026-12-07T19:06:04Z)
