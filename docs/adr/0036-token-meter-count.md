@@ -1,7 +1,7 @@
 ---
 title: "ADR 0036: Token meter count"
 summary: "The token meter counts each response once by message id and places it in a phase by its timestamp against the build-log times."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
