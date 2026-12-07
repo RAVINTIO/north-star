@@ -16,7 +16,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 2 | 0000044-baseline-run | Baseline run | A one-line text change runs P0 to P4, and the meter records its input tokens as the baseline | shipped | [#3](https://github.com/RAVINTIO/north-star/pull/3) |
 | 3 | 0000045-first-token-cut | First token cut | The largest input source in the baseline shrinks, and the same small run measures lower | shipped | [#4](https://github.com/RAVINTIO/north-star/pull/4) |
 | 4 | 0000049-remeasure-run | Re-measure run | A one-line text change runs P0 to P4 after the first cut, and its meter total compares with the baseline | shipped | [#5](https://github.com/RAVINTIO/ravintio-north-star/pull/5) |
-| 5 | 0000050-response-cut | Response cut | A small run needs fewer responses, and its phases join steps that ran one after another | active | - |
+| 5 | 0000050-response-cut | Response cut | A small run needs fewer responses, and its phases join steps that ran one after another | shipped | [#6](https://github.com/RAVINTIO/ravintio-north-star/pull/6) |
 | 6 | 0000051-remeasure-run-2 | Second re-measure run | A one-line text change runs P0 to P4 after the response cut, and its meter total compares with the baseline | planned | - |
 
 ## Change log
@@ -35,3 +35,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T14:11:09Z: 0000049-remeasure-run set to shipped (PR 5 squashed into main).
 - 2026-12-07T14:11:57Z: 0000050-response-cut and 0000051-remeasure-run-2 added (the re-measure showed that the response count drives the total, ADR-0040).
 - 2026-12-07T14:23:22Z: 0000050-response-cut set to active (first planned row).
+- 2026-12-07T16:30:12Z: 0000050-response-cut set to shipped (PR 6 squashed into main).
