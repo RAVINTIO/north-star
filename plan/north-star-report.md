@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-07T17:56:05Z
+**Achieved:** 2026-12-07T22:16:14Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-The same small run now reads a mean of 95,249 input tokens per response, against a baseline of 101,313. That is 6.0% lower, and 12.5% below the second re-measure. The total fell by 13.7% from the baseline, to 5,333,965 tokens over 56 responses. `plan/token-baseline.md` holds the baseline and each re-measure.
+The same small run now reads 3,133,422 input tokens over 35 responses, 49.3% below the baseline of 6,180,115. The mean per response is 89,526, which is 11.6% below the baseline of 101,313. After the body trim, the total fell by 41.3% and the mean by 6.0% from the third re-measure. `plan/token-baseline.md` holds the baseline and each re-measure.
 
 ## Shipped features
 
@@ -23,6 +23,8 @@ The same small run now reads a mean of 95,249 input tokens per response, against
 | 6 | 0000051-remeasure-run-2 | Second re-measure run | [#7](https://github.com/RAVINTIO/ravintio-north-star/pull/7) | 0.7.0 |
 | 7 | 0000053-context-cut | Context cut | [#9](https://github.com/RAVINTIO/ravintio-north-star/pull/9) | 0.8.0 |
 | 8 | 0000054-remeasure-run-3 | Third re-measure run | [#10](https://github.com/RAVINTIO/ravintio-north-star/pull/10) | 0.9.0 |
+| 9 | 0000057-body-trim | Body trim | [#12](https://github.com/RAVINTIO/ravintio-north-star/pull/12) | 0.10.0 |
+| 10 | 0000058-remeasure-run-4 | Fourth re-measure run | [#13](https://github.com/RAVINTIO/ravintio-north-star/pull/13) | 0.11.0 |
 
 ## Measurements
 
@@ -32,8 +34,11 @@ The same small run now reads a mean of 95,249 input tokens per response, against
 | 0000049 after the first cut | 5592564 | 56 | 99867 | -9.5% | -1.4% |
 | 0000051 after the response cut | 4028390 | 37 | 108875 | -34.8% | +7.5% |
 | 0000054 after the context cut | 5333965 | 56 | 95249 | -13.7% | -6.0% |
+| 0000058 after the body trim | 3133422 | 35 | 89526 | -49.3% | -11.6% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
+
+The 0000058 session also began after `/clear`, so it compares with 0000054 on the same start state (ADR-0047). The meter cannot split its fall between the body trim and the run's own path.
 
 ## Decisions
 
@@ -49,6 +54,9 @@ The 0000054 session began after `/clear`, and the 0000051 session carried a comp
 | ADR-0042 | Add a context cut and a third re-measure to the roadmap | agent |
 | ADR-0043 | Move trigger-only and repeated text out of six skill bodies | agent |
 | ADR-0044 | Compare the mean tokens per response in each re-measure record | agent |
+| ADR-0045 | Add a body trim and a fourth re-measure to the roadmap | agent |
+| ADR-0046 | Cut overexplanation from the skill bodies and the boot template | agent |
+| ADR-0047 | Start each re-measure run after `/clear` | agent |
 
 ## Stops
 
