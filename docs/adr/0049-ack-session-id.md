@@ -1,7 +1,7 @@
 ---
 title: "ADR 0049: The session id in the ack"
 summary: "run-start.mjs writes CLAUDE_CODE_SESSION_ID to the ack, so the strict-mode banner stays silent for the run."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

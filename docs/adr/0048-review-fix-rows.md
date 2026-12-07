@@ -1,7 +1,7 @@
 ---
 title: "ADR 0048: Review fix rows"
 summary: "The roadmap gains seven fixes from the 0000058 review and the backlog, and two re-measure runs after them."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
