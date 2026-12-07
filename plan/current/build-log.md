@@ -90,15 +90,17 @@ Run speed: standard (2026-12-07T17:50:32Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T17:52:30Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T17:53:21Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `51` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 1 cycle, no prose problems. The agent aligned the ADR-0044 summary to say mean tokens per response, as the subagent noted. prose-check exit 0. (2026-12-07T17:53:09Z)
 - OS gap: local macos, CI ubuntu (2026-12-07T17:53:09Z)
 - Checks: clean-clone suite 179 tests, 178 pass, 0 fail, 1 skipped. baseline-failures check: 0 new. Archetype gates: none installed. No library standards. Lint, typecheck, and build: none declared. (2026-12-07T17:53:09Z)
+- Accepted: AC-1 and AC-2 verified, AC-3 not-verifiable before the merge. Security: low, no critical or high finding. (2026-12-07T17:53:21Z)
+- Complete: P3 (2026-12-07T17:53:21Z)
