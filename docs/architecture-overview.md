@@ -44,6 +44,7 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 |------------|-------|-----------|
 | `plan/north-star.md` | the human | ravintio-north-star (reads, and sets `status`) |
 | `plan/roadmap.md`, `plan/current/`, `plan/_archive/` | ravintio-north-star | the human (reads and edits the roadmap) |
+| `plan/token-baseline.md` | ravintio-north-star | the human (reads the meter tables) |
 | `docs/adr/` | ravintio-north-star | the human |
 
 ## External Dependencies
