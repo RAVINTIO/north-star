@@ -45,3 +45,18 @@ P0 exchange (version): Q: What bump? / A: Minor, 0.3.0 to 0.4.0. No rule changes
 Run speed: standard (2026-12-07T00:43:48Z)
 Design confirmed: agent (2026-12-07T00:43:48Z)
 - Complete: P0 (2026-12-07T00:44:01Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T00:44:02Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
