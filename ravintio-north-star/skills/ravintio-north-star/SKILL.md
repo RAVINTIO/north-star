@@ -61,12 +61,12 @@ You may add, split, reorder, or drop `planned` rows when a feature teaches you s
 
 ### Step 5: Merge and reset
 
-Ship raises the PR and waits for CI. In each step below, `{sha}` is the PR head commit, `head.sha` from the create call. Never pass the squash commit. Then:
+Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never the squash commit. Then:
 
 1. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` in the foreground with a `timeout` of 600000. If the call ends on the time limit, run it again.
 2. If it exits 3, no check run started. Stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
 3. If it exits 1, fix the failed check on the branch, push, and wait again. After 5 attempts, take the 5-attempt stop.
-4. When every check passes, merge with one allowed shape, as a command on its own with no pipe and no redirect:
+4. When every check passes, merge with one allowed shape, as a command on its own, with no pipe:
    - `gh pr merge {n} --squash --delete-branch`
    - `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash` where the host refuses `gh pr`
 5. If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
@@ -76,7 +76,7 @@ Ship raises the PR and waits for CI. In each step below, `{sha}` is the PR head 
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
    - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}`.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
-7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. It writes the merge records and exits 2 with no change if a read fails. Commit them on the new branch in one commit. They ship with the next feature.
+7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root. Commit them on the new branch in one commit. They ship with the next feature.
 
 Go back to Step 3.
 

@@ -85,3 +85,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-12-07T23:27:27Z)
 - GREEN: U3 (2026-12-07T23:27:34Z)
 - Done: U3 (content, inline, none, 2026-12-07T23:27:34Z)
+- Rework: REQ-001 (U1): the skill bodies passed the cap by 137 characters. The agent shortened the new text and cut a script description from item 7 (2026-12-07T23:28:05Z)
+- Deviation: item 4 names a pipe but not a redirect, to stay under the body cap. The guard still blocks both (2026-12-07T23:28:05Z)
