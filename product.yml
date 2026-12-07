@@ -1,9 +1,9 @@
 # product.yml: product-level manifest.
 id: "ravintio-north-star"
 name: "Ravintio North Star"
-version: "0.5.0"
+version: "0.6.0"
 feature: "0000001-init"
 versionPolicy: "explicit"
 
 # The command that P0, P2, and P3 run for the baseline and the full suite.
-baselineCommand: "node --test 'ravintio-north-star/tests/*.test.mjs'"
+baselineCommand: "node --test --test-reporter=tap 'ravintio-north-star/tests/*.test.mjs'"

@@ -33,3 +33,43 @@ ADR-0037 sets this record. Each later cut measures the same kind of run and comp
 - Cache reads make 97.8% of the total.
 - P0 holds 30% of the total, the largest share of any phase.
 - The window starts at the Pipeline start. The session start before it falls outside the count. That covers the first skill load and the resume check.
+
+## Re-measure: 0000049-remeasure-run
+
+ADR-0039 sets this section. The run measures the first token cut (ADR-0038).
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000049-remeasure-run` |
+| PR | [#5](https://github.com/RAVINTIO/ravintio-north-star/pull/5) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` |
+| Run window | `2026-12-07T14:04:52Z` to `2026-12-07T14:10:40Z` |
+| Measured | `2026-12-07T14:11:34Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000049-remeasure-run-2026-12-07/build-log.md` |
+| Sessions | One main session and one subagent (the P3 docs edit pass) |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 36 | 1292497 | 35262 | 1327795 | 18 |
+| P1 | 18 | 888555 | 17508 | 906081 | 9 |
+| P2 | 14 | 784965 | 8540 | 793519 | 7 |
+| P3 | 20 | 836820 | 51557 | 888397 | 10 |
+| P4 | 26 | 1661862 | 14884 | 1676772 | 12 |
+| Total | 114 | 5464699 | 127751 | 5592564 | 56 |
+
+### Change from the baseline
+
+| Measure | Baseline | This run | Change |
+|---------|----------|----------|--------|
+| Total input tokens | 6180115 | 5592564 | -587551 (-9.5%) |
+| Responses | 61 | 56 | -5 (-8.2%) |
+| Mean tokens per response | 101313 | 99867 | -1446 (-1.4%) |
+
+### Notes
+
+- Most of the drop comes from 5 fewer responses. The mean context per response fell by 1.4% only.
+- The meter cannot split the response drop between the cut and the run's own path, so the cut's share is unknown.
+- P0 fell by 544,582 tokens and 6 responses. P4 rose by 226,587 tokens and 2 responses.
+- The session held a short exchange about the remote rename before the Pipeline start. That text stayed in each response's context, so this run reads slightly high.

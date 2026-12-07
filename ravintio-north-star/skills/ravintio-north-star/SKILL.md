@@ -89,7 +89,7 @@ You may add, split, reorder, or drop `planned` rows when a feature teaches you s
 
 Ship raises the PR and waits for CI. Then:
 
-1. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` (ADR-0025). It reads `gh api repos/{owner}/{repo}/commits/{sha}/check-runs` and waits while any run has the status `queued` or `in_progress`. It exits 0 when every run passes, 1 when one fails, and 3 on time-out.
+1. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` (ADR-0025). It reads `gh api repos/{owner}/{repo}/commits/{sha}/check-runs` and waits while any run has the status `queued` or `in_progress`. It exits 0 when every run passes, 1 when one fails, and 3 on time-out. Run it in the foreground with a `timeout` of 600000. If the call ends on the time limit, run it again.
 2. If no check run starts within 10 minutes, the script exits 3. Stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
 3. A failed check counts as a failing check. Fix it on the branch, push, and wait again. After 5 attempts, take the 5-attempt stop.
 4. When every check passes, merge with one allowed shape, as a command on its own:

@@ -45,6 +45,8 @@
 | [ADR-0037](adr/0037-baseline-record.md) | Meter the baseline run after the merge and keep it in `plan/token-baseline.md` | accepted |
 | [ADR-0038](adr/0038-first-token-cut.md) | Move trigger-only phase skill text into reference files | accepted |
 | [ADR-0039](adr/0039-remeasure-record.md) | Add each re-measure run beside the baseline in `plan/token-baseline.md` | accepted |
+| [ADR-0040](adr/0040-response-cut-rows.md) | Add a response cut and a second re-measure to the roadmap | accepted |
+| [ADR-0041](adr/0041-join-steps.md) | Join pipeline steps into fewer responses, and print the baseline as TAP | accepted |
 
 ## Status key
 
