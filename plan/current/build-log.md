@@ -65,14 +65,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:32:41Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:34:33Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `112` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U1 (2026-12-07T23:33:06Z)
 - GREEN: U1 (2026-12-07T23:33:36Z)
@@ -80,3 +80,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: U1 cycle 1: the reviewer found no change worth making (2026-12-07T23:34:13Z)
 - Done: U1 (code, haiku, low, 2026-12-07T23:34:13Z)
 - RED: U2 (2026-12-07T23:34:14Z)
+- GREEN: U2 (2026-12-07T23:34:21Z)
+- Done: U2 (content, inline, none, 2026-12-07T23:34:22Z)
+- Deviation: U2 left docs/architecture-overview.md unchanged. The docs check asked for no update (2026-12-07T23:34:22Z)
+- Tests run: full suite: 193 passed, 0 failed (2026-12-07T23:34:33Z) (2026-12-07T23:34:33Z)
+- Complete: P2 (2026-12-07T23:34:33Z)
