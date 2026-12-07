@@ -103,7 +103,7 @@ node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
 
 ### Step 8: Clear sentinels
 
-<!-- rule: orc-ship-clear-markers --> Delete `plan/.run-mode` and `plan/.feature-id` if present. Stage the deletions and commit. Confirm with `git ls-files` that none remain tracked. Then run `git ls-files -ci --exclude-standard`. If it lists a file, stop with `P4 Ship: Blocked: a committed file matches an ignore rule: {files}`, unstage it, and never force-add.
+<!-- rule: orc-ship-clear-markers --> Delete `plan/.run-mode` and `plan/.feature-id` if present. Stage the deletions and commit. Confirm with `git ls-files` that no `plan/.orchestrator-*`, `plan/.run-*`, or `plan/.feature-id` file remains tracked. Then run `git ls-files -ci --exclude-standard`. If it lists a file, stop with `P4 Ship: Blocked: a committed file matches an ignore rule: {files}`, unstage it, and never force-add.
 
 Do this before any push.
 

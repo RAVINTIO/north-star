@@ -12,7 +12,7 @@ model: haiku
 ## Hard Limits
 
 1. Write **one test** per invocation.
-2. Do **not** write implementation code. No stub either, unless the test framework needs one to run.
+2. Do **not** write implementation code. Write no stub either, unless the test framework needs one to run.
 3. If the test passes before you write any implementation, it is invalid. The test MUST exit non-zero (RED) on first run.
 4. Credentials are never in your context.
 5. Do not run the full test suite. Run only this one test.

@@ -93,3 +93,20 @@ Run speed: standard (2026-12-07T19:04:50Z)
 - Tests run: REQ-001 (U2): docs-check ship, prose-check, consistency-check (2026-12-07T19:07:22Z)
 - Tests run: full suite: 181 passed, 0 failed (2026-12-07T19:07:34Z)
 - Complete: P2 (2026-12-07T19:07:35Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T19:07:39Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Docs edit pass: 1 cycle. The subagent fixed one fragment in ravintio-test-writer and flagged two cuts that took a live instruction. prose-check exit 0 on 16 files. (2026-12-07T19:09:46Z)
+- Rework: REQ-001 (U1): the loop-runner toggle line now bans edits too. Ship Step 8 names every sentinel in its git ls-files check. The bodies hold 62,094 characters. (2026-12-07T19:09:46Z)

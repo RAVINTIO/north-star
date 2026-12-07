@@ -22,7 +22,7 @@ description: Canonical loop mechanics for every pipeline loop: state file conven
 - `report-only` → run the loop, write findings/verdicts, block nothing, mutate nothing.
 - `on` → verdicts gate progression per the owning skill's rules.
 
-The pipeline never creates `ravintio-overrides/loop-toggles.yml`.
+The pipeline never creates or edits `ravintio-overrides/loop-toggles.yml`.
 
 ## Loop State (per instance)
 
