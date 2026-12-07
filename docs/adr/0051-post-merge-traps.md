@@ -19,11 +19,11 @@ Three traps each cost a response in this session:
 
 - North-star Step 5 says `{sha}` but never defines it. The agent passed the squash commit, and `post-squash.mjs` exited 2.
 - Step 5 says to run the merge on its own, but names no pipe. The guard blocked a merge piped to `tail`.
-- The guard message says to search with the Grep tool. This host offers none, and a grep in Bash that named the merge command tripped the guard again.
+- The guard message says to search with the Grep tool. This host offers none. The guard then blocked a grep in Bash that named the merge command.
 
 ## Decision
 
-1. Step 5 defines `{sha}` as the PR head commit, `head.sha` from the create call, and never the squash commit.
+1. Step 5 defines `{sha}` as the PR head commit. That value is `head.sha` from the create call, never the squash commit.
 2. Step 5 item 4 bans a pipe or a redirect on the merge command.
 3. The guard message and rule `ob-hook-merge-guard` name two search routes: the Grep tool, or a read whose text names no merge command.
 4. The guard match logic stays the same.
@@ -50,7 +50,7 @@ Three traps each cost a response in this session:
 - Step 5 grows by two sentences.
 
 **Risks:**
-- A future host renames `head.sha`. The script still exits 2 with a clear message.
+- If a future host renames `head.sha`, the script still exits 2 with a clear message.
 
 ## Related ADRs
 
