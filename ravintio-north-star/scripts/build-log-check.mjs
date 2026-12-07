@@ -263,7 +263,8 @@ const merged = /^\s*[-*]\s*Merged:\s*PR #\d+ \(/m.test(text);
 
 // Check 10: a phase Start is not later than the first commit of its artifacts (0000576).
 // The first artifact commit is the oldest commit after the one that added the log
-// that touches the phase's artifact paths, on the first-parent line without merges. P2 counts any path outside plan/ and docs/.
+// that touches the phase's artifact paths, on the first-parent line without merges.
+// P2 counts any path outside plan/ and docs/, except the paths listed below.
 // A phase with no such commit, a skipped phase, and a log outside git are skipped.
 // P0 writes product.yml, so the P2 paths leave it out. P1 writes each component
 // manifest and data contract, so the P2 paths leave out src/*/component.yml and
