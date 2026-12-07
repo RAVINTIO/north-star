@@ -103,3 +103,18 @@ Design confirmed: agent (2026-12-07T00:35:03Z)
 - Checks: library audit, lint, typecheck, build not applicable (no code or dependency change). Archetype gates: none installed, exit 0. Self-correct cycles: 0 (2026-12-07T00:38:11Z)
 - Docs edit pass: 1 subagent (primary tier) on token-meter.md, decisions-index.md, and the changelog. 1 cycle, no change, prose-check exit 0 (2026-12-07T00:38:11Z)
 - Complete: P3 (2026-12-07T00:38:12Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T00:38:20Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
