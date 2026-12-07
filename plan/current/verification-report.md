@@ -1,0 +1,20 @@
+# Verification Report - 0000044-baseline-run
+
+## Setup
+
+- No service to start. The change is one doc line, and the meter is a local script.
+- The agent ran each check in the working tree on the feature branch.
+
+## Criteria
+
+| Criterion | Method | Outcome | Observation |
+|-----------|--------|---------|-------------|
+| AC-1 The doc line | File read, `docs-check.mjs ship`, `prose-check.mjs check`, full suite | verified | `ravintio-north-star/docs/token-meter.md:18` holds the line under Commands. Docs check exit 0. The suite result is in the acceptance evidence |
+| AC-2 A one-line change | `git diff --numstat origin/main -- ravintio-north-star/` | verified | One file, 1 line added, 0 removed |
+| AC-3 The baseline record | Meter run on the live build log | not-verifiable | The record needs the merged run (ADR-0037). The P4 merge step writes it. A pre-merge run read a non-zero response count in P0 to P3, so the meter reads this run's transcript |
+| NFR-001 Small run | Same as AC-2 | verified | 1 added line under `ravintio-north-star/` |
+| NFR-002 Counts only | Meter output read | verified | The table holds phase names and numbers only |
+
+## Pre-merge meter run
+
+At P3 start the meter read 43 responses across P0 to P3, with 3,936,722 input tokens in total. Cache reads made 97% of them.
