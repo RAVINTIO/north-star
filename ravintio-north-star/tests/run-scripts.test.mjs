@@ -30,8 +30,8 @@ function repo(t, { status = "planned", other = "shipped", speed = "fast" } = {})
   return dir;
 }
 
-const start = (dir, args = [FID], clock = "2026-12-06T06:00:00Z") =>
-  runScript("scripts/run-start.mjs", args, { cwd: dir, env: { RAVINTIO_MARK_CLOCK: clock } });
+const start = (dir, args = [FID], clock = "2026-12-06T06:00:00Z", sessionId = "") =>
+  runScript("scripts/run-start.mjs", args, { cwd: dir, env: { RAVINTIO_MARK_CLOCK: clock, CLAUDE_CODE_SESSION_ID: sessionId } });
 
 const snapshot = (dir) => ["plan/roadmap.md", "plan/.orchestrator-active", "plan/.run-speed", "plan/current/build-log.md"]
   .map((f) => (existsSync(join(dir, f)) ? readFileSync(join(dir, f), "utf8") : null));
@@ -54,6 +54,24 @@ test("req-001-run-start: the script sets the row, writes the sentinels, and open
   assert.match(log, /\| End \| `pending` \|/);
   assert.match(r.stdout, /clean-clone-test\.mjs -- sh -c "node --test"/);
   assert.match(r.stdout, /plan\/roadmap\.md/);
+});
+
+// 0000059 ADR-0049: the ack holds the session id when the environment gives a valid one.
+test("req-001-ack-session-id: a valid CLAUDE_CODE_SESSION_ID goes to the ack", (t) => {
+  const dir = repo(t);
+  const id = "df55e41f-805b-48b1-a432-0b5fd68ec486";
+  const r = start(dir, [FID], "2026-12-06T06:00:00Z", id);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(readFileSync(join(dir, "plan/.orchestrator-ack"), "utf8"), `${id}\n`);
+});
+
+test("req-001-ack-session-id: an empty or malformed id falls back to the run time", (t) => {
+  for (const bad of ["", "a b", "x\ny", "../etc", "a".repeat(81)]) {
+    const dir = repo(t);
+    const r = start(dir, [FID], "2026-12-06T06:00:00Z", bad);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(readFileSync(join(dir, "plan/.orchestrator-ack"), "utf8"), "2026-12-06T06:00:00Z\n", JSON.stringify(bad));
+  }
 });
 
 test("req-001-run-start: each refusal exits 2 and changes no file", (t) => {
