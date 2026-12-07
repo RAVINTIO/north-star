@@ -1,7 +1,7 @@
 ---
 title: "ADR 0050: Prose checks at write time"
 summary: "build-log-phase.mjs line refuses a prose breach, and an advisory PostToolUse hook reports breaches after a Write or Edit."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
