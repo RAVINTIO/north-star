@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T00:33:13Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T00:35:26Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `133` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -43,3 +43,4 @@ P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line, the
 P0 exchange (version): Q: What bump? / A: Minor, 0.2.0 to 0.3.0, the feature-run default. No breaking change. Source: product.yml and p0-start-version-bump.
 Run speed: standard (2026-12-07T00:35:03Z)
 Design confirmed: agent (2026-12-07T00:35:03Z)
+- Complete: P0 (2026-12-07T00:35:26Z)
