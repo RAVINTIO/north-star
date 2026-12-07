@@ -1,7 +1,7 @@
 ---
 title: "ADR 0039: Re-measure record"
 summary: "Each re-measure run adds its meter table and its change from the baseline to plan/token-baseline.md."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

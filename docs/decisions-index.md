@@ -44,7 +44,7 @@
 | [ADR-0036](adr/0036-token-meter-count.md) | Count each response once and place it by build-log phase | accepted |
 | [ADR-0037](adr/0037-baseline-record.md) | Meter the baseline run after the merge and keep it in `plan/token-baseline.md` | accepted |
 | [ADR-0038](adr/0038-first-token-cut.md) | Move trigger-only phase skill text into reference files | accepted |
-| [ADR-0039](adr/0039-remeasure-record.md) | Add each re-measure run beside the baseline in `plan/token-baseline.md` | proposed |
+| [ADR-0039](adr/0039-remeasure-record.md) | Add each re-measure run beside the baseline in `plan/token-baseline.md` | accepted |
 
 ## Status key
 
