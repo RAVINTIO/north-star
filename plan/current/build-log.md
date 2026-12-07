@@ -76,3 +76,4 @@ Design confirmed: agent (2026-12-07T00:35:03Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-07T00:36:39Z)
