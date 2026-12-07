@@ -114,3 +114,48 @@ ADR-0039 sets this section. The run measures the response cut (ADR-0041).
 - A context compaction ran before the Pipeline start. The summary it left stayed in each response's context, so the mean reads high.
 - The agent also put more commands in each call than the ADR-0041 rules ask, and it copied plan files from the 0000049 archive. The meter cannot split the drop between those habits and the rules.
 - P4 fell by 745,310 tokens and 5 responses from 0000049, because the CI wait ended in one foreground call. P1 rose by 130,644 tokens, because the consistency check asked for a living docs unit.
+
+## Re-measure: 0000054-remeasure-run-3
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run measures the context cut (ADR-0043).
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000054-remeasure-run-3` |
+| PR | [#10](https://github.com/RAVINTIO/ravintio-north-star/pull/10) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md`, plus ADR-0044 and its row in `docs/decisions-index.md` |
+| Run window | `2026-12-07T17:49:24Z` to `2026-12-07T17:54:54Z` |
+| Measured | `2026-12-07T17:55:23Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000054-remeasure-run-3-2026-12-07/build-log.md` |
+| Sessions | One main session and one subagent (the P3 docs edit pass) |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 32 | 1090292 | 29588 | 1119912 | 16 |
+| P1 | 26 | 1233126 | 20131 | 1253283 | 13 |
+| P2 | 10 | 525852 | 2741 | 528603 | 5 |
+| P3 | 20 | 862326 | 50920 | 913266 | 10 |
+| P4 | 22 | 1420129 | 15063 | 1435214 | 11 |
+| Between phases | 2 | 81971 | 1714 | 83687 | 1 |
+| Total | 112 | 5213696 | 120157 | 5333965 | 56 |
+
+### Change from the baseline and from 0000051
+
+| Measure | Baseline | 0000051 | This run | Change from baseline | Change from 0000051 |
+|---------|----------|---------|----------|----------------------|---------------------|
+| Total input tokens | 6180115 | 4028390 | 5333965 | -846150 (-13.7%) | +1305575 (+32.4%) |
+| Responses | 61 | 37 | 56 | -5 (-8.2%) | +19 (+51.4%) |
+| Mean tokens per response | 101313 | 108875 | 95249 | -6064 (-6.0%) | -13626 (-12.5%) |
+
+### Notes
+
+- The mean per response fell to 6.0% below the baseline. It fell by 12.5% from 0000051.
+- The session began after `/clear`, with no compacted summary. The 0000051 run carried a summary in each response. The meter cannot split the fall in the mean between that difference and the context cut.
+- The total rose by 32.4% from 0000051, because the run used 19 more responses. P0 rose from 9 to 16 responses, and P1 from 9 to 13.
+- Three hook blocks each added a response:
+  - the strict-mode ack in P0 (backlog 0000055)
+  - a sentence of 26 words in P1
+  - a commit subject of 74 characters in P2
+- The P1 consistency check asked for a write under `docs/`, so the plan added ADR-0044. That added responses in P1 and P3.
