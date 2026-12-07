@@ -1,6 +1,6 @@
 ---
 title: "ADR 0052: The P1 manifest is not a P2 artifact"
-summary: "Check 10 in build-log-check.mjs leaves src/*/component.yml and src/*/docs/** out of the P2 paths, and the roadmap runs the fix as row 14."
+summary: "Check 10 in build-log-check.mjs leaves src/*/component.yml and src/*/docs/** out of the P2 paths. The roadmap runs the fix as row 14."
 status: "proposed"
 component: "ravintio-north-star"
 version: "0.1.0"
