@@ -22,6 +22,15 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 8 | 0000054-remeasure-run-3 | Third re-measure run | A one-line text change runs P0 to P4 after the context cut, and its meter total compares with the baseline | shipped | [#10](https://github.com/RAVINTIO/ravintio-north-star/pull/10) |
 | 9 | 0000057-body-trim | Body trim | `CLAUDE.md` and the skill bodies lose waffle, change history, and script descriptions, and the tests stop pinning that text | shipped | [#12](https://github.com/RAVINTIO/ravintio-north-star/pull/12) |
 | 10 | 0000058-remeasure-run-4 | Fourth re-measure run | A one-line text change runs P0 to P4 after the body trim, and its meter total compares with the baseline | shipped | [#13](https://github.com/RAVINTIO/ravintio-north-star/pull/13) |
+| 11 | 0000059-ack-session-id | Ack session id | `run-start.mjs` writes the session id to the ack, so the strict-mode banner costs no response | planned | - |
+| 12 | 0000060-prose-at-write | Prose at write | The agent sees a prose breach when it writes a line, so no commit block costs a response | planned | - |
+| 13 | 0000061-post-merge-traps | Post-merge traps | The post-merge steps name the PR head SHA and a merge command with no pipe | planned | - |
+| 14 | 0000062-remeasure-docs-unit | Re-measure docs unit | A re-measure plan holds a living docs unit, so the consistency check passes first time | planned | - |
+| 15 | 0000063-inline-docs-pass | Inline docs pass | A small diff runs the docs edit pass inline, with no subagent | planned | - |
+| 16 | 0000064-bash-output | Shorter Bash output | The pack scripts and the agent's reads print less into each response | planned | - |
+| 17 | 0000065-meter-loop-end | Meter the loop end | The meter counts the post-merge record and report work | planned | - |
+| 18 | 0000066-remeasure-run-5 | Fifth re-measure run | A one-line text change runs P0 to P4 after the fixes, and its meter total compares with the baseline | planned | - |
+| 19 | 0000067-remeasure-run-6 | Sixth re-measure run | The same run again, so two runs show the spread | planned | - |
 
 ## Change log
 
@@ -52,3 +61,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T19:12:04Z: 0000057-body-trim set to shipped (PR 12 squashed into main).
 - 2026-12-07T22:10:40Z: 0000058-remeasure-run-4 set to active (first planned row).
 - 2026-12-07T22:15:39Z: 0000058-remeasure-run-4 set to shipped (PR 13 squashed into main).
+- 2026-12-07T23:07:26Z: 0000059 to 0000067 added (the human asked to fix every outstanding review and backlog item, ADR-0048).

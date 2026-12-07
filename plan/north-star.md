@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -16,6 +16,17 @@ Measure a baseline first with a very small run, such as a one-line text change. 
 Then lower the context that each response re-reads. The second re-measure showed a mean of 108,875 tokens per response, 7.5% above the baseline. Cut the largest source of that context the pack owns, and measure the same small run again.
 
 Then cut the overexplanation from `CLAUDE.md` and the skill bodies: waffle, change history, and descriptions of what a script or hook already does. Remove the tests that pin that text. Measure the same small run again.
+
+Then fix every outstanding item from the 0000058 review and the backlog, and measure the same small run twice:
+
+- Write the session id to the ack, so the strict-mode banner stops costing a response.
+- Run the prose check when the agent writes a line, not only at commit.
+- Document the two post-merge traps: the PR head SHA for `post-squash.mjs`, and a merge command with no pipe.
+- Give each re-measure run a living docs unit by default.
+- Keep the docs edit pass inline for a small diff.
+- Shorten the Bash output of the pack scripts and the agent's own reads.
+- Meter the loop end as well as P0 to P4.
+- Repeat the re-measure, so two runs show the normal spread.
 
 ## Limits
 
