@@ -15,6 +15,7 @@ version: "0.1.0"
 - Add `--json` to get the same numbers as JSON.
 
 The build log is `plan/current/build-log.md` during a run, or the archived log after ship.
+Run the meter on the archived log after the merge to count P4 as well.
 
 ## What the script does
 
