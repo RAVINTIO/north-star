@@ -77,3 +77,7 @@ Run speed: standard (2026-12-07T16:31:15Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-07T16:32:24Z)
+- GREEN: U1 (2026-12-07T16:32:31Z)
+- Done: U1 (content, inline, none, 2026-12-07T16:32:31Z)
+- Tests run: REQ-001: grep of the doc line, prose-check, docs-check ship (2026-12-07T16:32:31Z)
