@@ -78,3 +78,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2 (2026-12-07T23:18:12Z)
 - Rework: REQ-002 (U2): the baseline test expected one of two breaches, unlike prose-check. The agent aligned it with the prose-check report (2026-12-07T23:18:23Z)
 - GREEN: U1 (2026-12-07T23:18:30Z)
+- Refactor: U1 no change worth making (2026-12-07T23:18:57Z)
+- Rework: REQ-002 (U2): the agent's test edit left a stray fragment. The agent removed it (2026-12-07T23:19:17Z)
+- GREEN: U2 (2026-12-07T23:19:25Z)
