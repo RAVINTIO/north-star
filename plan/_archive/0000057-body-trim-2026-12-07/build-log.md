@@ -120,9 +120,9 @@ Run speed: standard (2026-12-07T19:04:50Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:10:20Z` |
-| End | `2026-12-07T19:10:30Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `10` |
+| End | `2026-12-07T19:11:41Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `81` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -132,6 +132,7 @@ Run speed: standard (2026-12-07T19:04:50Z)
 - Self-corrections: 1 (2026-12-07T19:10:30Z)
 - Complete: P4 (2026-12-07T19:10:30Z)
 
+- P4 closed: 2026-12-07T19:11:41Z
 ---
 
 ## Summary
@@ -139,8 +140,8 @@ Run speed: standard (2026-12-07T19:04:50Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `9` |
-| Total wall clock (s) | `576` |
+| Total wall clock | `10` |
+| Total wall clock (s) | `647` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -148,3 +149,5 @@ Run speed: standard (2026-12-07T19:04:50Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+- CI duration: 18s (run 47899384560, 2026-12-07T19:12:04Z)
+- Merged: PR #12 (2026-12-07T19:11:41Z)
