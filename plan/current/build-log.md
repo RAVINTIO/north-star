@@ -82,3 +82,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-002 (U2): the agent's test edit left a stray fragment. The agent removed it (2026-12-07T23:19:17Z)
 - GREEN: U2 (2026-12-07T23:19:25Z)
 - U2 setup wiring: the agent wired setup.sh and the local settings inline, and ran setup twice in a temp repo with the same result (2026-12-07T23:20:17Z)
+- Refactor: U2 no change worth making (2026-12-07T23:20:41Z)
+- RED: U3 (2026-12-07T23:20:49Z)
+- GREEN: U3 (2026-12-07T23:21:03Z)
+- Done: U3 (content, inline, none, 2026-12-07T23:21:03Z)
+- Rework: U3: the overview passed 800 words. The agent cut the new text and a duplicate 0000059 sentence (2026-12-07T23:21:04Z)
