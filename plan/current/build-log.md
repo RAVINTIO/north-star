@@ -119,3 +119,18 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 - Docs edit pass: 1 cycle on ravintio-north-star/docs/token-meter.md. Added the run-window step, split the between-phases step, softened the zero-count limit, widened the exit 2 row. prose-check exit 0 (2026-12-07T00:00:18Z)
 - Accepted: agent, all criteria verified, no open critical or high finding (2026-12-07T00:00:47Z)
 - Complete: P3 (2026-12-07T00:00:47Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T00:00:52Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
