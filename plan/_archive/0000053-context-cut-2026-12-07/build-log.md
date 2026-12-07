@@ -114,9 +114,9 @@ Run speed: standard (2026-12-07T16:48:37Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T16:56:51Z` |
-| End | `2026-12-07T16:57:04Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `13` |
+| End | `2026-12-07T16:58:12Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `81` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -126,6 +126,7 @@ Run speed: standard (2026-12-07T16:48:37Z)
 - Self-corrections: 2 (a passive trigger refused at commit, and a docs-check run before the commit it reads) (2026-12-07T16:57:04Z)
 - Complete: P4 (2026-12-07T16:57:04Z)
 
+- P4 closed: 2026-12-07T16:58:12Z
 ---
 
 ## Summary
@@ -133,8 +134,8 @@ Run speed: standard (2026-12-07T16:48:37Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `10` |
-| Total wall clock (s) | `639` |
+| Total wall clock | `11` |
+| Total wall clock (s) | `707` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -142,3 +143,5 @@ Run speed: standard (2026-12-07T16:48:37Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 15s (run 47872822586, 2026-12-07T16:58:32Z)
+- Merged: PR #9 (2026-12-07T16:58:12Z)
