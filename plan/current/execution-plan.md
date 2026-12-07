@@ -50,6 +50,7 @@ flowchart LR
 | Cause | Test | Unit |
 |-------|------|------|
 | Output change (meter doc line) | none found | U1 |
+| Output change (decisions index row) | none found | U1 |
 | Version bump to 0.11.0 | none found (the fixture `tests/fixtures/0000029-build-log.md` quotes an old version as data) | U1 |
 
 ## Branch-point reads
@@ -57,12 +58,14 @@ flowchart LR
 | File | Commit read | Unit |
 |------|-------------|------|
 | `ravintio-north-star/docs/token-meter.md` | 7e6f86b | U1 |
+| `docs/decisions-index.md` | 47449b0 | U1 |
+| `docs/adr/0047-remeasure-clean-start.md` | new | U1 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 (living docs) | none | `ravintio-north-star/docs/token-meter.md` | 1 | The only unit of the run | none |
+| U1 (living docs) | none | `ravintio-north-star/docs/token-meter.md`, `docs/decisions-index.md`, `docs/adr/0047-remeasure-clean-start.md` | 1 | The only unit of the run | none |
 
 ## Assumptions
 
