@@ -55,6 +55,7 @@
 | [ADR-0047](adr/0047-remeasure-clean-start.md) | Start each re-measure run after `/clear` | accepted |
 | [ADR-0048](adr/0048-review-fix-rows.md) | Add seven review fixes and two re-measures to the roadmap | accepted |
 | [ADR-0049](adr/0049-ack-session-id.md) | Write the session id to the ack in `run-start.mjs` | accepted |
+| [ADR-0050](adr/0050-prose-at-write.md) | Check prose when a build-log line or a Markdown file is written | proposed |
 
 ## Status key
 
