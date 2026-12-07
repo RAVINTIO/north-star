@@ -19,7 +19,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 5 | 0000050-response-cut | Response cut | A small run needs fewer responses, and its phases join steps that ran one after another | shipped | [#6](https://github.com/RAVINTIO/ravintio-north-star/pull/6) |
 | 6 | 0000051-remeasure-run-2 | Second re-measure run | A one-line text change runs P0 to P4 after the response cut, and its meter total compares with the baseline | shipped | [#7](https://github.com/RAVINTIO/ravintio-north-star/pull/7) |
 | 7 | 0000053-context-cut | Context cut | The largest pack-owned source of context per response shrinks, and a small run reads a lower mean per response | shipped | [#9](https://github.com/RAVINTIO/ravintio-north-star/pull/9) |
-| 8 | 0000054-remeasure-run-3 | Third re-measure run | A one-line text change runs P0 to P4 after the context cut, and its meter total compares with the baseline | active | - |
+| 8 | 0000054-remeasure-run-3 | Third re-measure run | A one-line text change runs P0 to P4 after the context cut, and its meter total compares with the baseline | shipped | [#10](https://github.com/RAVINTIO/ravintio-north-star/pull/10) |
 
 ## Change log
 
@@ -44,3 +44,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T16:46:25Z: 0000053-context-cut set to active (first planned row).
 - 2026-12-07T16:58:32Z: 0000053-context-cut set to shipped (PR 9 squashed into main).
 - 2026-12-07T17:49:24Z: 0000054-remeasure-run-3 set to active (first planned row).
+- 2026-12-07T17:55:19Z: 0000054-remeasure-run-3 set to shipped (PR 10 squashed into main).
