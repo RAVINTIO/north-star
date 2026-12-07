@@ -52,12 +52,14 @@ Run speed: standard (2026-12-07T17:50:32Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T17:50:48Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T17:51:55Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `67` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Consistency check: clean after one fix (the living docs unit had no path under docs/). ADR-0044 makes the mean per response part of each re-measure record. No dependency changes. (2026-12-07T17:51:55Z)
+- Complete: P1 (2026-12-07T17:51:55Z)
