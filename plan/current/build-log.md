@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T17:49:24Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T17:50:38Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `74` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -40,3 +40,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Strict-mode banner fired after the baseline. The agent wrote the session id to `plan/.orchestrator-ack`. (2026-12-07T17:50:10Z)
 - Track: light. Reason: one line of doc text plus a measured comparison record. No new component, no schema change. (2026-12-07T17:50:10Z)
 - Adoption mode: standard-iterative (signal: pack source beside the 0000053 archive). Version: 0.8.0 to 0.9.0 (minor, the feature-run default). (2026-12-07T17:50:10Z)
+- P0 exchange (behaviour): Q: What changes? / A: One line in `ravintio-north-star/docs/token-meter.md` says each re-measure also compares the mean per response. Source: roadmap row 8, ADR-0039, ADR-0042. (2026-12-07T17:50:32Z)
+- P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line and the suite passes. After the merge, `plan/token-baseline.md` gains the comparison with the mean per response. Source: ADR-0039, the north star. (2026-12-07T17:50:32Z)
+- P0 exchange (version): Q: Which bump? / A: Minor, 0.8.0 to 0.9.0. Source: the feature-run default. (2026-12-07T17:50:32Z)
+Design confirmed: agent (2026-12-07T17:50:32Z)
+Run speed: standard (2026-12-07T17:50:32Z)
+- Complete: P0 (2026-12-07T17:50:38Z)
