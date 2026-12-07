@@ -35,3 +35,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Baseline: started 2026-12-07T14:05:00Z, output in the session scratchpad (`baseline-0000049.txt`). Result: 172 tests, 172 pass, 0 fail. `baseline-failures.mjs record` cannot read the spec reporter (backlog 0000046), so the agent wrote `baseline-failures.md` by hand.
+Backlog pickup: 0000046-baseline-spec-reporter left open. It changes a script, and this row is a one-line text change. Skills inbox: empty. Repo instructions: none (`ravintio-overrides/instructions/` absent).
+Track: light. Reason: one line of doc text plus a measured comparison record. No new component, no schema change.
+Adoption mode: standard-iterative (signal: pack source beside the 0000045 archive). Version: 0.4.0 to 0.5.0 (minor, the feature-run default).
+P0 exchange (behaviour): Q: What changes? / A: One line in `ravintio-north-star/docs/token-meter.md` names the baseline record, as the baseline run changed one line in the same file. Source: roadmap row 4, ADR-0038.
+P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line, the prose check passes, and the full suite passes. After the merge the meter runs on the archived log, and `plan/token-baseline.md` gains the comparison table. Source: ADR-0037, ADR-0038.
+P0 exchange (version): Q: Which bump? / A: Minor, 0.4.0 to 0.5.0. Source: the feature-run default.
