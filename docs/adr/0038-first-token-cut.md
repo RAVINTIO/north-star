@@ -1,7 +1,7 @@
 ---
 title: "ADR 0038: First token cut"
 summary: "The first cut moves trigger-only sections of the four phase skill bodies into reference files."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
