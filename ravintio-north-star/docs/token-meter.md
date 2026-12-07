@@ -21,8 +21,9 @@ The build log is `plan/current/build-log.md` during a run, or the archived log a
 1. It reads the Pipeline start and the Start and End of each phase block from the build log. An End of `pending` reads as now.
 2. It reads every `*.jsonl` file in the transcript folder and in each `{session}/subagents/` folder.
 3. It keeps each `assistant` response with a `message.usage` field, and counts each `message.id` once.
-4. It places each response in the phase whose Start and End hold its timestamp. A response in the run window but in no phase counts under `between phases`.
-5. It prints one row per phase and a `Total` row.
+4. It skips each response outside the run window. The window runs from the Pipeline start to the latest End.
+5. It places each remaining response in the phase whose Start and End hold its timestamp. A response in the window but in no phase counts under `between phases`.
+6. It prints one row per phase and a `Total` row. The `between phases` row appears only when it holds a response.
 
 The default folder is `~/.claude/projects/{slug}`. The slug is the working directory with each `/` and `.` replaced by `-`.
 
@@ -38,13 +39,13 @@ The default folder is `~/.claude/projects/{slug}`. The slug is the working direc
 
 ## Limits
 
-- The output holds counts only and never holds message text.
+- The output shows counts only. It never shows message text.
 - The script counts every session in the folder that writes inside the run window. Run one session per project during a measured run.
-- A response count of 0 for a phase that ran shows a change in the transcript format.
+- A response count of 0 for a phase that ran can mean the transcript format changed.
 
 ## Exit codes
 
 | Code | Meaning |
 |------|---------|
 | 0 | The script printed the report |
-| 2 | The build log or the folder cannot be read, `--transcripts` has no value, or the log has no Pipeline start |
+| 2 | The script cannot read the build log or the folder, you gave no build log, `--transcripts` has no value, or the log has no readable Pipeline start |

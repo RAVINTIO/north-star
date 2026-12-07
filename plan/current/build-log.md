@@ -111,3 +111,9 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Tests run: full suite in a clean clone: 169 passed, 0 failed. baseline-failures check exit 0 (2026-12-07T00:00:18Z)
+- OS gap: local macos, CI ubuntu
+- Archetype gates: no gates installed, exit 0
+- Library audit: Node built-ins only, no installed library
+- Verify: 5 criteria and 2 NFRs verified by CLI run, 0 not-verifiable (2026-12-07T00:00:18Z)
+- Docs edit pass: 1 cycle on ravintio-north-star/docs/token-meter.md. Added the run-window step, split the between-phases step, softened the zero-count limit, widened the exit 2 row. prose-check exit 0 (2026-12-07T00:00:18Z)
