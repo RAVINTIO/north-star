@@ -42,3 +42,5 @@ P0 exchange (behaviour): Q: Which source does the cut target? / A: Pack instruct
 P0 exchange (behaviour): Q: What moves? / A: Sections of the four phase skill bodies that apply only on a trigger a light local run never meets. Each moves verbatim to a reference file with a Pack Index row that names the trigger. Test-pinned rules stay. Source: the orchestrator precedent of moved references.
 P0 exchange (acceptance): Q: How is it checked? / A: The four bodies shrink by at least 20% in characters. Every moved rule id exists once in the pack. The `.claude/` copies match, and the full suite passes. A later small run measures the token change (roadmap row 4). Source: ADR-0038.
 P0 exchange (version): Q: What bump? / A: Minor, 0.3.0 to 0.4.0. No rule changes meaning. Source: product.yml and p0-start-version-bump.
+Run speed: standard (2026-12-07T00:43:48Z)
+Design confirmed: agent (2026-12-07T00:43:48Z)
