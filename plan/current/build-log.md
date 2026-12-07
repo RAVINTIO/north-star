@@ -77,3 +77,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1 (2026-12-07T23:27:10Z)
 - GREEN: U1 (2026-12-07T23:27:17Z)
 - Done: U1 (content, inline, none, 2026-12-07T23:27:17Z)
+- RED: U2 (2026-12-07T23:27:18Z)
+- GREEN: U2 (2026-12-07T23:27:26Z)
+- Done: U2 (content, inline, none, 2026-12-07T23:27:26Z)
+- Deviation: U2 changes a hook message string and its pins. The agent ran it inline as text, with no TDD subagents (2026-12-07T23:27:26Z)
+- Tests run: REQ-001, REQ-002: north-star.test.mjs, host-commands.test.mjs, merge-guard.test.mjs (2026-12-07T23:27:26Z) (2026-12-07T23:27:26Z)
