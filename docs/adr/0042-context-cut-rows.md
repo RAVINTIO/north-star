@@ -1,7 +1,7 @@
 ---
 title: "ADR 0042: Context cut rows"
 summary: "The roadmap gains a cut to the context each response re-reads, and a third re-measure after it."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

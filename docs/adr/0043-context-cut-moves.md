@@ -1,7 +1,7 @@
 ---
 title: "ADR 0043: Context cut moves"
 summary: "Trigger-only text and text that CLAUDE.md repeats leave six skill bodies for reference files, under a cap of 53,286 characters."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
