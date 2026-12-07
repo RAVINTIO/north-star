@@ -23,8 +23,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 9 | 0000057-body-trim | Body trim | `CLAUDE.md` and the skill bodies lose waffle, change history, and script descriptions, and the tests stop pinning that text | shipped | [#12](https://github.com/RAVINTIO/ravintio-north-star/pull/12) |
 | 10 | 0000058-remeasure-run-4 | Fourth re-measure run | A one-line text change runs P0 to P4 after the body trim, and its meter total compares with the baseline | shipped | [#13](https://github.com/RAVINTIO/ravintio-north-star/pull/13) |
 | 11 | 0000059-ack-session-id | Ack session id | `run-start.mjs` writes the session id to the ack, so the strict-mode banner costs no response | shipped | [#15](https://github.com/RAVINTIO/ravintio-north-star/pull/15) |
-| 12 | 0000060-prose-at-write | Prose at write | The agent sees a prose breach when it writes a line, so no commit block costs a response | active | - |
-| 13 | 0000061-post-merge-traps | Post-merge traps | The post-merge steps name the PR head SHA and a merge command with no pipe | planned | - |
+| 12 | 0000060-prose-at-write | Prose at write | The agent sees a prose breach when it writes a line, so no commit block costs a response | shipped | [#16](https://github.com/RAVINTIO/ravintio-north-star/pull/16) |
+| 13 | 0000061-post-merge-traps | Post-merge traps | The post-merge steps name the PR head SHA and a merge command with no pipe | active | - |
 | 14 | 0000062-remeasure-docs-unit | Re-measure docs unit | A re-measure plan holds a living docs unit, so the consistency check passes first time | planned | - |
 | 15 | 0000063-inline-docs-pass | Inline docs pass | A small diff runs the docs edit pass inline, with no subagent | planned | - |
 | 16 | 0000064-bash-output | Shorter Bash output | The pack scripts and the agent's reads print less into each response | planned | - |
@@ -65,3 +65,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T23:07:34Z: 0000059-ack-session-id set to active (first planned row).
 - 2026-12-07T23:14:17Z: 0000059-ack-session-id set to shipped (PR 15 squashed into main).
 - 2026-12-07T23:14:17Z: 0000060-prose-at-write set to active (first planned row).
+- 2026-12-07T23:24:35Z: 0000060-prose-at-write set to shipped (PR 16 squashed into main).
+- 2026-12-07T23:24:36Z: 0000061-post-merge-traps set to active (first planned row).
