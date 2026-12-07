@@ -26,7 +26,7 @@ flowchart LR
     S --> L
 ```
 
-Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. Its block message points a search to the Grep tool. Ship raises each PR with the REST create form, which works on every host. The park script lists and raises its chore PR through `gh api` too. Its `--dry-run` flag makes the live list call, prints each push and the create call, and changes nothing. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files. Those files also hold the rules that `CLAUDE.md` repeats. The skill's Pack Index names each trigger. The rules join steps that need no output between them into one response, such as a phase skill load and its `open` command.
+Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. Its block message names a search route that needs no Grep tool. Ship raises each PR with the REST create form, which works on every host. The park script lists and raises its chore PR through `gh api` too. Its `--dry-run` flag makes the live list call, prints each push and the create call, and changes nothing. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line. Each pipeline skill keeps trigger-only rules in `references/` files. Those files also hold the rules that `CLAUDE.md` repeats. The skill's Pack Index names each trigger. The rules join steps that need no output between them into one response, such as a phase skill load and its `open` command.
 
 `build-log-phase.mjs line` and the `prose-on-write.mjs` hook run the prose rules before any commit.
 
@@ -73,3 +73,4 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0046: skill bodies and the boot template hold rules and steps only. The ADRs keep the reasons, and each script's tests describe what it does.
 - ADR-0049: `run-start.mjs` writes `CLAUDE_CODE_SESSION_ID` to the ack when the value is a valid id.
 - ADR-0050: prose checks at write time.
+- ADR-0051: post-merge trap text.
