@@ -74,3 +74,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-07T22:12:43Z)
+- GREEN: U1 (2026-12-07T22:12:49Z)
+- Done: U1 (content, inline, none, 2026-12-07T22:12:49Z)
+- Tests run: REQ-001: docs-check ship, grep of ravintio-north-star/docs/token-meter.md (2026-12-07T22:12:49Z) (2026-12-07T22:12:49Z)
