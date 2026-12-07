@@ -43,3 +43,6 @@ Adoption mode: standard-iterative (signal: pack source beside the 0000045 archiv
 P0 exchange (behaviour): Q: What changes? / A: One line in `ravintio-north-star/docs/token-meter.md` names the baseline record, as the baseline run changed one line in the same file. Source: roadmap row 4, ADR-0038.
 P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line, the prose check passes, and the full suite passes. After the merge the meter runs on the archived log, and `plan/token-baseline.md` gains the comparison table. Source: ADR-0037, ADR-0038.
 P0 exchange (version): Q: Which bump? / A: Minor, 0.4.0 to 0.5.0. Source: the feature-run default.
+
+Design confirmed: agent (2026-12-07T14:05:54Z)
+Run speed: standard (2026-12-07T14:05:54Z)
