@@ -73,9 +73,9 @@ Run speed: standard (2026-12-07T19:04:50Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:06:08Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T19:07:35Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `87` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -91,3 +91,5 @@ Run speed: standard (2026-12-07T19:04:50Z)
 - Done: U2 (content, inline, none, 2026-12-07T19:07:22Z)
 - Rework: REQ-001 (U2): docs-check asked for docs/architecture-overview.md. The unit added the ADR-0046 line, and the plan lists the file. (2026-12-07T19:07:22Z)
 - Tests run: REQ-001 (U2): docs-check ship, prose-check, consistency-check (2026-12-07T19:07:22Z)
+- Tests run: full suite: 181 passed, 0 failed (2026-12-07T19:07:34Z)
+- Complete: P2 (2026-12-07T19:07:35Z)
