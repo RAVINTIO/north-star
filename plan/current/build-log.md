@@ -80,3 +80,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: docs-check ship, grep of ravintio-north-star/docs/token-meter.md (2026-12-07T22:12:49Z) (2026-12-07T22:12:49Z)
 - Tests run: full suite: 181 passed, 0 failed (2026-12-07T22:13:02Z) (2026-12-07T22:13:02Z)
 - Complete: P2 (2026-12-07T22:13:02Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T22:13:06Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
