@@ -26,11 +26,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T16:46:25Z` |
+| End | `2026-12-07T16:48:37Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `132` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Baseline: started 2026-12-07T16:46:30Z, output in the session scratchpad (`baseline-0000053.txt`). Result: 176 tests, 175 pass, 0 fail, 1 skipped. (2026-12-07T16:48:37Z)
+- Backlog pickup: 0000052-further-token-cuts pulled in. Filed 0000055 (ack session id) and 0000056 (Bash output size). Skills inbox: empty. Repo instructions: none. (2026-12-07T16:48:37Z)
+- Source ranking: the six skill bodies make about 14.6% of the 0000051 total, the largest source the pack owns. Method and table in `discovery.md`. (2026-12-07T16:48:37Z)
+- Track: standard. Adoption mode: standard-iterative. Version: 0.7.0 to 0.8.0 (minor, the feature-run default). (2026-12-07T16:48:37Z)
+- P0 exchange (behaviour): Q: What changes? / A: Trigger-only text and repeats leave the six skill bodies. Source: ADR-0042, backlog 0000052. (2026-12-07T16:48:37Z)
+- P0 exchange (acceptance): Q: How is it checked? / A: A cap test on the six bodies, Pack Index rows for each move, and the full suite. Source: ADR-0038. (2026-12-07T16:48:37Z)
+- P0 exchange (version): Q: Which bump? / A: Minor, 0.7.0 to 0.8.0. Source: the feature-run default. (2026-12-07T16:48:37Z)
+Design confirmed: agent (2026-12-07T16:48:37Z)
+Run speed: standard (2026-12-07T16:48:37Z)
+- Complete: P0 (2026-12-07T16:48:37Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T16:48:38Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
