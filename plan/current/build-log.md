@@ -35,3 +35,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+Baseline: started 2026-12-07T14:23:30Z, TAP output in the session scratchpad (`baseline-0000050.txt`). Result: 172 tests, 172 pass, 0 fail. The agent wrote `baseline-failures.md` by hand, as the TAP run held no failure.
+Backlog pickup: 0000046-baseline-spec-reporter pulled in (a TAP baseline command removes one hand-written step). 0000052-further-token-cuts left open (it needs row 6 first). Skills inbox: empty. Repo instructions: none (`ravintio-overrides/instructions/` absent).
+Track: light. Reason: rule text in four pack files and one config line. No new component, no schema change.
+Adoption mode: standard-iterative (signal: pack source beside the 0000049 archive). Version: 0.5.0 to 0.6.0 (minor, the feature-run default).
+P0 exchange (behaviour): Q: What changes? / A: Four rules let a run join steps into fewer responses. The skill load joins the open command. P3 writes its reports in one response. Ship waits for CI in the foreground. The baseline records its failures from TAP output. Source: the 0000049 response analysis, ADR-0040.
+P0 exchange (acceptance): Q: How is it checked? / A: A new test pins each rule text and the TAP baseline command. The `.claude/` copies match. The full suite passes. Row 6 measures the effect. Source: ADR-0040.
+P0 exchange (version): Q: Which bump? / A: Minor, 0.5.0 to 0.6.0. Source: the feature-run default.
