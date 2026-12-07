@@ -83,3 +83,18 @@ Design confirmed: agent (2026-12-07T00:35:03Z)
 - Tests run: full suite: 169 passed, 0 failed (2026-12-07T00:37:16Z) (2026-12-07T00:37:16Z)
 - Parallel batches: 1. One inline unit, so nothing to parallelise. (2026-12-07T00:37:16Z)
 - Complete: P2 (2026-12-07T00:37:16Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T00:37:17Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
