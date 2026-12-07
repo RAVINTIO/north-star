@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Track: light (skill text, one guard message, and its pins) (2026-12-07T23:25:10Z)
+- Backlog pickup: 0000056 left for row 16 (2026-12-07T23:25:11Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: Step 5 defines the head SHA and bans pipes on the merge. The guard names a fallback when no Grep tool exists (2026-12-07T23:25:11Z)
+- P0 exchange (acceptance): Q: acceptance check / A: the rule text, the guard message test, and the full suite (2026-12-07T23:25:11Z)
+- P0 exchange (version): Q: version bump / A: 0.13.0 to 0.14.0, the minor feature-run default (2026-12-07T23:25:11Z)
