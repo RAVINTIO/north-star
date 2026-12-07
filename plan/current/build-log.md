@@ -79,3 +79,7 @@ Design confirmed: agent (2026-12-07T00:43:48Z)
 | Notes | `none` |
 - U1 runs inline as class content: it moves agreed text verbatim, so no subagent writes it. (2026-12-07T00:45:13Z)
 - RED: U1 (2026-12-07T00:45:33Z)
+- GREEN: U1 (2026-12-07T00:47:23Z)
+- Done: U1 (content, inline, none, 2026-12-07T00:47:23Z)
+- Tests run: REQ-001: skill-text-move, gates, host-commands, housekeeping, log-fidelity, run-metrics, phase-block, ship-order, run-scripts (2026-12-07T00:47:23Z) (2026-12-07T00:47:23Z)
+- Deviation: the rework marker rule stays in the implement body because run-metrics.test.mjs pins it. The ship parallelism note also moved, to keep the bodies under the cap. (2026-12-07T00:47:24Z)

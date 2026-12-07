@@ -43,6 +43,7 @@
 | [ADR-0035](adr/0035-token-roadmap.md) | Three-feature roadmap to cut run input tokens | accepted |
 | [ADR-0036](adr/0036-token-meter-count.md) | Count each response once and place it by build-log phase | accepted |
 | [ADR-0037](adr/0037-baseline-record.md) | Meter the baseline run after the merge and keep it in `plan/token-baseline.md` | accepted |
+| [ADR-0038](adr/0038-first-token-cut.md) | Move trigger-only phase skill text into reference files | proposed |
 
 ## Status key
 
