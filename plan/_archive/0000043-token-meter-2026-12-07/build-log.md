@@ -125,9 +125,9 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T00:00:52Z` |
-| End | `2026-12-07T00:01:06Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `14` |
+| End | `2026-12-07T00:02:41Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `109` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -138,6 +138,7 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 - Complete: P4 (2026-12-07T00:01:06Z)
 - Log fix: the RED and GREEN lines of REQ-001 named two different units. Both now name REQ-001 (2026-12-07T00:01:15Z)
 
+- P4 closed: 2026-12-07T00:02:41Z
 ---
 
 ## Summary
@@ -145,8 +146,8 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `11` |
-| Total wall clock (s) | `660` |
+| Total wall clock | `12` |
+| Total wall clock (s) | `755` |
 | Total agents spawned | `7` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `1` |
@@ -154,3 +155,5 @@ Design confirmed: agent (2026-12-06T23:51:52Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+- CI duration: 16s (run 47719723341, 2026-12-07T00:03:02Z)
+- Merged: PR #2 (2026-12-07T00:02:41Z)
