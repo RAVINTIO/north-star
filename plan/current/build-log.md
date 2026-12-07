@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: started 2026-12-07T17:49:30Z, output in the session scratchpad (`baseline.tap`). Result: 179 tests, 178 pass, 0 fail, 1 skipped. The background command ran `baseline-failures.mjs record`. (2026-12-07T17:50:10Z)
+- Backlog pickup: 0000055-ack-session-id and 0000056-bash-output-size left open. Both are token cuts, not part of a re-measure. Skills inbox: empty. Repo instructions: none (`ravintio-overrides/instructions/` absent). (2026-12-07T17:50:10Z)
+- Strict-mode banner fired after the baseline. The agent wrote the session id to `plan/.orchestrator-ack`. (2026-12-07T17:50:10Z)
+- Track: light. Reason: one line of doc text plus a measured comparison record. No new component, no schema change. (2026-12-07T17:50:10Z)
+- Adoption mode: standard-iterative (signal: pack source beside the 0000053 archive). Version: 0.8.0 to 0.9.0 (minor, the feature-run default). (2026-12-07T17:50:10Z)
