@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T14:04:52Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T14:06:30Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `98` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -46,3 +46,4 @@ P0 exchange (version): Q: Which bump? / A: Minor, 0.4.0 to 0.5.0. Source: the fe
 
 Design confirmed: agent (2026-12-07T14:05:54Z)
 Run speed: standard (2026-12-07T14:05:54Z)
+- Complete: P0 (2026-12-07T14:06:30Z)
