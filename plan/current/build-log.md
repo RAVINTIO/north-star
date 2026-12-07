@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:07:34Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:08:48Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `74` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -41,3 +41,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (acceptance): Q: acceptance check / A: a test for each source, and no banner in the next run (2026-12-07T23:08:19Z)
 - P0 exchange (version): Q: version bump / A: 0.11.0 to 0.12.0, the minor feature-run default (2026-12-07T23:08:19Z)
 - Design confirmed: agent (2026-12-07T23:08:43Z) (2026-12-07T23:08:43Z)
+- Complete: P0 (2026-12-07T23:08:48Z)
