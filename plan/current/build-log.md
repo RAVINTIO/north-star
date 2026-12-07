@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:00:54Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T19:04:50Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `236` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -38,3 +38,30 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: started 2026-12-07T19:01:05Z, output in the session scratchpad (`baseline-57.tap`). Result: 179 tests, 178 pass, 0 fail, 1 skipped. (2026-12-07T19:04:17Z)
 - Backlog pickup: 0000055-ack-session-id and 0000056-bash-output-size left open. Neither cuts body text. Skills inbox: empty. Repo instructions: none. (2026-12-07T19:04:17Z)
 - Track: full. Reason: 11 skill bodies, the boot template, and four tests change. Adoption mode: standard-iterative. Version: 0.9.0 to 0.10.0 (minor, the feature-run default). (2026-12-07T19:04:17Z)
+- P0 exchange (behaviour): Q: What changes? / A: Waffle, change history, ADR cites, and script descriptions leave the 11 skill bodies and the boot template. Source: the north star, ADR-0045, the review after 0000054. (2026-12-07T19:04:50Z)
+- P0 exchange (acceptance): Q: How is it checked? / A: A cap test on the bodies and the boot template, a rule-id diff, and the full suite with the pins removed. Source: ADR-0043, the north star. (2026-12-07T19:04:50Z)
+- P0 exchange (decomposition): Q: One feature or more? / A: One. One script applies every cut, and the tests change in the same unit. Source: the 0000053 pattern. (2026-12-07T19:04:50Z)
+- P0 exchange (version): Q: Which bump? / A: Minor, 0.9.0 to 0.10.0. Source: the feature-run default. (2026-12-07T19:04:50Z)
+Scope Lock (happy path): The bodies and the boot template shrink under the caps, every rule id stays, and the suite passes. [source: agent]
+Scope Lock (first-run path): A fresh setup copies the trimmed boot template and skills into place. [source: agent]
+Scope Lock (error path): A test that pins cut text drops that assertion and keeps any check of a remaining rule. [source: agent]
+Scope Lock (cross-session continuity): The unit writes the pack and the `.claude/skills` copies together, so a new session loads the trimmed text. [source: agent]
+Scope Lock complete. All four scenario paths captured.
+Design confirmed: agent (2026-12-07T19:04:50Z)
+Run speed: standard (2026-12-07T19:04:50Z)
+- Complete: P0 (2026-12-07T19:04:50Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T19:04:50Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
