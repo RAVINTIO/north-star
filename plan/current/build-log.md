@@ -111,3 +111,18 @@ Run speed: standard (2026-12-07T14:24:44Z)
 - Checks: library audit, lint, typecheck, build not applicable. Archetype gates: none installed, exit 0. Local copy diff: clean. Self-correct cycles: 0 (2026-12-07T14:29:20Z)
 - Docs edit pass: 1 subagent (primary tier) on architecture-overview.md, decisions-index.md, and the changelog. 1 cycle, no change, prose-check exit 0 (2026-12-07T14:29:20Z)
 - Complete: P3 (2026-12-07T14:29:20Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T14:29:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
