@@ -100,3 +100,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 2 docs, 2 cycles, 1 edit in ADR-0052, prose-check exit 0 (2026-12-07T23:35:37Z)
+- Accepted: all criteria and the NFR verified (2026-12-07T23:35:37Z)
