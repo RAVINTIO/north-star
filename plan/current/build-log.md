@@ -69,9 +69,9 @@ Run speed: standard (2026-12-07T17:50:32Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T17:51:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T17:52:25Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `26` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -82,3 +82,5 @@ Run speed: standard (2026-12-07T17:50:32Z)
 - GREEN: U1 (2026-12-07T17:52:07Z)
 - Done: U1 (content, inline, none, 2026-12-07T17:52:07Z)
 - Tests run: REQ-001: grep check on ravintio-north-star/docs/token-meter.md, docs-check ship (2026-12-07T17:52:08Z)
+- Tests run: full suite: 179 passed, 0 failed (2026-12-07T17:52:25Z)
+- Complete: P2 (2026-12-07T17:52:25Z)
