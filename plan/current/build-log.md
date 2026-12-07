@@ -87,3 +87,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-07T23:21:03Z)
 - Done: U3 (content, inline, none, 2026-12-07T23:21:03Z)
 - Rework: U3: the overview passed 800 words. The agent cut the new text and a duplicate 0000059 sentence (2026-12-07T23:21:04Z)
+- Improve: U1 cycle 1: no change worth making (2026-12-07T23:21:41Z)
+- Improve: U2 cycle 1: the reviewer found a symlink escape. Refactor resolved real paths and added a test (2026-12-07T23:21:41Z)
+- Improve: U2 cycle 2: skipped, the cycle-1 reviewer found no other defect (2026-12-07T23:21:41Z)
+- Done: U1 (code, haiku, low, 2026-12-07T23:21:41Z)
+- Done: U2 (code, haiku, low, 2026-12-07T23:21:42Z)

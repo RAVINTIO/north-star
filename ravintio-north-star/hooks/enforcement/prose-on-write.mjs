@@ -54,14 +54,22 @@ async function main() {
   const file = input?.tool_input?.file_path;
   if (typeof file !== "string" || file === "") return;
 
-  const abs = path.resolve(cwd, file);
-  const rel = path.relative(cwd, abs).split(path.sep).join("/");
-  if (rel.startsWith("..") || path.isAbsolute(rel) || !rel.endsWith(".md")) return;
+  // Resolve symlinks so a link or linked folder cannot point the hook outside cwd.
+  let realCwd;
+  let realAbs;
+  try {
+    realCwd = fs.realpathSync(cwd);
+    realAbs = fs.realpathSync(path.resolve(cwd, file));
+  } catch {
+    return;
+  }
+  const rel = path.relative(realCwd, realAbs).split(path.sep).join("/");
+  if (rel === "" || rel.startsWith("..") || path.isAbsolute(rel) || !rel.endsWith(".md")) return;
   if (!inScope(rel)) return;
 
   let text;
   try {
-    text = fs.readFileSync(abs, "utf8");
+    text = fs.readFileSync(realAbs, "utf8");
   } catch {
     return;
   }

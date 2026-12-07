@@ -1,7 +1,7 @@
 // req-002-prose-on-write: an advisory PostToolUse hook reports prose breaches after a Write or Edit.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { PACK, runHook, tempDir } from "./helpers.mjs";
 
@@ -63,6 +63,16 @@ test("req-002-prose-on-write: a .txt file, a plan/_archive/ file, and a path out
     assert.equal(r.status, 0, filePath);
     assert.equal(r.stdout, "", filePath);
   }
+});
+
+test("req-002-prose-on-write: a symlink that leaves cwd prints nothing", (t) => {
+  const outside = project(t, { "secret.md": `# Secret\n\n${LONG}\n` });
+  const dir = project(t, {});
+  mkdirSync(join(dir, "docs"), { recursive: true });
+  symlinkSync(join(outside, "secret.md"), join(dir, "docs/x.md"));
+  const r = runHook(HOOK, post(dir, join(dir, "docs/x.md")), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
 });
 
 test("req-002-prose-on-write: bad JSON on stdin exits 0 with no stdout", (t) => {
