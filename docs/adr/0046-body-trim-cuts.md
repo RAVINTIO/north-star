@@ -1,7 +1,7 @@
 ---
 title: "ADR 0046: Body trim cuts"
 summary: "Which text leaves the skill bodies and the boot template, how tests change, and the new size cap."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
