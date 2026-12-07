@@ -101,3 +101,7 @@ Design confirmed: agent (2026-12-07T00:43:48Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 1 subagent (primary tier). 1 cycle, 2 changelog edits (a trailing fragment and a three-item sentence). prose-check exit 0 (2026-12-07T00:48:48Z)
+- OS gap: local macos, CI ubuntu (2026-12-07T00:48:48Z)
+- Tests run: full suite in a clean clone (TAP): 172 passed, 0 failed. baseline-failures check exit 0 (2026-12-07T00:48:48Z) (2026-12-07T00:48:48Z)
+- Checks: local copy diff shows only .ravintio-manifest. Archetype gates: none installed. Lint, typecheck, build not applicable. Self-correct cycles: 0 (2026-12-07T00:48:48Z)
