@@ -73,3 +73,44 @@ ADR-0039 sets this section. The run measures the first token cut (ADR-0038).
 - The meter cannot split the response drop between the cut and the run's own path, so the cut's share is unknown.
 - P0 fell by 544,582 tokens and 6 responses. P4 rose by 226,587 tokens and 2 responses.
 - The session held a short exchange about the remote rename before the Pipeline start. That text stayed in each response's context, so this run reads slightly high.
+
+## Re-measure: 0000051-remeasure-run-2
+
+ADR-0039 sets this section. The run measures the response cut (ADR-0041).
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000051-remeasure-run-2` |
+| PR | [#7](https://github.com/RAVINTIO/ravintio-north-star/pull/7) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` and one data ownership row in `docs/architecture-overview.md` |
+| Run window | `2026-12-07T16:30:19Z` to `2026-12-07T16:34:51Z` |
+| Measured | `2026-12-07T16:35:27Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000051-remeasure-run-2-2026-12-07/build-log.md` |
+| Sessions | One main session and one subagent (the P3 docs edit pass) |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 18 | 861172 | 17956 | 879146 | 9 |
+| P1 | 18 | 1025649 | 11058 | 1036725 | 9 |
+| P2 | 6 | 359110 | 2776 | 361892 | 3 |
+| P3 | 14 | 561907 | 43456 | 605377 | 7 |
+| P4 | 14 | 925126 | 6322 | 931462 | 7 |
+| Between phases | 4 | 210634 | 3150 | 213788 | 2 |
+| Total | 74 | 3943598 | 84718 | 4028390 | 37 |
+
+### Change from the baseline and from 0000049
+
+| Measure | Baseline | 0000049 | This run | Change from baseline | Change from 0000049 |
+|---------|----------|---------|----------|----------------------|---------------------|
+| Total input tokens | 6180115 | 5592564 | 4028390 | -2151725 (-34.8%) | -1564174 (-28.0%) |
+| Responses | 61 | 56 | 37 | -24 (-39.3%) | -19 (-33.9%) |
+| Mean tokens per response | 101313 | 99867 | 108875 | +7562 (+7.5%) | +9008 (+9.0%) |
+
+### Notes
+
+- The whole drop comes from fewer responses. The mean context per response rose by 7.5% from the baseline.
+- A context compaction ran before the Pipeline start. The summary it left stayed in each response's context, so the mean reads high.
+- The agent also put more commands in each call than the ADR-0041 rules ask, and it copied plan files from the 0000049 archive. The meter cannot split the drop between those habits and the rules.
+- P4 fell by 745,310 tokens and 5 responses from 0000049, because the CI wait ended in one foreground call. P1 rose by 130,644 tokens, because the consistency check asked for a living docs unit.
