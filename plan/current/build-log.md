@@ -40,3 +40,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: Step 5 defines the head SHA and bans pipes on the merge. The guard names a fallback when no Grep tool exists (2026-12-07T23:25:11Z)
 - P0 exchange (acceptance): Q: acceptance check / A: the rule text, the guard message test, and the full suite (2026-12-07T23:25:11Z)
 - P0 exchange (version): Q: version bump / A: 0.13.0 to 0.14.0, the minor feature-run default (2026-12-07T23:25:11Z)
+- Design confirmed: agent (2026-12-07T23:25:40Z) (2026-12-07T23:25:41Z)

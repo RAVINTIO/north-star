@@ -11,10 +11,10 @@
 ## Product Layer
 - User stories:
   - US-001: As the agent, I pass the right SHA and a bare merge command after CI, so that no post-merge step fails.
-  - AC-2: The guard message and rule `ob-hook-merge-guard` name two search routes: the Grep tool, or a read that names no merge command.
+  - US-002: As the agent, I get a search route from the merge guard that works here, so that a read trips it once at most.
 - Acceptance criteria confirmed: 3
   - AC-1: North-star Step 5 says that `{sha}` is the PR head commit from the create call, never the squash commit. Item 4 bans a pipe or a redirect on the merge.
-  - AC-2: The guard message and rule `ob-hook-merge-guard` say to use the Grep tool, or a read whose text names no merge command.
+  - AC-2: The guard message and rule `ob-hook-merge-guard` name two search routes: the Grep tool, or a read that names no merge command.
   - AC-3: The tests pin the new text, and the full suite passes.
 - Constraints: the guard still allows only the two shapes.
 - Integrations: none.
