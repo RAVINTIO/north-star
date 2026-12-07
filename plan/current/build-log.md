@@ -90,11 +90,31 @@ Run speed: standard (2026-12-07T16:31:15Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T16:32:47Z` |
+| End | `2026-12-07T16:33:29Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `42` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-07T16:33:28Z)
+- Tests run: full suite in a clean clone (TAP): 175 passed, 0 failed, 1 skipped. baseline-failures check exit 0 (2026-12-07T16:33:28Z)
+- Checks: library audit, lint, typecheck, build not applicable (no code or dependency change). Archetype gates: none installed, exit 0. Self-correct cycles: 0 (2026-12-07T16:33:28Z)
+- Docs edit pass: 1 subagent (primary tier) on token-meter.md and architecture-overview.md. 1 cycle, no change, prose-check exit 0 (2026-12-07T16:33:29Z)
+- Complete: P3 (2026-12-07T16:33:29Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T16:33:29Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
