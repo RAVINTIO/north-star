@@ -47,3 +47,18 @@ P0 exchange (version): Q: Which bump? / A: Minor, 0.5.0 to 0.6.0. Source: the fe
 Design confirmed: agent (2026-12-07T14:24:44Z)
 Run speed: standard (2026-12-07T14:24:44Z)
 - Complete: P0 (2026-12-07T14:25:10Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T14:25:15Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
