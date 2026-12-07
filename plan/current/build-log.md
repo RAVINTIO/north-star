@@ -86,12 +86,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T22:13:06Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T22:13:48Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `42` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 3 docs, 1 cycle, no change, prose-check exit 0 (2026-12-07T22:13:48Z)
+- Tests run: full suite (clean clone): 180 passed, 0 failed, 1 skipped (2026-12-07T22:13:48Z) (2026-12-07T22:13:48Z)
+- Accepted: AC-1 and AC-2 verified, AC-3 not-verifiable before the merge (2026-12-07T22:13:48Z)
+- Complete: P3 (2026-12-07T22:13:48Z)
