@@ -68,9 +68,9 @@ Design confirmed: agent (2026-12-07T00:43:48Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T00:45:13Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T00:48:06Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `173` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -83,3 +83,6 @@ Design confirmed: agent (2026-12-07T00:43:48Z)
 - Done: U1 (content, inline, none, 2026-12-07T00:47:23Z)
 - Tests run: REQ-001: skill-text-move, gates, host-commands, housekeeping, log-fidelity, run-metrics, phase-block, ship-order, run-scripts (2026-12-07T00:47:23Z) (2026-12-07T00:47:23Z)
 - Deviation: the rework marker rule stays in the implement body because run-metrics.test.mjs pins it. The ship parallelism note also moved, to keep the bodies under the cap. (2026-12-07T00:47:24Z)
+- Tests run: full suite: 172 passed, 0 failed (2026-12-07T00:48:05Z) (2026-12-07T00:48:05Z)
+- Parallel batches: 2 from the concurrency plan, each with one inline unit. (2026-12-07T00:48:06Z)
+- Complete: P2 (2026-12-07T00:48:06Z)
