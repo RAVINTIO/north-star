@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Track: light (one script line, its test, and one rule) (2026-12-07T23:08:19Z)
+- Backlog pickup: 0000055 pulled in (it is this row). 0000056 left for row 16 (2026-12-07T23:08:19Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: run-start.mjs writes CLAUDE_CODE_SESSION_ID to the ack when set, else the run time (backlog 0000055) (2026-12-07T23:08:19Z)
+- P0 exchange (acceptance): Q: acceptance check / A: a test for each source, and no banner in the next run (2026-12-07T23:08:19Z)
+- P0 exchange (version): Q: version bump / A: 0.11.0 to 0.12.0, the minor feature-run default (2026-12-07T23:08:19Z)

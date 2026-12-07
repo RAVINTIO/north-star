@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "2 backlog entries across 1 themes."
+summary: "1 backlog entries across 1 themes."
 ---
 # Backlog index
 
@@ -11,4 +11,3 @@ summary: "2 backlog entries across 1 themes."
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
 | 0000056 | Shorter Bash output | medium | open | 2026-12-07 |
-| 0000055 | Write the session id to the ack | low | open | 2026-12-07 |
