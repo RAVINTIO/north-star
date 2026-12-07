@@ -12,7 +12,7 @@
 - User stories:
   - US-001: As the agent, I load shorter skill bodies, so that each response re-reads less text.
 - Acceptance criteria confirmed: 3
-  - AC-1: The six bodies hold at most 53,296 characters in total, 80% of 66,620.
+  - AC-1: The six bodies hold at most 53,286 characters in total, 80% of 66,608.
   - AC-2: Each moved section sits verbatim in a `references/` file of its skill, and a Pack Index row names its trigger and file.
   - AC-3: The full suite passes, and the `.claude/skills` copies match the pack.
 - Constraints: no rule changes meaning. Text moves or loses repeats only.

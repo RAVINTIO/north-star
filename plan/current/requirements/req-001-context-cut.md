@@ -1,6 +1,6 @@
 ---
 title: "Requirement: REQ-001 - context-cut"
-summary: "Six skill bodies move trigger-only and repeated text into references, under a cap of 53,296 characters."
+summary: "Six skill bodies move trigger-only and repeated text into references, under a cap of 53,286 characters."
 status: "active"
 version: "0.1.0"
 ---
@@ -25,7 +25,7 @@ As the agent, I load shorter skill bodies, so that each response re-reads less t
 - [ ] AC-1: The cap
   - Given the six `SKILL.md` files
   - When the agent counts their characters
-  - Then the total is at most 53,296
+  - Then the total is at most 53,286
 - [ ] AC-2: The moves
   - Given each new reference file
   - When the agent reads its skill's Pack Index

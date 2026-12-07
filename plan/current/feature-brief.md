@@ -62,7 +62,7 @@ None.
 
 | NFR | Target | Measurement |
 |-----|--------|-------------|
-| Body size | At most 53,296 characters across the six bodies | `wc -c` on each `SKILL.md` |
+| Body size | At most 53,286 characters across the six bodies | `wc -c` on each `SKILL.md` |
 
 ## Constraints and Assumptions
 
@@ -92,6 +92,6 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] The six bodies hold at most 53,296 characters in total.
+- [ ] The six bodies hold at most 53,286 characters in total.
 - [ ] Each moved section sits verbatim in a reference file, with a Pack Index row.
 - [ ] The full suite passes, and the `.claude/skills` copies match.

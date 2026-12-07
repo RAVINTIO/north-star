@@ -77,3 +77,7 @@ Run speed: standard (2026-12-07T16:48:37Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-07T16:54:48Z)
+- GREEN: U1 (2026-12-07T16:55:19Z)
+- Done: U1 (content, inline, none, 2026-12-07T16:55:19Z)
+- Tests run: REQ-001: context-cut, housekeeping, skill-text-move, response-cut tests. U1 runs inline: it applies the agreed ranges of ADR-0043 with one script. (2026-12-07T16:55:19Z)

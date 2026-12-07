@@ -23,7 +23,7 @@
 
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
-| NFR-001 | Size | The six bodies shrink | at most 53,296 characters | `context-cut.test.mjs` |
+| NFR-001 | Size | The six bodies shrink | at most 53,286 characters | `context-cut.test.mjs` |
 | NFR-002 | Fidelity | Moved text keeps its words | each moved range appears verbatim in its reference | the move script copies ranges byte for byte |
 
 ## API Summary
@@ -57,7 +57,7 @@ ADR-0043 lists the sections. Each new reference file and its Pack Index trigger:
 | ravintio-plan | `references/plan-retrofit.md` | When the adoption mode is retrofit |
 | ravintio-implement | `references/implement-deviation.md` | When the build deviates from the spec, plan, or design |
 | ravintio-implement | `references/implement-scratch-files.md` | Before you write a scratch file or a temp folder |
-| ravintio-validate-and-accept | `references/validate-security-stop.md` | When a critical or high finding is unmitigated |
+| ravintio-validate-and-accept | `references/validate-security-stop.md` | When the code leaves a critical or high finding unmitigated |
 
 The move script lives in the session scratchpad. It copies each range verbatim and adds each row.
 

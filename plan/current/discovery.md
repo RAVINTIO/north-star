@@ -48,7 +48,7 @@ The context at the first response holds these items:
 | `CLAUDE.md` files | 2,657 | the human and the pack |
 | System prompt and tool definitions | the rest | harness |
 
-The six skill bodies are the largest source the pack owns. Each response re-reads them, so they make about 14.6% of the run total. They hold 66,620 characters on disk.
+The six skill bodies are the largest source the pack owns. Each response re-reads them, so they make about 14.6% of the run total. They hold 66,608 characters on disk.
 
 ## Other findings
 

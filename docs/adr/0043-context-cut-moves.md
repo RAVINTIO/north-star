@@ -1,6 +1,6 @@
 ---
 title: "ADR 0043: Context cut moves"
-summary: "Trigger-only text and text that CLAUDE.md repeats leave six skill bodies for reference files, under a cap of 53,296 characters."
+summary: "Trigger-only text and text that CLAUDE.md repeats leave six skill bodies for reference files, under a cap of 53,286 characters."
 status: "proposed"
 component: "ravintio-north-star"
 version: "0.1.0"
@@ -15,7 +15,7 @@ version: "0.1.0"
 
 ## Context
 
-Six skill bodies hold 66,620 characters, and every response re-reads them after they load. ADR-0038 moved trigger-only text out of four of them. This row cuts all six to at most 53,296 characters, 80% of the current total.
+Six skill bodies hold 66,608 characters, and every response re-reads them after they load. ADR-0038 moved trigger-only text out of four of them. This row cuts all six to at most 53,286 characters, 80% of the current total.
 
 A test run on a scratch copy showed that 10 tests pin the north-star Step 5 and Step 6 text. Those steps run in every feature, so their text stays in the body.
 
@@ -29,7 +29,7 @@ A test run on a scratch copy showed that 10 tests pin the north-star Step 5 and 
    - validate-and-accept: the self-correct loop, the ambiguity rule, the security stop, and pack edits.
    - ship: the PR exceptions, and the CI and merge detail that north-star Step 5 repeats.
 2. Delete the orchestrator pointer lines that repeat its Pack Index rows.
-3. A new test caps the six bodies at 53,296 characters. It also checks each reference has an index row and each rule id has one home.
+3. A new test caps the six bodies at 53,286 characters. It also checks each reference has an index row and each rule id has one home.
 4. Tests that read a moved rule read its reference file.
 
 ## Alternatives Considered
