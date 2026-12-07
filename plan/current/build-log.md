@@ -107,3 +107,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 3 docs, 1 cycle, 3 edits in ADR-0051, prose-check exit 0 (2026-12-07T23:29:12Z)
 - Accepted: all criteria and the NFR verified (2026-12-07T23:29:12Z)
 - Complete: P3 (2026-12-07T23:29:13Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T23:29:17Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
