@@ -70,9 +70,9 @@ Run speed: standard (2026-12-07T14:24:44Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T14:26:24Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T14:28:31Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `127` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -88,3 +88,6 @@ Run speed: standard (2026-12-07T14:24:44Z)
 - Tests run: REQ-001: response-cut.test.mjs, run-scripts.test.mjs, post-squash.test.mjs, phase-block.test.mjs (20 pass). docs-check ship ok. U2 landed in the U1 commit, so code and docs share one commit. (2026-12-07T14:27:23Z)
 - Rework: REQ-001 (U1): housekeeping.test.mjs pins the old baseline command, so the test now expects the TAP command (2026-12-07T14:28:14Z)
 - Rework: REQ-001 (U1): the ship and P3 rule additions put the four skill bodies 199 characters over the cap, so the agent shortened them (2026-12-07T14:28:14Z)
+- Tests run: full suite: 175 passed, 0 failed, 1 skipped (the .claude copy test, as a clean clone holds no .claude folder) (2026-12-07T14:28:31Z)
+- Parallel batches: 2. U1 and U2 each ran alone, and U2 depends on U1. (2026-12-07T14:28:31Z)
+- Complete: P2 (2026-12-07T14:28:31Z)
