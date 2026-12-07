@@ -99,14 +99,18 @@ Run speed: standard (2026-12-07T19:04:50Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:07:39Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T19:10:15Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `156` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 1 cycle. The subagent fixed one fragment in ravintio-test-writer and flagged two cuts that took a live instruction. prose-check exit 0 on 16 files. (2026-12-07T19:09:46Z)
 - Rework: REQ-001 (U1): the loop-runner toggle line now bans edits too. Ship Step 8 names every sentinel in its git ls-files check. The bodies hold 62,094 characters. (2026-12-07T19:09:46Z)
+- OS gap: local macos, CI ubuntu (2026-12-07T19:10:15Z)
+- Checks: clean-clone suite 181 tests, 180 pass, 0 fail, 1 skipped. baseline-failures check: 0 new. Archetype gates: none installed. Rule ids: 96, no difference. (2026-12-07T19:10:15Z)
+- Accepted: AC-1 to AC-3 verified. Security: low, no critical or high finding. (2026-12-07T19:10:15Z)
+- Complete: P3 (2026-12-07T19:10:15Z)
