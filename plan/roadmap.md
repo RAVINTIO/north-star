@@ -13,8 +13,9 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
 | 1 | 0000043-token-meter | Token meter | A pack script reads a run's session transcripts, subagents included, and reports its input tokens per phase | shipped | [#2](https://github.com/RAVINTIO/north-star/pull/2) |
-| 2 | 0000044-baseline-run | Baseline run | A one-line text change runs P0 to P4, and the meter records its input tokens as the baseline | active | - |
-| 3 | 0000045-first-token-cut | First token cut | The largest input source in the baseline shrinks, and the same small run measures lower | planned | - |
+| 2 | 0000044-baseline-run | Baseline run | A one-line text change runs P0 to P4, and the meter records its input tokens as the baseline | shipped | [#3](https://github.com/RAVINTIO/north-star/pull/3) |
+| 3 | 0000045-first-token-cut | First token cut | The largest input source in the baseline shrinks, and the same small run measures lower | active | - |
+| 4 | 0000049-remeasure-run | Re-measure run | A one-line text change runs P0 to P4 after the first cut, and its meter total compares with the baseline | planned | - |
 
 ## Change log
 
@@ -24,3 +25,6 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T23:50:06Z: 0000043-token-meter set to active (first planned row).
 - 2026-12-07T00:03:02Z: 0000043-token-meter set to shipped (PR 2 squashed into main).
 - 2026-12-07T00:33:13Z: 0000044-baseline-run set to active (first planned row).
+- 2026-12-07T00:40:11Z: 0000044-baseline-run set to shipped (PR 3 squashed into main).
+- 2026-12-07T00:40:38Z: 0000045-first-token-cut set to active (first planned row).
+- 2026-12-07T00:43:34Z: 0000049-remeasure-run added (the cut needs a second small run to show its effect, ADR-0038).
