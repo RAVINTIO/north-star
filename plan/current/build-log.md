@@ -41,3 +41,5 @@ Track: light. Reason: one line of doc text plus a measured baseline record. No n
 P0 exchange (behaviour): Q: Which one-line change does the run make? / A: `ravintio-north-star/docs/token-meter.md` gains one line under Commands. It tells the reader to run the meter on the archived log after the merge to count P4. Source: roadmap row 2, ADR-0035, the meter limits in discovery.md.
 P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line, the prose check passes, and the full suite still passes. After the merge the meter runs on the archived log, and `plan/token-baseline.md` records its table. Source: roadmap row 2, ADR-0037.
 P0 exchange (version): Q: What bump? / A: Minor, 0.2.0 to 0.3.0, the feature-run default. No breaking change. Source: product.yml and p0-start-version-bump.
+Run speed: standard (2026-12-07T00:35:03Z)
+Design confirmed: agent (2026-12-07T00:35:03Z)
