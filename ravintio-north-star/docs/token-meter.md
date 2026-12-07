@@ -18,6 +18,7 @@ The build log is `plan/current/build-log.md` during a run, or the archived log a
 Run the meter on the archived log after the merge to count P4 as well.
 `plan/token-baseline.md` holds the baseline that each token cut compares against.
 Each re-measure adds a section below the baseline in that file.
+Each re-measure also compares the mean tokens per response with the baseline (ADR-0044).
 
 ## What the script does
 

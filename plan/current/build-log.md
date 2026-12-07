@@ -63,3 +63,22 @@ Run speed: standard (2026-12-07T17:50:32Z)
 | Notes | `none` |
 - Consistency check: clean after one fix (the living docs unit had no path under docs/). ADR-0044 makes the mean per response part of each re-measure record. No dependency changes. (2026-12-07T17:51:55Z)
 - Complete: P1 (2026-12-07T17:51:55Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T17:51:59Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-07T17:52:04Z)
+- GREEN: U1 (2026-12-07T17:52:07Z)
+- Done: U1 (content, inline, none, 2026-12-07T17:52:07Z)
+- Tests run: REQ-001: grep check on ravintio-north-star/docs/token-meter.md, docs-check ship (2026-12-07T17:52:08Z)
