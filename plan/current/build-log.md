@@ -35,13 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- 0 Baseline: started 2026-12-07T16:30:30Z, output in the session scratchpad (`baseline-0000051.txt`). Result: 176 tests, 175 pass, 0 fail, 1 skipped. The background command ran `baseline-failures.mjs record`. (2026-12-07T16:31:15Z)
-- 0 Backlog pickup: 0000052-further-token-cuts left open. It serves a later row. Skills inbox: empty. Repo instructions: none (`ravintio-overrides/instructions/` absent). (2026-12-07T16:31:15Z)
-- 0 Track: light. Reason: one line of doc text plus a measured comparison record. No new component, no schema change. (2026-12-07T16:31:15Z)
-- 0 Adoption mode: standard-iterative (signal: pack source beside the 0000050 archive). Version: 0.6.0 to 0.7.0 (minor, the feature-run default). (2026-12-07T16:31:15Z)
-- 0 P0 exchange (behaviour): Q: What changes? / A: One line in `ravintio-north-star/docs/token-meter.md` says where each re-measure goes. Source: roadmap row 6, ADR-0039, ADR-0040. (2026-12-07T16:31:15Z)
-- 0 P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line and the suite passes. After the merge, `plan/token-baseline.md` gains the comparison. Source: ADR-0039. (2026-12-07T16:31:15Z)
-- 0 P0 exchange (version): Q: Which bump? / A: Minor, 0.6.0 to 0.7.0. Source: the feature-run default. (2026-12-07T16:31:15Z)
-- 0 Design confirmed: agent (2026-12-07T16:31:15Z) (2026-12-07T16:31:15Z)
-- 0 Run speed: standard (2026-12-07T16:31:15Z) (2026-12-07T16:31:15Z)
+- Baseline: started 2026-12-07T16:30:30Z, output in the session scratchpad (`baseline-0000051.txt`). Result: 176 tests, 175 pass, 0 fail, 1 skipped. The background command ran `baseline-failures.mjs record`. (2026-12-07T16:31:15Z)
+- Backlog pickup: 0000052-further-token-cuts left open. It serves a later row. Skills inbox: empty. Repo instructions: none (`ravintio-overrides/instructions/` absent). (2026-12-07T16:31:15Z)
+- Track: light. Reason: one line of doc text plus a measured comparison record. No new component, no schema change. (2026-12-07T16:31:15Z)
+- Adoption mode: standard-iterative (signal: pack source beside the 0000050 archive). Version: 0.6.0 to 0.7.0 (minor, the feature-run default). (2026-12-07T16:31:15Z)
+- P0 exchange (behaviour): Q: What changes? / A: One line in `ravintio-north-star/docs/token-meter.md` says where each re-measure goes. Source: roadmap row 6, ADR-0039, ADR-0040. (2026-12-07T16:31:15Z)
+- P0 exchange (acceptance): Q: How is it checked? / A: The doc holds the line and the suite passes. After the merge, `plan/token-baseline.md` gains the comparison. Source: ADR-0039. (2026-12-07T16:31:15Z)
+- P0 exchange (version): Q: Which bump? / A: Minor, 0.6.0 to 0.7.0. Source: the feature-run default. (2026-12-07T16:31:15Z)
+Design confirmed: agent (2026-12-07T16:31:15Z)
+Run speed: standard (2026-12-07T16:31:15Z)
 - Complete: P0 (2026-12-07T16:31:15Z)
