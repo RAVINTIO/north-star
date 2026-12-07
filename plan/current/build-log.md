@@ -62,3 +62,19 @@ Design confirmed: agent (2026-12-07T00:43:48Z)
 | Notes | `none` |
 - Consistency check: clean. No dependency changes, so no audit or version check. (2026-12-07T00:45:12Z)
 - Complete: P1 (2026-12-07T00:45:12Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T00:45:13Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- U1 runs inline as class content: it moves agreed text verbatim, so no subagent writes it. (2026-12-07T00:45:13Z)
