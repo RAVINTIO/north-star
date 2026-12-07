@@ -1,7 +1,7 @@
 # product.yml: product-level manifest.
 id: "ravintio-north-star"
 name: "Ravintio North Star"
-version: "0.11.0"
+version: "0.12.0"
 feature: "0000001-init"
 versionPolicy: "explicit"
 
