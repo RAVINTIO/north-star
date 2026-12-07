@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "1 backlog entries across 1 themes."
+summary: "2 backlog entries across 2 themes."
 ---
 # Backlog index
 
@@ -11,3 +11,9 @@ summary: "1 backlog entries across 1 themes."
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
 | 0000046 | Baseline record reads the spec reporter | low | open | 2026-12-06 |
+
+## token-cuts
+
+| Id | Entry | Priority | Status | Filed |
+|----|-------|----------|--------|-------|
+| 0000052 | Further token cuts | medium | open | 2026-12-07 |
