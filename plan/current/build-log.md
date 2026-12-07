@@ -100,3 +100,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 3 docs, 1 cycle. The subagent replaced an idiom in ADR-0048 and flagged a count gap. The agent tied rows 18 and 19 to review item 6. prose-check exit 0 (2026-12-07T23:12:12Z)
