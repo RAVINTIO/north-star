@@ -50,6 +50,8 @@
 | [ADR-0042](adr/0042-context-cut-rows.md) | Add a context cut and a third re-measure to the roadmap | accepted |
 | [ADR-0043](adr/0043-context-cut-moves.md) | Move trigger-only and repeated text out of six skill bodies | accepted |
 | [ADR-0044](adr/0044-mean-per-response.md) | Compare the mean tokens per response in each re-measure record | accepted |
+| [ADR-0045](adr/0045-body-trim-rows.md) | Add a body trim and a fourth re-measure to the roadmap | accepted |
+| [ADR-0046](adr/0046-body-trim-cuts.md) | Cut overexplanation from the skill bodies and the boot template | accepted |
 
 ## Status key
 
