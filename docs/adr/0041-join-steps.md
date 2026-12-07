@@ -1,7 +1,7 @@
 ---
 title: "ADR 0041: Join steps into fewer responses"
 summary: "Four rules join pipeline steps that need no answer between them, and the baseline command prints TAP."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
