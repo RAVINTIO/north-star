@@ -47,6 +47,7 @@ ADR-0045 adds a trim of the skill bodies and `CLAUDE.md`. The human asked the ag
 
 **Positive:**
 - Each response re-reads less text.
+- The 11 bodies fell from 69,711 to 62,014 characters, 11.0% fewer. The boot template fell from 4,826 to 4,013, 16.8% fewer.
 - The tests check rules, not phrasing.
 
 **Negative:**

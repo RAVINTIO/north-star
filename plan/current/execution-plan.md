@@ -80,13 +80,14 @@ flowchart LR
 | `ravintio-north-star/tests/ship-order.test.mjs` | 15113a4 | U1 |
 | `ravintio-north-star/tests/body-trim.test.mjs` | new | U1 |
 | `docs/adr/0046-body-trim-cuts.md` | new | U2 |
+| `docs/architecture-overview.md` | 5263825 | U2 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | the 11 `SKILL.md` files, `templates/standard-boot.md`, the four tests, the new test, and the local copies | 1 | One script applies every cut in one pass | none |
-| U2 (living docs) | U1 | `docs/adr/0046-body-trim-cuts.md` | 2 | It records the sizes U1 measures | none |
+| U2 (living docs) | U1 | `docs/adr/0046-body-trim-cuts.md`, `docs/architecture-overview.md` | 2 | It records the sizes U1 measures | none |
 
 ## Assumptions
 
