@@ -79,3 +79,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-08T00:11:52Z)
 - Tests run: REQ-001: tests/body-trim.test.mjs (2026-12-08T00:11:52Z) (2026-12-08T00:11:52Z)
 - Done: U2 (content, inline, none, 2026-12-08T00:11:52Z)
+- RED: U1 (2026-12-08T00:12:00Z)
+- GREEN: U1 (2026-12-08T00:12:33Z)
+- Tests run: REQ-001: tests/checks.test.mjs (2026-12-08T00:12:33Z) (2026-12-08T00:12:33Z)
