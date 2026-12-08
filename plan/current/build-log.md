@@ -74,3 +74,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-08T00:23:40Z)
+- GREEN: U1 (2026-12-08T00:24:06Z)
+- Tests run: REQ-001: tests/response-cut.test.mjs, tests/body-trim.test.mjs (2026-12-08T00:24:06Z) (2026-12-08T00:24:06Z)
+- Done: U1 (content, inline, none, 2026-12-08T00:24:06Z)
