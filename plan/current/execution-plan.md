@@ -67,7 +67,7 @@ flowchart LR
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `ravintio-north-star/scripts/consistency-check.mjs`, `ravintio-north-star/tests/checks.test.mjs` | 1 |  | none |
 | U2 | none | `ravintio-north-star/skills/ravintio-plan/SKILL.md`, `.claude/skills/ravintio-plan/SKILL.md`, `ravintio-north-star/docs/token-meter.md` | 1 |  | none |
-| U3 (living docs) | U1, U2 | `docs/decisions-index.md`, `docs/adr/0053-none-docs-unit.md`, `docs/manifest/decisions-index.md.yml` | 2 | It records what U1 and U2 changed | none |
+| U3 (living docs) | U1, U2 | `docs/decisions-index.md`, `docs/architecture-overview.md`, `docs/adr/0053-none-docs-unit.md`, `docs/manifest/decisions-index.md.yml` | 2 | It records what U1 and U2 changed | none |
 
 ## Assumptions
 

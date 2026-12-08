@@ -88,3 +88,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-12-08T00:13:08Z)
 - GREEN: U3 (2026-12-08T00:13:22Z)
 - Done: U3 (content, inline, none, 2026-12-08T00:13:22Z)
+- Deviation: U3 also wrote docs/architecture-overview.md, which the docs check asked for. The plan now lists it (2026-12-08T00:13:29Z)
