@@ -253,3 +253,13 @@ test("req-001-until-flag: AC-3 --until before the latest End, or a value that is
   const notTime = meter(p.dir, [p.log, "--transcripts", p.transcripts, "--until", "notatime"]);
   assertRefusal(notTime);
 });
+
+test("req-001-until-flag: without --until a response at the latest End stays under between phases", (t) => {
+  const transcripts = { "s1.jsonl": [reply("msg_edge", "2026-12-06T10:00:00.000Z", { input: 3 })] };
+  const p = project(t, { log: UNTIL_LOG, transcripts });
+  const r = meter(p.dir, [p.log, "--transcripts", p.transcripts, "--json"]);
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.phases.find((phase) => phase.phase === "post-merge"), undefined, r.stdout);
+  assert.equal(out.phases.find((phase) => phase.phase === "between phases")?.responses, 1, r.stdout);
+});

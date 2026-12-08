@@ -138,7 +138,7 @@ function tally(files, phases, pipelineStart, windowEnd, latestEnd) {
     const index = phases.findIndex((p) => at >= p.from && at < p.to);
     let row = between;
     if (index >= 0) row = rows[index];
-    else if (at >= latestEnd) row = postMerge;
+    else if (at > latestEnd) row = postMerge;
     row.uncached += usage.input_tokens || 0;
     row.cacheRead += usage.cache_read_input_tokens || 0;
     row.cacheWrite += usage.cache_creation_input_tokens || 0;

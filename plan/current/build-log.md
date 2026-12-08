@@ -80,3 +80,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1 (2026-12-08T00:28:45Z)
 - GREEN: U1 (2026-12-08T00:29:24Z)
 - Tests run: REQ-001: tests/token-meter.test.mjs (2026-12-08T00:29:24Z) (2026-12-08T00:29:24Z)
+- Improve: U1 cycle 1: a response at the latest End moved to post-merge with no --until. Fix: compare with > not >= (2026-12-08T00:30:09Z)
+- Rework: REQ-001 (U1): a response at the latest End landed in post-merge (2026-12-08T00:30:09Z) (2026-12-08T00:30:09Z)
