@@ -1,7 +1,7 @@
 ---
 title: "ADR 0055: Detach HEAD before the merge"
 summary: "North-star Step 5 detaches HEAD before the merge, so gh prints no pulled file list. A read rule waits in backlog 0000070."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
