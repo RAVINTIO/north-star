@@ -40,3 +40,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: Step 5 detaches HEAD before the merge, so gh pulls nothing. A backlog entry takes the rule for the agent's own reads (2026-12-08T00:22:11Z)
 - P0 exchange (acceptance): Q: acceptance check / A: this run's merge prints no file list, and a test pins the detach before the merge (2026-12-08T00:22:11Z)
 - P0 exchange (version): Q: version bump / A: 0.17.0 to 0.18.0, the minor feature-run default (2026-12-08T00:22:11Z)
+- Design confirmed: agent (2026-12-08T00:22:34Z) (2026-12-08T00:22:34Z)
