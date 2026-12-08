@@ -61,6 +61,7 @@
 | [ADR-0053](adr/0053-none-docs-unit.md) | Let a living docs unit write none | accepted |
 | [ADR-0054](adr/0054-inline-docs-pass.md) | Run a small docs edit pass inline | accepted |
 | [ADR-0055](adr/0055-detach-before-merge.md) | Detach HEAD before the merge | accepted |
+| [ADR-0056](adr/0056-meter-until.md) | Meter the post-merge work with --until | proposed |
 
 ## Status key
 
