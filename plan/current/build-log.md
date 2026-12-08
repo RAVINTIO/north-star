@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Track: light (one check, one skill line, one doc line) (2026-12-08T00:09:17Z)
+- Backlog pickup: 0000056 left for row 17 (2026-12-08T00:09:17Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: a living docs unit may write none. Check 10 passes it, and docs-check ship stays the gate (2026-12-08T00:09:17Z)
+- P0 exchange (acceptance): Q: acceptance check / A: a plan whose living docs unit writes none passes. A plan with no living docs unit still fails (2026-12-08T00:09:17Z)
+- P0 exchange (version): Q: version bump / A: 0.15.0 to 0.16.0, the minor feature-run default (2026-12-08T00:09:17Z)
