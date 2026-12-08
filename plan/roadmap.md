@@ -27,7 +27,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 13 | 0000061-post-merge-traps | Post-merge traps | The post-merge steps name the PR head SHA and a merge command with no pipe | shipped | [#17](https://github.com/RAVINTIO/ravintio-north-star/pull/17) |
 | 14 | 0000068-p1-manifest-phase | P1 manifest phase | `build-log-check.mjs` no longer counts the P1 component manifest and data contract as P2 artifacts, so ship can archive the run | shipped | [#18](https://github.com/RAVINTIO/ravintio-north-star/pull/18) |
 | 15 | 0000062-remeasure-docs-unit | Re-measure docs unit | A re-measure plan holds a living docs unit, so the consistency check passes first time | shipped | [#19](https://github.com/RAVINTIO/ravintio-north-star/pull/19) |
-| 16 | 0000063-inline-docs-pass | Inline docs pass | A small diff runs the docs edit pass inline, with no subagent | active | - |
+| 16 | 0000063-inline-docs-pass | Inline docs pass | A small diff runs the docs edit pass inline, with no subagent | shipped | [#20](https://github.com/RAVINTIO/ravintio-north-star/pull/20) |
 | 17 | 0000064-bash-output | Shorter Bash output | The pack scripts and the agent's reads print less into each response | planned | - |
 | 18 | 0000065-meter-loop-end | Meter the loop end | The meter counts the post-merge record and report work | planned | - |
 | 19 | 0000066-remeasure-run-5 | Fifth re-measure run | A one-line text change runs P0 to P4 after the fixes, and its meter total compares with the baseline | planned | - |
@@ -75,3 +75,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-08T00:08:30Z: 0000062-remeasure-docs-unit set to active (first planned row).
 - 2026-12-08T00:15:56Z: 0000062-remeasure-docs-unit set to shipped (PR 19 squashed into main).
 - 2026-12-08T00:15:57Z: 0000063-inline-docs-pass set to active (first planned row).
+- 2026-12-08T00:20:40Z: 0000063-inline-docs-pass set to shipped (PR 20 squashed into main).
