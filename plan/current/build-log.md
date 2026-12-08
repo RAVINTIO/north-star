@@ -88,9 +88,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:34:48Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:35:23Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `35` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -99,3 +99,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Docs edit pass: inline (2 added lines), 1 doc, 1 cycle, no edit, prose-check exit 0 (2026-12-08T00:35:22Z)
 - Accepted: AC-1 and AC-2 verified. AC-3 and NFR-001 wait for the merge (2026-12-08T00:35:22Z)
+- Complete: P3 (2026-12-08T00:35:23Z)
