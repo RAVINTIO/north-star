@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Track: light (one flag in one script) (2026-12-08T00:27:07Z)
+- Backlog pickup: none. 0000069 and 0000070 left in the backlog (2026-12-08T00:27:07Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: --until ISO extends the window past the latest End, and a post-merge row counts those responses (2026-12-08T00:27:07Z)
+- P0 exchange (acceptance): Q: acceptance check / A: a response after the P4 End counts under post-merge with --until, and not without it. A bad --until refuses with exit 2 (2026-12-08T00:27:07Z)
+- P0 exchange (version): Q: version bump / A: 0.18.0 to 0.19.0, the minor feature-run default (2026-12-08T00:27:07Z)
