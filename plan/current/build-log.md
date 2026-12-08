@@ -79,3 +79,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: tests/body-trim.test.mjs, tests/response-cut.test.mjs (2026-12-08T00:18:14Z) (2026-12-08T00:18:14Z)
 - Deviation: U1 cut the dispatch standards pointer and two phrases to stay under the body cap. The Pack Index still names the dispatch file (2026-12-08T00:18:14Z)
 - Done: U1 (content, inline, none, 2026-12-08T00:18:14Z)
+- RED: U2 (2026-12-08T00:18:14Z)
+- GREEN: U2 (2026-12-08T00:18:21Z)
+- Done: U2 (content, inline, none, 2026-12-08T00:18:21Z)
