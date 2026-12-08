@@ -249,3 +249,46 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - No strict-mode banner fired (ADR-0049).
 - Two missteps each added a response. `build-log-mark.mjs` refused a GREEN in the same second as RED. A scratch ship helper stopped on an empty ADR commit.
 - The post-merge work was 1 response and 306,325 tokens, 6.8% of the total with `--until`.
+
+## Re-measure: 0000067-remeasure-run-6
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run repeats 0000066, so the pair shows the spread (ADR-0048). ADR-0056 adds the total with `--until`.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000067-remeasure-run-6` |
+| PR | [#24](https://github.com/RAVINTIO/ravintio-north-star/pull/24) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` |
+| Run window | `2026-12-08T00:36:35Z` to `2026-12-08T00:39:39Z` |
+| Measured | `2026-12-08T00:40:05Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000067-remeasure-run-6-2026-12-08/build-log.md`, then the same with `--until 2026-12-08T00:40:05Z` |
+| Sessions | One main session. The run dispatched no subagent |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 10 | 1546382 | 6894 | 1553286 | 5 |
+| P1 | 0 | 0 | 0 | 0 | 0 |
+| P2 | 2 | 313217 | 2741 | 315960 | 1 |
+| P3 | 4 | 633661 | 3329 | 636994 | 2 |
+| P4 | 8 | 1281890 | 2453 | 1284351 | 4 |
+| Total | 24 | 3775150 | 15417 | 3790591 | 12 |
+| post-merge (with `--until`) | 6 | 966350 | 1609 | 967965 | 3 |
+| Total with `--until` | 30 | 4741500 | 17026 | 4758556 | 15 |
+
+### Change from the baseline and from 0000066
+
+| Measure | Baseline | 0000066 | This run | Change from baseline | Change from 0000066 |
+|---------|----------|---------|----------|----------------------|---------------------|
+| Total input tokens | 6180115 | 4180809 | 3790591 | -2389524 (-38.7%) | -390218 (-9.3%) |
+| Responses | 61 | 14 | 12 | -49 (-80.3%) | -2 (-14.3%) |
+| Mean tokens per response | 101313 | 298629 | 315883 | +214570 (+211.8%) | +17254 (+5.8%) |
+
+### Notes
+
+- The pair with 0000066 shows the spread between two matching runs. The totals differ by 9.8% of their mean. The means per response differ by 5.6%.
+- P1 shows 0 responses. The agent wrote P1 in the same response that closed P0, so the meter placed it under P0.
+- The session did not begin after `/clear`, against ADR-0047. Each response read about 316,000 tokens. The mean does not compare with records before 0000066.
+- The `--until` bound is the time of this record, not the loop-end line. The loop-end report comes after the record, so the post-merge row leaves it out.
+- The post-merge row holds 3 responses and 967,965 tokens, 20.3% of the total with `--until`. It covers the close-run wait, the merge records, and this metering.

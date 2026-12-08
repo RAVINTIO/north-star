@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "3 backlog entries across 2 themes."
+summary: "2 backlog entries across 2 themes."
 ---
 # Backlog index
 
@@ -16,5 +16,4 @@ summary: "3 backlog entries across 2 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000056 | Shorter Bash output | medium | open | 2026-12-07 |
 | 0000070 | Read a range, not the whole file | medium | open | 2026-12-08 |
