@@ -23,6 +23,7 @@ Each re-measure also compares the mean tokens per response with the baseline (AD
 Each re-measure starts after `/clear`, so no compacted summary inflates the mean (ADR-0047).
 Each re-measure passes the next run's Pipeline start as `--until`. After the last run, it passes the time of the loop-end line.
 Each re-measure records the total with and without `--until`, so it still compares with the records made before ADR-0056.
+Two matching re-measures in a row show the spread between runs of the same change (ADR-0048).
 Each re-measure plan names `U1 (living docs)` with `none` in its Writes cell because the run changes no doc (ADR-0053).
 
 ## What the script does
