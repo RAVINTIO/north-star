@@ -1,7 +1,7 @@
 ---
 title: "ADR 0053: A living docs unit may write none"
 summary: "Check 10 passes a living docs unit whose Writes cell reads none. A re-measure plan uses that form by default."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
