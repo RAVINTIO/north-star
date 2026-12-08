@@ -101,3 +101,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: subagent (64 added lines), 3 docs, 1 cycle, 1 edit, prose-check exit 0 (2026-12-08T00:25:09Z)
 - Accepted: AC-1, AC-3, and the NFR verified. AC-2 waits for the merge (2026-12-08T00:25:09Z)
 - Complete: P3 (2026-12-08T00:25:10Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-08T00:25:11Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
