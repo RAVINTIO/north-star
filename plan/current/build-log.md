@@ -77,3 +77,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2 (2026-12-08T00:28:19Z)
 - GREEN: U2 (2026-12-08T00:28:23Z)
 - Done: U2 (content, inline, none, 2026-12-08T00:28:23Z)
+- RED: U1 (2026-12-08T00:28:45Z)
+- GREEN: U1 (2026-12-08T00:29:24Z)
+- Tests run: REQ-001: tests/token-meter.test.mjs (2026-12-08T00:29:24Z) (2026-12-08T00:29:24Z)
