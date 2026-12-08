@@ -26,7 +26,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 12 | 0000060-prose-at-write | Prose at write | The agent sees a prose breach when it writes a line, so no commit block costs a response | shipped | [#16](https://github.com/RAVINTIO/ravintio-north-star/pull/16) |
 | 13 | 0000061-post-merge-traps | Post-merge traps | The post-merge steps name the PR head SHA and a merge command with no pipe | shipped | [#17](https://github.com/RAVINTIO/ravintio-north-star/pull/17) |
 | 14 | 0000068-p1-manifest-phase | P1 manifest phase | `build-log-check.mjs` no longer counts the P1 component manifest and data contract as P2 artifacts, so ship can archive the run | shipped | [#18](https://github.com/RAVINTIO/ravintio-north-star/pull/18) |
-| 15 | 0000062-remeasure-docs-unit | Re-measure docs unit | A re-measure plan holds a living docs unit, so the consistency check passes first time | planned | - |
+| 15 | 0000062-remeasure-docs-unit | Re-measure docs unit | A re-measure plan holds a living docs unit, so the consistency check passes first time | active | - |
 | 16 | 0000063-inline-docs-pass | Inline docs pass | A small diff runs the docs edit pass inline, with no subagent | planned | - |
 | 17 | 0000064-bash-output | Shorter Bash output | The pack scripts and the agent's reads print less into each response | planned | - |
 | 18 | 0000065-meter-loop-end | Meter the loop end | The meter counts the post-merge record and report work | planned | - |
@@ -72,3 +72,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T23:31:17Z: 0000068-p1-manifest-phase added as row 14 (the human filed a high-severity bug: check 12 counts the P1 manifest as P2, ADR-0052).
 - 2026-12-07T23:31:18Z: 0000068-p1-manifest-phase set to active (first planned row).
 - 2026-12-07T23:36:52Z: 0000068-p1-manifest-phase set to shipped (PR 18 squashed into main).
+- 2026-12-08T00:08:30Z: 0000062-remeasure-docs-unit set to active (first planned row).
