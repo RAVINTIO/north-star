@@ -123,7 +123,7 @@ Then append `Complete: P1 ({time})` to the build log and go on to P2.
 
 - <!-- rule: orc-plan-batch-independent --> Place two units with no dependency and no shared write target in one batch.
 - <!-- rule: shp-plan-shared-resources --> Fill the `Shared resources` column with build output, ports, and lock files. Two units in one batch may not share one.
-- <!-- rule: shp-plan-living-docs-unit --> Add a living docs unit that writes the files under `docs/` that the run changes. Check 10 requires it.
+- <!-- rule: shp-plan-living-docs-unit --> Add a living docs unit that writes the `docs/` files the run changes, or `none`. Check 10 requires it.
 - <!-- rule: orc-plan-sequential-reason --> Give a `Sequential reason` for each unit that runs alone in its batch.
 - Name only units from earlier batches in `Depends on`.
 
