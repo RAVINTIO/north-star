@@ -40,3 +40,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: a pass over docs that add fewer than 30 lines runs inline. A larger pass keeps the subagent (2026-12-08T00:16:38Z)
 - P0 exchange (acceptance): Q: acceptance check / A: the rule names the 30-line limit and the numstat command, and the body cap still passes (2026-12-08T00:16:38Z)
 - P0 exchange (version): Q: version bump / A: 0.16.0 to 0.17.0, the minor feature-run default (2026-12-08T00:16:38Z)
+- Design confirmed: agent (2026-12-08T00:16:58Z) (2026-12-08T00:16:58Z)
