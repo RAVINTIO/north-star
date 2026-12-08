@@ -48,12 +48,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:33:51Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:34:10Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `19` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Consistency check: clean on the first run, with a none docs unit (ADR-0053) (2026-12-08T00:34:10Z)
+- Complete: P1 (2026-12-08T00:34:10Z)
