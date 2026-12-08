@@ -66,14 +66,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:11:31Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:13:44Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `133` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-08T00:11:48Z)
 - GREEN: U2 (2026-12-08T00:11:52Z)
@@ -89,3 +89,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-08T00:13:22Z)
 - Done: U3 (content, inline, none, 2026-12-08T00:13:22Z)
 - Deviation: U3 also wrote docs/architecture-overview.md, which the docs check asked for. The plan now lists it (2026-12-08T00:13:29Z)
+- Tests run: full suite: 196 passed, 0 failed (2026-12-08T00:13:44Z) (2026-12-08T00:13:44Z)
+- Complete: P2 (2026-12-08T00:13:44Z)
