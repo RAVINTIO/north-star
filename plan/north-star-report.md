@@ -4,12 +4,20 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-07T22:16:14Z
+**Achieved:** 2026-12-08T00:40:55Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-The same small run now reads 3,133,422 input tokens over 35 responses, 49.3% below the baseline of 6,180,115. The mean per response is 89,526, which is 11.6% below the baseline of 101,313. After the body trim, the total fell by 41.3% and the mean by 6.0% from the third re-measure. `plan/token-baseline.md` holds the baseline and each re-measure.
+Ten more features shipped, as PRs #15 to #24. Eight fixed the loop, its checks, and the meter. Two re-measured the same small run.
+
+- The small run now takes 12 to 14 responses. The baseline took 61, and 0000058 took 35.
+- The totals were 4,180,809 and 3,790,591 input tokens, 32.4% and 38.7% below the baseline of 6,180,115.
+- The two matching runs differ by 9.8% in total, which gives the spread.
+- Both ran late in one long session with a compacted summary. Each response read about 300,000 tokens, so their means do not compare with the earlier records.
+- The goal bullet on shorter Bash output is half done. Row 17 cut the merge output. The rule for the agent's own reads waits in backlog 0000070.
+
+`plan/token-baseline.md` holds the baseline and each re-measure.
 
 ## Shipped features
 
@@ -25,6 +33,16 @@ The same small run now reads 3,133,422 input tokens over 35 responses, 49.3% bel
 | 8 | 0000054-remeasure-run-3 | Third re-measure run | [#10](https://github.com/RAVINTIO/ravintio-north-star/pull/10) | 0.9.0 |
 | 9 | 0000057-body-trim | Body trim | [#12](https://github.com/RAVINTIO/ravintio-north-star/pull/12) | 0.10.0 |
 | 10 | 0000058-remeasure-run-4 | Fourth re-measure run | [#13](https://github.com/RAVINTIO/ravintio-north-star/pull/13) | 0.11.0 |
+| 11 | 0000059-ack-session-id | Ack session id | [#15](https://github.com/RAVINTIO/ravintio-north-star/pull/15) | 0.12.0 |
+| 12 | 0000060-prose-at-write | Prose check at write time | [#16](https://github.com/RAVINTIO/ravintio-north-star/pull/16) | 0.13.0 |
+| 13 | 0000061-post-merge-traps | Post-merge traps | [#17](https://github.com/RAVINTIO/ravintio-north-star/pull/17) | 0.14.0 |
+| 14 | 0000068-p1-manifest-phase | P1 manifest phase (a bug the human filed) | [#18](https://github.com/RAVINTIO/ravintio-north-star/pull/18) | 0.15.0 |
+| 15 | 0000062-remeasure-docs-unit | Re-measure docs unit | [#19](https://github.com/RAVINTIO/ravintio-north-star/pull/19) | 0.16.0 |
+| 16 | 0000063-inline-docs-pass | Inline docs pass | [#20](https://github.com/RAVINTIO/ravintio-north-star/pull/20) | 0.17.0 |
+| 17 | 0000064-bash-output | Shorter Bash output | [#21](https://github.com/RAVINTIO/ravintio-north-star/pull/21) | 0.18.0 |
+| 18 | 0000065-meter-loop-end | Meter the loop end | [#22](https://github.com/RAVINTIO/ravintio-north-star/pull/22) | 0.19.0 |
+| 19 | 0000066-remeasure-run-5 | Fifth re-measure run | [#23](https://github.com/RAVINTIO/ravintio-north-star/pull/23) | 0.20.0 |
+| 20 | 0000067-remeasure-run-6 | Sixth re-measure run | [#24](https://github.com/RAVINTIO/ravintio-north-star/pull/24) | 0.21.0 |
 
 ## Measurements
 
@@ -35,10 +53,14 @@ The same small run now reads 3,133,422 input tokens over 35 responses, 49.3% bel
 | 0000051 after the response cut | 4028390 | 37 | 108875 | -34.8% | +7.5% |
 | 0000054 after the context cut | 5333965 | 56 | 95249 | -13.7% | -6.0% |
 | 0000058 after the body trim | 3133422 | 35 | 89526 | -49.3% | -11.6% |
+| 0000066 after the review fixes | 4180809 | 14 | 298629 | -32.4% | +194.8% |
+| 0000067, a repeat of 0000066 | 3790591 | 12 | 315883 | -38.7% | +211.8% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
 The 0000058 session also began after `/clear`, so it compares with 0000054 on the same start state (ADR-0047). The meter cannot split its fall between the body trim and the run's own path.
+
+The 0000066 and 0000067 sessions did not begin after `/clear`, against ADR-0047. Each carried a compacted summary and the work of earlier runs, so their means read about three times the baseline. Their response counts do compare, and they fell from 35 to 14 and 12. With `--until`, the post-merge work added 306,325 tokens to 0000066 and 967,965 to 0000067.
 
 ## Decisions
 
@@ -57,14 +79,30 @@ The 0000058 session also began after `/clear`, so it compares with 0000054 on th
 | ADR-0045 | Add a body trim and a fourth re-measure to the roadmap | agent |
 | ADR-0046 | Cut overexplanation from the skill bodies and the boot template | agent |
 | ADR-0047 | Start each re-measure run after `/clear` | agent |
+| ADR-0048 | Add seven review fixes and two re-measures to the roadmap | agent |
+| ADR-0049 | Write the session id to the ack in `run-start.mjs` | agent |
+| ADR-0050 | Check prose when a build-log line or a Markdown file is written | agent |
+| ADR-0051 | Name the head SHA, a bare merge, and a working search route | agent |
+| ADR-0052 | Leave the P1 manifest out of the P2 artifact paths | agent |
+| ADR-0053 | Let a living docs unit write none | agent |
+| ADR-0054 | Run a small docs edit pass inline | agent |
+| ADR-0055 | Detach HEAD before the merge | agent |
+| ADR-0056 | Meter the post-merge work with --until | agent |
 
 ## Stops
 
 | Feature id | Stop | Resolution |
 |-----------|------|-----------|
 | 0000050-response-cut | `ci-wait.mjs` timed out because the `prose` check run kept the status `in_progress` with a `success` result | The human approved the merge. A later read showed every check complete. The stop is not in the build log |
+| between 0000068 and 0000062 | The agent ended its turn after the PR #18 merge while planned rows remained. The run sat idle from 23:36 to 00:07 UTC | The human asked for a status. The agent resumed and filed backlog 0000069 |
 
 ## Open items
 
-- 0000055: write the session id to the ack, so the strict-mode banner stops costing a response in each run.
-- 0000056: shorter Bash output, the second largest input source in the 0000051 run.
+- 0000069 (high): the loop stops after a mid-run reply. A Stop hook should block a stop while planned rows remain.
+- 0000070 (medium): read a range, not the whole file. The agent's own reads made 57% of the Bash output.
+
+## Departures
+
+- Row 14, 0000068, came from a bug report the human filed mid-run. The agent put it before the remaining fixes.
+- Row 17 did not close backlog 0000056 when it picked it up. The loop-end commit closes it.
+- The overview and the decisions index both hit their word caps. ADR-0053 raised the index cap, and row 18 folded eight ADR lines in the overview into one.
