@@ -15,13 +15,20 @@ version: "0.1.0"
 
 ## Context
 
-`token-meter.mjs` ends its window at the latest phase End. `post-squash.mjs` sets the P4 End to the merge time. The close-run wait, the merge records, and the loop-end report come after it, so no re-measure counted them.
+`token-meter.mjs` ends its window at the latest phase End. `post-squash.mjs` sets the P4 End to the merge time. No re-measure counted the work that comes after it:
+
+- the close-run wait
+- the merge records
+- the loop-end report
 
 ## Decision
 
 1. `--until {ISO-8601 UTC}` moves the window end to that time.
 2. A response after the latest End counts under a `post-merge` row.
-3. An `--until` with no value, a bad time, or a time before the latest End refuses with exit 2.
+3. The meter refuses with exit 2 if `--until`:
+   - has no value
+   - holds a bad time
+   - holds a time before the latest End
 4. A re-measure passes the next run's Pipeline start as `--until`. After the last run, it passes the time of the loop-end line.
 
 ## Alternatives Considered
@@ -44,7 +51,7 @@ version: "0.1.0"
 - A re-measure counts the whole run, including its post-merge work.
 
 **Negative:**
-- Totals with `--until` exceed the earlier records, so a comparison must use the same bound.
+- Totals with `--until` exceed the earlier records. A comparison must use the same bound.
 
 **Risks:**
 - A late `--until` counts the next run's work.
