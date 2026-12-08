@@ -203,3 +203,49 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - a sentence of 29 words in the P0 build log
   - a sentence of 26 words in the design
   - the strict-mode banner in P3 (backlog 0000055)
+
+## Re-measure: 0000066-remeasure-run-5
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run measures the review fixes in roadmap rows 11 to 18. ADR-0056 adds the total with `--until`.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000066-remeasure-run-5` |
+| PR | [#23](https://github.com/RAVINTIO/ravintio-north-star/pull/23) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` |
+| Run window | `2026-12-08T00:32:59Z` to `2026-12-08T00:36:15Z` |
+| Measured | `2026-12-08T00:36:39Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000066-remeasure-run-5-2026-12-08/build-log.md`, then the same with `--until 2026-12-08T00:36:35Z` |
+| Sessions | One main session. The run dispatched no subagent |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 10 | 1453390 | 8517 | 1461917 | 5 |
+| P1 | 2 | 295129 | 1143 | 296274 | 1 |
+| P2 | 6 | 894889 | 4240 | 899135 | 3 |
+| P3 | 2 | 300512 | 998 | 301512 | 1 |
+| P4 | 8 | 1217315 | 4648 | 1221971 | 4 |
+| Total | 28 | 4161235 | 19546 | 4180809 | 14 |
+| post-merge (with `--until`) | 2 | 306158 | 165 | 306325 | 1 |
+| Total with `--until` | 30 | 4467393 | 19711 | 4487134 | 15 |
+
+### Change from the baseline and from 0000058
+
+| Measure | Baseline | 0000058 | This run | Change from baseline | Change from 0000058 |
+|---------|----------|---------|----------|----------------------|---------------------|
+| Total input tokens | 6180115 | 3133422 | 4180809 | -1999306 (-32.4%) | +1047387 (+33.4%) |
+| Responses | 61 | 35 | 14 | -47 (-77.0%) | -21 (-60.0%) |
+| Mean tokens per response | 101313 | 89526 | 298629 | +197316 (+194.8%) | +209103 (+233.6%) |
+
+### Notes
+
+- The run used 14 responses, the fewest of any record. 0000058 used 35.
+- The session did not begin after `/clear`, against ADR-0047. It carried a compacted summary and the work of nine earlier runs. Each response read about 300,000 tokens, three times the baseline mean. The mean does not compare with the earlier records.
+- The response count does compare. These fixes removed responses:
+  - The consistency check passed on the first run with a `none` docs unit (ADR-0053). The run wrote no ADR.
+  - The docs edit pass ran inline over 2 added lines (ADR-0054). The run dispatched no subagent.
+  - No strict-mode banner fired (ADR-0049).
+- Two missteps each added a response. `build-log-mark.mjs` refused a GREEN in the same second as RED. A scratch ship helper stopped on an empty ADR commit.
+- The post-merge work was 1 response and 306,325 tokens, 6.8% of the total with `--until`.
