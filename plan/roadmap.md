@@ -31,7 +31,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 17 | 0000064-bash-output | Shorter Bash output | The pack scripts and the agent's reads print less into each response | shipped | [#21](https://github.com/RAVINTIO/ravintio-north-star/pull/21) |
 | 18 | 0000065-meter-loop-end | Meter the loop end | The meter counts the post-merge record and report work | shipped | [#22](https://github.com/RAVINTIO/ravintio-north-star/pull/22) |
 | 19 | 0000066-remeasure-run-5 | Fifth re-measure run | A one-line text change runs P0 to P4 after the fixes, and its meter total compares with the baseline | shipped | [#23](https://github.com/RAVINTIO/ravintio-north-star/pull/23) |
-| 20 | 0000067-remeasure-run-6 | Sixth re-measure run | The same run again, so two runs show the spread | planned | - |
+| 20 | 0000067-remeasure-run-6 | Sixth re-measure run | The same run again, so two runs show the spread | active | - |
 
 ## Change log
 
@@ -82,3 +82,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-08T00:32:49Z: 0000065-meter-loop-end set to shipped (PR 22 squashed into main).
 - 2026-12-08T00:32:59Z: 0000066-remeasure-run-5 set to active (first planned row).
 - 2026-12-08T00:36:34Z: 0000066-remeasure-run-5 set to shipped (PR 23 squashed into main).
+- 2026-12-08T00:36:35Z: 0000067-remeasure-run-6 set to active (first planned row).
