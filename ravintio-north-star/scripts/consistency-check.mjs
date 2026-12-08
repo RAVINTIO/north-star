@@ -216,8 +216,10 @@ if (planText !== null) {
     }
   }
   // 10: living docs unit (feature 0000384). A living docs unit that writes none passes (ADR-0053).
-  if (idx !== null && !units.some((u) => u.writes.some((w) => /^(\.\/)?docs\//.test(w))
-    || (/living docs/i.test(u.name) && u.writesRaw.toLowerCase() === "none"))) {
+  const isDocsUnit = (u) =>
+    u.writes.some((w) => /^(\.\/)?docs\//.test(w)) ||
+    (/living docs/i.test(u.name) && u.writesRaw.toLowerCase() === "none");
+  if (idx !== null && !units.some(isDocsUnit)) {
     findings.push("execution-plan.md: Concurrency plan has no living docs unit that writes a path under docs/");
   }
   for (const u of units) {
