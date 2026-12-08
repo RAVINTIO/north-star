@@ -98,3 +98,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: subagent (64 added lines), 3 docs, 1 cycle, 1 edit, prose-check exit 0 (2026-12-08T00:25:09Z)
+- Accepted: AC-1, AC-3, and the NFR verified. AC-2 waits for the merge (2026-12-08T00:25:09Z)
