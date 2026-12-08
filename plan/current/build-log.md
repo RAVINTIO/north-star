@@ -48,9 +48,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:10:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:11:27Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `58` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -58,3 +58,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Deviation: the index passed its 600-word limit. ADR-0053 raises it to 1200 (2026-12-08T00:11:26Z)
+- Consistency check: clean (2026-12-08T00:11:27Z)
+- Complete: P1 (2026-12-08T00:11:27Z)
