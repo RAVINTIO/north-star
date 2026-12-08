@@ -59,6 +59,7 @@
 | [ADR-0051](adr/0051-post-merge-traps.md) | Name the head SHA, a bare merge, and a working search route | accepted |
 | [ADR-0052](adr/0052-p1-manifest-phase.md) | Leave the P1 manifest out of the P2 artifact paths | accepted |
 | [ADR-0053](adr/0053-none-docs-unit.md) | Let a living docs unit write none | accepted |
+| [ADR-0054](adr/0054-inline-docs-pass.md) | Run a small docs edit pass inline | accepted |
 
 ## Status key
 

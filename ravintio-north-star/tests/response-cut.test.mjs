@@ -55,3 +55,11 @@ test("req-001-response-cut: the baseline command prints TAP that record reads", 
   assert.equal(r.status, 0, r.stderr);
   assert.match(readFileSync(join(dir, "plan", "current", "baseline-failures.md"), "utf8"), /None\./);
 });
+
+test("req-001-inline-small-pass: a small docs edit pass runs inline (ADR-0054)", () => {
+  const t = readFileSync(join(PACK, "skills/ravintio-validate-and-accept/SKILL.md"), "utf8");
+  const pass = t.slice(t.indexOf("## Docs edit pass"), t.indexOf("## Security review"));
+  assert.match(pass, /git diff --numstat origin\/\{base\}/, "the pass counts added lines");
+  assert.match(pass, /Under 30, run the pass inline/, "a small pass runs inline");
+  assert.match(pass, /Otherwise dispatch a fresh-context subagent/, "a large pass keeps the subagent");
+});
