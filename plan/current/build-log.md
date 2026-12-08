@@ -40,3 +40,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: --until ISO extends the window past the latest End, and a post-merge row counts those responses (2026-12-08T00:27:07Z)
 - P0 exchange (acceptance): Q: acceptance check / A: a response after the P4 End counts under post-merge with --until, and not without it. A bad --until refuses with exit 2 (2026-12-08T00:27:07Z)
 - P0 exchange (version): Q: version bump / A: 0.18.0 to 0.19.0, the minor feature-run default (2026-12-08T00:27:07Z)
+- Design confirmed: agent (2026-12-08T00:27:27Z) (2026-12-08T00:27:27Z)
