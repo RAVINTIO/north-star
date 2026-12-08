@@ -15,7 +15,7 @@ version: "0.1.0"
 
 ## Context
 
-P3 dispatches a fresh-context subagent for every docs edit pass. Most runs change one ADR, one index row, and a line or two. Each such pass costs about 40,000 subagent tokens. `prose-check.mjs` still runs on every changed doc, whoever edits it.
+P3 dispatches a fresh-context subagent for every docs edit pass. Most runs change a few lines across an ADR and the docs index. Each such pass costs about 40,000 subagent tokens. `prose-check.mjs` still runs on every changed doc, whoever edits it.
 
 ## Decision
 
