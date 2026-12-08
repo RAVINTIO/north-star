@@ -1,7 +1,7 @@
 ---
 title: "ADR 0056: Meter the post-merge work with --until"
 summary: "token-meter.mjs takes --until, which counts the responses after the latest phase End in a post-merge row."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
