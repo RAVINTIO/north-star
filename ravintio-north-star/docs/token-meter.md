@@ -20,7 +20,7 @@ Run the meter on the archived log after the merge to count P4 as well.
 Each re-measure adds a section below the baseline in that file.
 Each re-measure also compares the mean tokens per response with the baseline (ADR-0044).
 Each re-measure starts after `/clear`, so no compacted summary inflates the mean (ADR-0047).
-Each re-measure plan names `U1 (living docs)` with `none` in its Writes cell, since the run changes no doc (ADR-0053).
+Each re-measure plan names `U1 (living docs)` with `none` in its Writes cell because the run changes no doc (ADR-0053).
 
 ## What the script does
 

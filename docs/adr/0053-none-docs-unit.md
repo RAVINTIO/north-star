@@ -19,10 +19,10 @@ Check 10 in `consistency-check.mjs` fails a plan unless a unit writes under `doc
 
 ## Decision
 
-1. Check 10 passes a unit whose name holds `living docs` and whose Writes cell reads `none`.
+1. Check 10 passes a `living docs` unit with `none` in its Writes cell.
 2. The plan skill asks for that form when the run changes no doc.
 3. `ravintio-north-star/docs/token-meter.md` gives the row each re-measure plan uses by default.
-4. The word limit of `docs/decisions-index.md` rises from 600 to 1,200. The index gains one row for each ADR, and row 53 passed 600 words.
+4. The word limit of `docs/decisions-index.md` rises from 600 to 1,200. The index gains one row for each ADR, and the index passed 600 words at row 53.
 
 ## Alternatives Considered
 
@@ -42,7 +42,7 @@ Check 10 in `consistency-check.mjs` fails a plan unless a unit writes under `doc
 ## Consequences
 
 **Positive:**
-- A re-measure plan passes the consistency check first time, with no extra ADR.
+- A re-measure plan passes the consistency check on the first run, with no extra ADR.
 
 **Negative:**
 - The index limit no longer flags a long index before 1,200 words.
