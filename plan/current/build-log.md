@@ -84,3 +84,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001 (U1): a response at the latest End landed in post-merge (2026-12-08T00:30:09Z) (2026-12-08T00:30:09Z)
 - Done: U1 (code, haiku, low, 2026-12-08T00:30:14Z)
 - RED: U3 (2026-12-08T00:30:14Z)
+- Deviation: the overview hit its 800-word cap. U3 folded the ADR-0049 to ADR-0056 lines into one line (2026-12-08T00:30:33Z)
+- GREEN: U3 (2026-12-08T00:30:33Z)
+- Done: U3 (content, inline, none, 2026-12-08T00:30:33Z)
