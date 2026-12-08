@@ -27,7 +27,7 @@ With `--delete-branch` on the PR branch, gh checks out `main` and pulls it. The 
 
 1. Step 5 item 4 runs `git checkout -q --detach` before the merge command.
 2. The merge keeps the `gh pr` shape with `--delete-branch`.
-3. Backlog 0000070 holds a rule for the agent's own reads, the largest source.
+3. Backlog 0000070 holds a rule for the agent's own reads. Those reads are the largest source.
 
 ## Alternatives Considered
 
