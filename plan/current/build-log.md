@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:08:30Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:10:25Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `115` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -41,3 +41,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (acceptance): Q: acceptance check / A: a plan whose living docs unit writes none passes. A plan with no living docs unit still fails (2026-12-08T00:09:17Z)
 - P0 exchange (version): Q: version bump / A: 0.15.0 to 0.16.0, the minor feature-run default (2026-12-08T00:09:17Z)
 - Design confirmed: agent (2026-12-08T00:10:24Z) (2026-12-08T00:10:24Z)
+- Complete: P0 (2026-12-08T00:10:25Z)
