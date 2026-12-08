@@ -65,14 +65,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:28:09Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:30:52Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `163` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-08T00:28:19Z)
 - GREEN: U2 (2026-12-08T00:28:23Z)
@@ -87,3 +87,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: the overview hit its 800-word cap. U3 folded the ADR-0049 to ADR-0056 lines into one line (2026-12-08T00:30:33Z)
 - GREEN: U3 (2026-12-08T00:30:33Z)
 - Done: U3 (content, inline, none, 2026-12-08T00:30:33Z)
+- Tests run: full suite: 203 passed, 0 failed (2026-12-08T00:30:52Z) (2026-12-08T00:30:52Z)
+- Complete: P2 (2026-12-08T00:30:52Z)
