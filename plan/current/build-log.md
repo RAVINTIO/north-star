@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Track: light (one skill rule and one test) (2026-12-08T00:16:38Z)
+- Backlog pickup: 0000056 left for row 17, 0000069 left in the backlog (2026-12-08T00:16:38Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: a pass over docs that add fewer than 30 lines runs inline. A larger pass keeps the subagent (2026-12-08T00:16:38Z)
+- P0 exchange (acceptance): Q: acceptance check / A: the rule names the 30-line limit and the numstat command, and the body cap still passes (2026-12-08T00:16:38Z)
+- P0 exchange (version): Q: version bump / A: 0.16.0 to 0.17.0, the minor feature-run default (2026-12-08T00:16:38Z)
