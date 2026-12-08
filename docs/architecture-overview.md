@@ -76,3 +76,4 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0051: post-merge trap text.
 - ADR-0053: a living docs unit may write `none`.
 - ADR-0054: a small docs edit pass runs inline.
+- ADR-0055: Step 5 detaches HEAD first.

@@ -63,10 +63,10 @@ You may add, split, reorder, or drop `planned` rows when a feature teaches you s
 
 Ship raises the PR and waits for CI. `{sha}` is the PR head, `head.sha`, never the squash commit. Then:
 
-1. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` in the foreground with a `timeout` of 600000. If the call ends on the time limit, run it again.
+1. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` in the foreground with a `timeout` of 600000. If the call times out, run it again.
 2. If it exits 3, no check run started. Stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
 3. If it exits 1, fix the failed check on the branch, push, and wait again. After 5 attempts, take the 5-attempt stop.
-4. When every check passes, merge with one allowed shape, as a command on its own, with no pipe:
+4. When every check passes, run `git checkout -q --detach`. Then merge with one allowed shape, alone, with no pipe:
    - `gh pr merge {n} --squash --delete-branch`
    - `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash` where the host refuses `gh pr`
 5. If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
