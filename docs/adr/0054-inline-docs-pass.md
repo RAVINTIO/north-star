@@ -1,7 +1,7 @@
 ---
 title: "ADR 0054: Run a small docs edit pass inline"
 summary: "The P3 docs edit pass runs inline when the changed docs add fewer than 30 lines. A larger pass keeps the fresh-context subagent."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
