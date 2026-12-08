@@ -71,9 +71,4 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0010: the loop ends with a report.
 - ADR-0011: CI allows the host PR footer on cloud session branches only.
 - ADR-0046: skill bodies and the boot template hold rules and steps only. ADRs keep the reasons.
-- ADR-0049: `run-start.mjs` writes the session id to the ack.
-- ADR-0050: prose checks at write time.
-- ADR-0051: post-merge trap text.
-- ADR-0053: a living docs unit may write `none`.
-- ADR-0054: a small docs edit pass runs inline.
-- ADR-0055: Step 5 detaches HEAD first.
+- ADR-0049 to ADR-0056: review fixes to the loop and its checks. `docs/decisions-index.md` lists each one.
