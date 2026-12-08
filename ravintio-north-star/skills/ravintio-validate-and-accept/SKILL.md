@@ -88,9 +88,9 @@ Write `plan/current/verification-report.md`: what you started and how, then per 
 ## Docs edit pass
 
 - <!-- rule: p3-docs-edit-pass --> Scope: changed user-facing docs. That means files under `docs/`, README files, and the changelog. Plan records under `plan/` are out of scope.
-- Dispatch a fresh-context subagent at the primary tier, per `ravintio-north-star/standards/agent-dispatch-standards.md`.
-- It reviews each changed doc against `ravintio-north-star/standards/writing-standards.md` for problems a script misses. Examples are items grouped in threes for rhythm, a definition packed into one sentence, and a fragment that restates the sentence before it.
-- The subagent fixes what it finds. You record each change in the build log.
+- Count the lines the changed docs add with `git diff --numstat origin/{base}`. Under 30, run the pass inline. Otherwise dispatch a fresh-context subagent at the primary tier.
+- The pass reviews each changed doc against `ravintio-north-star/standards/writing-standards.md` for problems a script misses. Examples are items grouped in threes for rhythm, a packed definition, and a restating fragment.
+- The pass fixes what it finds. Log each change.
 - Loop mechanics follow `ravintio-loop-runner`, with loop id `docs-edit` and a cap of 3. The pass ends only when `node ravintio-north-star/scripts/prose-check.mjs check --files {changed docs}` exits 0.
 - After 3 failed cycles, escalate in the loop-runner format.
 - If no user-facing doc changed, write `Skipped: docs edit pass (no user-facing doc changed)` in the build log.

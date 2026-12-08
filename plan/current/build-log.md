@@ -74,3 +74,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-08T00:17:55Z)
+- GREEN: U1 (2026-12-08T00:18:14Z)
+- Tests run: REQ-001: tests/body-trim.test.mjs, tests/response-cut.test.mjs (2026-12-08T00:18:14Z) (2026-12-08T00:18:14Z)
+- Deviation: U1 cut the dispatch standards pointer and two phrases to stay under the body cap. The Pack Index still names the dispatch file (2026-12-08T00:18:14Z)
+- Done: U1 (content, inline, none, 2026-12-08T00:18:14Z)
