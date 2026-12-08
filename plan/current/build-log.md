@@ -57,3 +57,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Deviation: the index passed its 600-word limit. ADR-0053 raises it to 1200 (2026-12-08T00:11:26Z)
