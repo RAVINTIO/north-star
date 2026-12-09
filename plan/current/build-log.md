@@ -91,14 +91,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T21:12:50Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-09T21:14:01Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `71` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: subagent dispatched (47 added lines). The loop-continue hook blocked the wait stop once (backlog 0000075) (2026-12-09T21:13:34Z)
 - Docs edit pass: subagent, 2 docs, 1 cycle, 4 edits in ADR-0059, prose-check exit 0 (2026-12-09T21:13:59Z)
+- Accepted: AC-1 to AC-3 and NFR-001 verified (2026-12-09T21:14:01Z)
+- Complete: P3 (2026-12-09T21:14:01Z)
