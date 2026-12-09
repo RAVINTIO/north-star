@@ -1,0 +1,222 @@
+// req-001-loop-continue: a Stop hook blocks the end of a turn while a roadmap row is open.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { PACK, runHook, tempDir } from "./helpers.mjs";
+
+const HOOK = "hooks/enforcement/loop-continue.mjs";
+
+const NORTH_ACTIVE = `---\ntitle: "North star"\nstatus: "active"\n---\n# North star\n`;
+const NORTH_ACTIVE_UNQUOTED = `---\ntitle: North star\nstatus: active\n---\n# North star\n`;
+const NORTH_ACHIEVED = `---\ntitle: "North star"\nstatus: "achieved"\n---\n# North star\n`;
+
+const HEADER = "| Order | Feature id | Title | Outcome | Status | PR |\n|---|---|---|---|---|---|\n";
+
+// A roadmap whose first open row is 0000072-next (planned).
+const ROADMAP_OPEN = `# Roadmap\n\n${HEADER}` +
+  "| 1 | 0000070-done | Done feature | Shipped outcome | shipped | 4 |\n" +
+  "| 2 | 0000072-next | Next feature | Open outcome | planned | |\n" +
+  "| 3 | 0000073-later | Later feature | Later outcome | active | |\n";
+
+const ROADMAP_ALL_CLOSED = `# Roadmap\n\n${HEADER}` +
+  "| 1 | 0000070-done | Done feature | Shipped outcome | shipped | 4 |\n" +
+  "| 2 | 0000071-dropped | Dropped feature | Dropped outcome | dropped | |\n";
+
+const REPLY_SUPERVISE = "03:00 Supervise: Complete: merged PR 5.";
+
+function project(t, files) {
+  const dir = tempDir(t);
+  for (const [rel, body] of Object.entries(files)) {
+    const full = join(dir, rel);
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, body);
+  }
+  return dir;
+}
+
+function payload(dir, overrides = {}) {
+  return {
+    cwd: dir,
+    stop_hook_active: false,
+    last_assistant_message: REPLY_SUPERVISE,
+    transcript_path: join(dir, "transcript.jsonl"),
+    ...overrides,
+  };
+}
+
+function blockOf(stdout) {
+  return JSON.parse(stdout);
+}
+
+test("req-001-loop-continue: an active north star with a planned row blocks and names that row", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  const out = blockOf(r.stdout);
+  assert.equal(out.decision, "block");
+  assert.match(out.reason, /0000072-next/);
+  assert.doesNotMatch(out.reason, /0000070-done/);
+});
+
+test("req-001-loop-continue: an unquoted status: active also blocks", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE_UNQUOTED,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(blockOf(r.stdout).decision, "block");
+});
+
+test("req-001-loop-continue: a Complete reply with an open row blocks", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: REPLY_SUPERVISE }), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(blockOf(r.stdout).decision, "block");
+});
+
+test("req-001-loop-continue: an achieved north star prints nothing and exits 0", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACHIEVED,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: a missing north star file prints nothing and exits 0", (t) => {
+  const dir = project(t, { "plan/roadmap.md": ROADMAP_OPEN });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: a roadmap with only shipped and dropped rows prints nothing and exits 0", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_ALL_CLOSED,
+  });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: stop_hook_active true prints nothing and exits 0", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(HOOK, payload(dir, { stop_hook_active: true }), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: a Blocked: first line prints nothing and exits 0", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(
+    HOOK,
+    payload(dir, { last_assistant_message: "03:00 Supervise: Blocked: the CI runner is down.\n\nDetails follow." }),
+    { cwd: dir },
+  );
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: a Question: first line prints nothing and exits 0", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(
+    HOOK,
+    payload(dir, { last_assistant_message: "03:00 Supervise: Question: run /clear?" }),
+    { cwd: dir },
+  );
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: a plan/current/pause.md file prints nothing and exits 0", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+    "plan/current/pause.md": "Paused by the human.\n",
+  });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: a plan/current/park.md file prints nothing and exits 0", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+    "plan/current/park.md": "Parked by the human.\n",
+  });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: invalid JSON on stdin exits 0 with no stdout", (t) => {
+  const dir = tempDir(t);
+  // Raw bytes, not JSON-encoded, so the hook gets text it cannot parse.
+  const r = spawnSync(process.execPath, [join(PACK, HOOK)], {
+    input: "{not json",
+    encoding: "utf8",
+    cwd: dir,
+  });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "");
+});
+
+test("req-001-loop-continue: the block decision returns in under 1 second", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const start = performance.now();
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  const elapsed = performance.now() - start;
+  assert.equal(r.status, 0);
+  assert.equal(blockOf(r.stdout).decision, "block");
+  assert.ok(elapsed < 1000, `hook took ${Math.round(elapsed)} ms`);
+});
+
+test("req-001-loop-continue: setup.sh wires loop-continue.mjs under Stop", () => {
+  const setup = readFileSync(join(PACK, "setup.sh"), "utf8");
+  assert.match(setup, /loop-continue\.mjs/);
+  assert.match(setup, /loop-continue/);
+  assert.match(setup, /Stop/);
+});
+
+test("req-001-loop-continue: setup.ps1 wires the loop-continue hook entry", () => {
+  const setup = readFileSync(join(PACK, "setup.ps1"), "utf8");
+  assert.ok(setup.includes("New-HookEntry '.*' 'loop-continue'"));
+});
+
+test("req-001-loop-continue: the install lifecycle list names loop-continue", () => {
+  const lifecycle = readFileSync(join(PACK, "scripts/install-lifecycle.mjs"), "utf8");
+  assert.ok(lifecycle.includes('"loop-continue"'));
+});
+
+test("req-001-loop-continue: north-star Step 3 names the /clear stop and the same turn rule", () => {
+  const skill = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
+  const step3 = skill.slice(skill.search(/^#+ .*Step 3/m));
+  const nextHeading = step3.slice(1).search(/^#+ /m);
+  const section = nextHeading === -1 ? step3 : step3.slice(0, nextHeading + 1);
+  assert.ok(section.includes("/clear"), "Step 3 must name /clear");
+  assert.ok(section.includes("same turn"), "Step 3 must name the same turn rule");
+});
