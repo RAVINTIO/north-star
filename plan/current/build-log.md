@@ -86,3 +86,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-09T03:47:20Z)
 - Done: U3 (content, inline, none, 2026-12-09T03:47:20Z)
 - Finding: the live hook blocked a stop made to wait for a background subagent. The second stop passed through stop_hook_active (2026-12-09T03:47:29Z)
+- Improve: U1 cycle 1: the reviewer found missed blocks on CRLF, quoted status, a stale transcript, and a mid-line status. Refactor fixed all four with tests (2026-12-09T03:49:01Z)
+- Improve: U1 cycle 2: skipped, the cycle-1 reviewer listed no other defect (2026-12-09T03:49:01Z)
+- Done: U1 (code, haiku, low, 2026-12-09T03:49:01Z)
+- Tests run: REQ-001: ravintio-north-star/tests/loop-continue.test.mjs (2026-12-09T03:49:01Z)

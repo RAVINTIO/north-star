@@ -220,3 +220,90 @@ test("req-001-loop-continue: north-star Step 3 names the /clear stop and the sam
   assert.ok(section.includes("/clear"), "Step 3 must name /clear");
   assert.ok(section.includes("same turn"), "Step 3 must name the same turn rule");
 });
+
+// Transcript lines for the transcript_path cases.
+function transcript(...entries) {
+  return entries.map((e) => JSON.stringify(e)).join("\n") + "\n";
+}
+const ASSISTANT_TEXT = (text) => ({ type: "assistant", message: { role: "assistant", content: [{ type: "text", text }] } });
+const ASSISTANT_TOOL = {
+  type: "assistant",
+  message: { role: "assistant", content: [{ type: "tool_use", id: "t1", name: "Bash", input: { command: "ls" } }] },
+};
+const TOOL_RESULT = {
+  type: "user",
+  message: { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: "ok" }] },
+};
+const USER_PROMPT = (text) => ({ type: "user", message: { role: "user", content: text } });
+
+test("req-001-loop-continue: CRLF line endings in north-star and roadmap still block", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE.replace(/\n/g, "\r\n"),
+    "plan/roadmap.md": ROADMAP_OPEN.replace(/\n/g, "\r\n"),
+  });
+  const r = runHook(HOOK, payload(dir), { cwd: dir });
+  assert.equal(r.status, 0);
+  const out = blockOf(r.stdout);
+  assert.equal(out.decision, "block");
+  assert.match(out.reason, /0000072-next/);
+});
+
+test("req-001-loop-continue: a single-quoted status and a trailing comment both read as active", (t) => {
+  const quoted = project(t, {
+    "plan/north-star.md": "---\ntitle: 'North star'\nstatus: 'active'\n---\n# North star\n",
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const commented = project(t, {
+    "plan/north-star.md": "---\ntitle: North star\nstatus: active # note\n---\n# North star\n",
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  for (const dir of [quoted, commented]) {
+    const r = runHook(HOOK, payload(dir), { cwd: dir });
+    assert.equal(r.status, 0);
+    assert.equal(blockOf(r.stdout).decision, "block");
+  }
+});
+
+test("req-001-loop-continue: a tool-call-only newest assistant entry gives an empty reply and blocks", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+    "transcript.jsonl": transcript(
+      USER_PROMPT("Check the roadmap."),
+      ASSISTANT_TEXT("03:00 Supervise: Question: run /clear?"),
+      ASSISTANT_TOOL,
+      TOOL_RESULT,
+    ),
+  });
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: undefined }), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(blockOf(r.stdout).decision, "block");
+});
+
+test("req-001-loop-continue: a user prompt newer than the last assistant text stops the scan and blocks", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+    "transcript.jsonl": transcript(
+      ASSISTANT_TEXT("03:00 Supervise: Question: run /clear?"),
+      USER_PROMPT("Keep going."),
+    ),
+  });
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: undefined }), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(blockOf(r.stdout).decision, "block");
+});
+
+test("req-001-loop-continue: Question: after another status word does not let the stop through", (t) => {
+  const dir = project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+  });
+  const r = runHook(
+    HOOK,
+    payload(dir, { last_assistant_message: "03:00 Supervise: Complete: handled the Question: hook" }),
+    { cwd: dir },
+  );
+  assert.equal(r.status, 0);
+  assert.equal(blockOf(r.stdout).decision, "block");
+});

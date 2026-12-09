@@ -6,9 +6,9 @@
  * roadmap holds a planned or active row. The block sends the agent back
  * to work on that row in the same turn.
  *
- * A reply whose first non-empty line holds Blocked: or Question: lets the
- * stop through. So does stop_hook_active, plan/current/pause.md, and
- * plan/current/park.md. Every path exits 0.
+ * A reply whose first non-empty line starts with a status prefix and then
+ * Blocked: or Question: lets the stop through. So does stop_hook_active,
+ * plan/current/pause.md, and plan/current/park.md. Every path exits 0.
  *
  * Receives: JSON on stdin (Claude Code Stop payload).
  * Outputs: JSON { decision: "block", reason } on stdout when it blocks.
@@ -21,12 +21,24 @@ import { readStdin } from "./read-stdin.mjs";
 
 const OPEN_STATUSES = ["planned", "active"];
 
+// Matches a status line that opens with Blocked: or Question:.
+const STOP_LINE = /^(?:\d{2}:\d{2} )?(?:P[0-4] [A-Za-z]+|Supervise): (?:Blocked|Question):/;
+
+// Reads CRLF and LF files alike.
+function normaliseLines(text) {
+  return text.replace(/\r\n/g, "\n");
+}
+
 // Returns the status value from the front matter, or null.
 function northStarStatus(text) {
   const front = /^---\n([\s\S]*?)\n---/.exec(text);
   if (!front) return null;
-  const line = /^status:\s*"?([^"\n]*?)"?\s*$/m.exec(front[1]);
-  return line ? line[1].trim() : null;
+  const line = /^status:[ \t]*(.*)$/m.exec(front[1]);
+  if (!line) return null;
+  const raw = line[1].trim();
+  const quoted = /^(["'])(.*?)\1/.exec(raw);
+  if (quoted) return quoted[2].trim();
+  return raw.replace(/\s+#.*$/, "").trim();
 }
 
 // Returns the first roadmap row with an open status, or null.
@@ -49,7 +61,14 @@ function textOf(content) {
     .join("\n");
 }
 
-// Returns the text of the last assistant message in the transcript, or "".
+// Returns true when a user entry opens a new prompt: a plain string or a text block.
+function isUserPrompt(content) {
+  if (typeof content === "string") return true;
+  return Array.isArray(content) && content.some((b) => b && b.type === "text" && typeof b.text === "string");
+}
+
+// Returns the text of the newest assistant message, or "" when it holds no text.
+// The scan also stops at a user prompt, so an older turn never answers for this one.
 function transcriptReply(path) {
   if (typeof path !== "string" || !existsSync(path)) return "";
   const lines = readFileSync(path, "utf-8").split("\n");
@@ -61,9 +80,12 @@ function transcriptReply(path) {
       continue;
     }
     const message = entry?.message ?? entry;
-    if ((message?.role ?? entry?.type) !== "assistant") continue;
-    const text = textOf(message?.content);
-    if (text.trim()) return text;
+    const role = message?.role ?? entry?.type;
+    if (role === "assistant") {
+      const text = textOf(message?.content);
+      return text.trim() ? text : "";
+    }
+    if (role === "user" && isUserPrompt(message?.content)) return "";
   }
   return "";
 }
@@ -78,17 +100,17 @@ try {
 
   const northPath = join(cwd, "plan/north-star.md");
   if (!existsSync(northPath)) process.exit(0);
-  if (northStarStatus(readFileSync(northPath, "utf-8")) !== "active") process.exit(0);
+  if (northStarStatus(normaliseLines(readFileSync(northPath, "utf-8"))) !== "active") process.exit(0);
 
   const roadmapPath = join(cwd, "plan/roadmap.md");
   if (!existsSync(roadmapPath)) process.exit(0);
-  const row = firstOpenRow(readFileSync(roadmapPath, "utf-8"));
+  const row = firstOpenRow(normaliseLines(readFileSync(roadmapPath, "utf-8")));
   if (row === null) process.exit(0);
 
   const given = input?.last_assistant_message;
   const reply = typeof given === "string" && given.trim() ? given : transcriptReply(input?.transcript_path);
-  const firstLine = reply.split("\n").find((l) => l.trim() !== "") ?? "";
-  if (firstLine.includes("Blocked:") || firstLine.includes("Question:")) process.exit(0);
+  const firstLine = (reply.split("\n").find((l) => l.trim() !== "") ?? "").trim();
+  if (STOP_LINE.test(firstLine)) process.exit(0);
 
   const reason =
     `[RAVINTIO] Loop continue: plan/north-star.md is active and roadmap row ${row.id} is ${row.status}. ` +
