@@ -51,7 +51,9 @@ Skip this step if `plan/roadmap.md` exists. Otherwise follow `references/north-s
 2. If a row is `active`, resume it. Hand it to the orchestrator's resume detection.
 3. Otherwise take the first `planned` row. If none remains, go to Step 6.
 4. Before the start, check the row against the north star's Limits. If it breaks one, take the north-star conflict stop.
-5. Run `node ravintio-north-star/scripts/run-start.mjs {feature-id}`. It sets the row to `active`, adds the change-log line, and opens P0. Commit the paths it prints.
+5. Run `node ravintio-north-star/scripts/run-start.mjs {feature-id}` and commit the paths it prints.
+
+Answer a mid-run message with a status line, then go on in the same turn. The `loop-continue` Stop hook blocks any other stop. Before a re-measure row, end with a `Supervise: Question:` line that asks the human to run `/clear`.
 
 ### Step 4: Run the feature
 
@@ -89,9 +91,3 @@ When no `planned` or `active` row remains:
 3. Commit both, raise a PR, and merge it as in Step 5.
 4. Write the downloadable report from `ravintio-north-star/templates/north-star-review-report.template.md`. Source each number as the template says. Save it in the scratchpad as `north-star-{goal-slug}-report.md`, lowercase and hyphenated. Offer it to the human as a download. `plan/north-star-report.md` stays the repo record.
 5. Print `hh:mm Supervise: Complete: north star achieved. Report: plan/north-star-report.md` and stop.
-
-The human restarts the loop by extending the goal and setting `status: active`.
-
-## Context
-
-After a context reset, resume detection and this skill restart the loop from `plan/north-star.md`, `plan/roadmap.md`, and the build log.

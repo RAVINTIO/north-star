@@ -32,6 +32,10 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 18 | 0000065-meter-loop-end | Meter the loop end | The meter counts the post-merge record and report work | shipped | [#22](https://github.com/RAVINTIO/ravintio-north-star/pull/22) |
 | 19 | 0000066-remeasure-run-5 | Fifth re-measure run | A one-line text change runs P0 to P4 after the fixes, and its meter total compares with the baseline | shipped | [#23](https://github.com/RAVINTIO/ravintio-north-star/pull/23) |
 | 20 | 0000067-remeasure-run-6 | Sixth re-measure run | The same run again, so two runs show the spread | shipped | [#24](https://github.com/RAVINTIO/ravintio-north-star/pull/24) |
+| 21 | 0000071-loop-continue | Loop continue | A Stop hook blocks the end of a turn while a planned or active row remains, so the loop never sits idle | active | |
+| 22 | 0000072-remeasure-run-7 | Seventh re-measure run | A one-line text change runs P0 to P4 in a session started after `/clear`, and its mean compares with 0000058 | planned | |
+| 23 | 0000073-read-ranges | Read ranges | The agent reads a line range in place of a whole file | planned | |
+| 24 | 0000074-remeasure-run-8 | Eighth re-measure run | The same small run after `/clear`, after the read-range rule | planned | |
 
 ## Change log
 
@@ -84,3 +88,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-08T00:36:34Z: 0000066-remeasure-run-5 set to shipped (PR 23 squashed into main).
 - 2026-12-08T00:36:35Z: 0000067-remeasure-run-6 set to active (first planned row).
 - 2026-12-08T00:40:04Z: 0000067-remeasure-run-6 set to shipped (PR 24 squashed into main).
+- 2026-12-09T03:40:42Z: 0000071 to 0000074 added (the human extended the north star with the loop stop fix and read ranges, ADR-0057).
+- 2026-12-09T03:41:00Z: 0000071-loop-continue set to active (first planned row).
