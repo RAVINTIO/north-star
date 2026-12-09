@@ -37,3 +37,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Baseline: clean clone, 224 passed, 0 failed, 1 skipped (2026-12-09T21:10:18Z)
 - Backlog pickup: 0000070 pulled in (it is this row). 0000075 left (no row serves it) (2026-12-09T21:10:18Z)
+- Track: light (one rule in the boot template and one test) (2026-12-09T21:10:31Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: the boot template tells the agent to find a line, then read a range (2026-12-09T21:10:34Z)
+- P0 exchange (acceptance): Q: acceptance check / A: a test finds the rule in both boot files, and the cap holds (2026-12-09T21:10:34Z)
+- P0 exchange (version): Q: version bump / A: 0.23.0 to 0.24.0, the minor feature-run default (2026-12-09T21:10:34Z)
