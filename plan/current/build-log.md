@@ -85,3 +85,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Refactor: U1 no change worth making (2026-12-09T03:47:11Z)
 - GREEN: U3 (2026-12-09T03:47:20Z)
 - Done: U3 (content, inline, none, 2026-12-09T03:47:20Z)
+- Finding: the live hook blocked a stop made to wait for a background subagent. The second stop passed through stop_hook_active (2026-12-09T03:47:29Z)
