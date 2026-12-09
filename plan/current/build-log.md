@@ -100,3 +100,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: subagent dispatched (47 added lines). The loop-continue hook blocked the wait stop once (backlog 0000075) (2026-12-09T21:13:34Z)
+- Docs edit pass: subagent, 2 docs, 1 cycle, 4 edits in ADR-0059, prose-check exit 0 (2026-12-09T21:13:59Z)
