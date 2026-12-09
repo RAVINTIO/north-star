@@ -4,18 +4,18 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-08T00:40:55Z
+**Achieved:** 2026-12-09T23:03:03Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Ten more features shipped, as PRs #15 to #24. Eight fixed the loop, its checks, and the meter. Two re-measured the same small run.
+Four more features shipped, as PRs #27 to #30. Two fixed the loop, and two re-measured the same small run after `/clear`.
 
-- The small run now takes 12 to 14 responses. The baseline took 61, and 0000058 took 35.
-- The totals were 4,180,809 and 3,790,591 input tokens, 32.4% and 38.7% below the baseline of 6,180,115.
-- The two matching runs differ by 9.8% in total, which gives the spread.
-- Both ran late in one long session with a compacted summary. Each response read about 300,000 tokens, so their means do not compare with the earlier records.
-- The goal bullet on shorter Bash output is half done. Row 17 cut the merge output. The rule for the agent's own reads waits in backlog 0000070.
+- Row 21 added the `loop-continue` Stop hook. The loop no longer sits idle while a row remains.
+- Row 23 added the read-range rule. The agent reads a line range in place of a whole file.
+- After the read-range rule, the mean per response fell 5.6%, from 92,060 in 0000072 to 86,889 in 0000074.
+- That mean sits 14.2% below the baseline of 101,313 and 2.9% below 0000058.
+- The total rose 30.0% from 0000072, to 5,387,130, because the run used 62 responses against 45.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -43,6 +43,10 @@ Ten more features shipped, as PRs #15 to #24. Eight fixed the loop, its checks, 
 | 18 | 0000065-meter-loop-end | Meter the loop end | [#22](https://github.com/RAVINTIO/ravintio-north-star/pull/22) | 0.19.0 |
 | 19 | 0000066-remeasure-run-5 | Fifth re-measure run | [#23](https://github.com/RAVINTIO/ravintio-north-star/pull/23) | 0.20.0 |
 | 20 | 0000067-remeasure-run-6 | Sixth re-measure run | [#24](https://github.com/RAVINTIO/ravintio-north-star/pull/24) | 0.21.0 |
+| 21 | 0000071-loop-continue | Loop continue | [#27](https://github.com/RAVINTIO/ravintio-north-star/pull/27) | 0.22.0 |
+| 22 | 0000072-remeasure-run-7 | Seventh re-measure run | [#28](https://github.com/RAVINTIO/ravintio-north-star/pull/28) | 0.23.0 |
+| 23 | 0000073-read-ranges | Read ranges | [#29](https://github.com/RAVINTIO/ravintio-north-star/pull/29) | 0.24.0 |
+| 24 | 0000074-remeasure-run-8 | Eighth re-measure run | [#30](https://github.com/RAVINTIO/ravintio-north-star/pull/30) | 0.25.0 |
 
 ## Measurements
 
@@ -55,12 +59,16 @@ Ten more features shipped, as PRs #15 to #24. Eight fixed the loop, its checks, 
 | 0000058 after the body trim | 3133422 | 35 | 89526 | -49.3% | -11.6% |
 | 0000066 after the review fixes | 4180809 | 14 | 298629 | -32.4% | +194.8% |
 | 0000067, a repeat of 0000066 | 3790591 | 12 | 315883 | -38.7% | +211.8% |
+| 0000072 after the loop-continue hook | 4142716 | 45 | 92060 | -33.0% | -9.1% |
+| 0000074 after the read-range rule | 5387130 | 62 | 86889 | -12.8% | -14.2% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
 The 0000058 session also began after `/clear`, so it compares with 0000054 on the same start state (ADR-0047). The meter cannot split its fall between the body trim and the run's own path.
 
 The 0000066 and 0000067 sessions did not begin after `/clear`, against ADR-0047. Each carried a compacted summary and the work of earlier runs, so their means read about three times the baseline. Their response counts do compare, and they fell from 35 to 14 and 12. With `--until`, the post-merge work added 306,325 tokens to 0000066 and 967,965 to 0000067.
+
+The 0000072 and 0000074 sessions began after `/clear`, so their means compare with 0000058 (ADR-0057). Each fix sits alone between two clean runs, so the change from 0000072 to 0000074 shows the read-range rule.
 
 ## Decisions
 
@@ -88,6 +96,9 @@ The 0000066 and 0000067 sessions did not begin after `/clear`, against ADR-0047.
 | ADR-0054 | Run a small docs edit pass inline | agent |
 | ADR-0055 | Detach HEAD before the merge | agent |
 | ADR-0056 | Meter the post-merge work with --until | agent |
+| ADR-0057 | Loop stop and read range rows | agent |
+| ADR-0058 | Loop continue Stop hook | agent |
+| ADR-0059 | Read ranges rule | agent |
 
 ## Stops
 
@@ -98,8 +109,7 @@ The 0000066 and 0000067 sessions did not begin after `/clear`, against ADR-0047.
 
 ## Open items
 
-- 0000069 (high): the loop stops after a mid-run reply. A Stop hook should block a stop while planned rows remain.
-- 0000070 (medium): read a range, not the whole file. The agent's own reads made 57% of the Bash output.
+- 0000075 (medium): the loop hook blocks a subagent wait.
 
 ## Departures
 

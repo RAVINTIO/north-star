@@ -341,3 +341,51 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - One `build-log-mark.mjs` refusal, for a GREEN in the same second as its RED.
 - The `loop-continue` hook did not fire during the run.
 - The meter now reports a `between phases` row, so this table has one more row than the 0000058 table.
+
+## Re-measure: 0000074-remeasure-run-8
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run begins after `/clear` and follows the read-range rule from 0000073 (ADR-0057, ADR-0059). ADR-0056 adds the total with `--until`.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000074-remeasure-run-8` |
+| PR | [#30](https://github.com/RAVINTIO/ravintio-north-star/pull/30) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` |
+| Run window | `2026-12-09T22:56:43Z` to `2026-12-09T23:01:37Z` |
+| Measured | `2026-12-09T23:02:20Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000074-remeasure-run-8-2026-12-09/build-log.md`, then the same with `--until 2026-12-09T23:02:20Z` |
+| Sessions | One main session. The run dispatched no subagent |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 56 | 1850070 | 31928 | 1882054 | 28 |
+| P1 | 12 | 518488 | 8129 | 526629 | 6 |
+| P2 | 14 | 656892 | 6845 | 663751 | 7 |
+| P3 | 10 | 503145 | 7167 | 510322 | 5 |
+| P4 | 32 | 1790982 | 13360 | 1804374 | 16 |
+| Total | 124 | 5319577 | 67429 | 5387130 | 62 |
+| post-merge (with `--until`) | 18 | 1067171 | 5455 | 1072644 | 9 |
+| Total with `--until` | 142 | 6386748 | 72884 | 6459774 | 71 |
+
+### Change from the baseline, from 0000058, and from 0000072
+
+| Measure | Baseline | 0000058 | 0000072 | This run | Change from baseline | Change from 0000058 | Change from 0000072 |
+|---------|----------|---------|---------|----------|----------------------|---------------------|---------------------|
+| Total input tokens | 6180115 | 3133422 | 4142716 | 5387130 | -792985 (-12.8%) | +2253708 (+71.9%) | +1244414 (+30.0%) |
+| Responses | 61 | 35 | 45 | 62 | +1 (+1.6%) | +27 (+77.1%) | +17 (+37.8%) |
+| Mean tokens per response | 101313 | 89526 | 92060 | 86889 | -14424 (-14.2%) | -2637 (-2.9%) | -5171 (-5.6%) |
+| Mean with `--until` | 101313 | 89526 | 93744 | 90983 | -10330 (-10.2%) | +1457 (+1.6%) | -2761 (-2.9%) |
+
+### Notes
+
+- The session began after `/clear`, so the mean compares with 0000058 and 0000072. It fell by 5.6% from 0000072, to 14.2% below the baseline.
+- The total rose by 30.0% from 0000072, because the run used 17 more responses. P0 used 28 responses against 18 in 0000072.
+- Most extra P0 responses read the 0000072 archive in ranges and derived each artifact from it with `sed`. Each read was small, so the mean fell while the count rose.
+- Three responses fixed avoidable errors:
+  - One shell error, from a command stored in a variable.
+  - One `block-forced-add` block, for a `git add` with a shell variable.
+  - One prose block, for a 26-word user story in `design.md`.
+- The `--until` time is the measure time. No later run starts, and the loop-end line follows this record.
+- The meter printed no `between phases` row, because no response fell between two phase blocks.
