@@ -66,15 +66,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T21:06:19Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-09T21:06:54Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `35` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U1 (2026-12-09T21:06:27Z)
 - GREEN: U1 (2026-12-09T21:06:32Z)
 - Done: U1 (content, inline, none, 2026-12-09T21:06:32Z)
+- RED: U2 (2026-12-09T21:06:36Z)
+- GREEN: U2 (2026-12-09T21:06:39Z)
+- Done: U2 (content, inline, none, 2026-12-09T21:06:39Z)
+- Tests run: full suite: 225 passed, 0 failed (2026-12-09T21:06:53Z)
+- Complete: P2 (2026-12-09T21:06:54Z)
