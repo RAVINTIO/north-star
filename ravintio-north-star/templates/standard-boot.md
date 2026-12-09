@@ -18,7 +18,8 @@ At session start, load the `ravintio-north-star` skill. It reads the north star 
 
 ## Operational Directives
 
-- **Be succinct:** Minimal prose. Format answers in markdown with brevity.
+- **Be succinct:** Minimal markdown prose.
+- **Read ranges:** Find the line with `grep -n`, then read a range around it, never the whole file. To copy a file, pipe it through `sed` into the new file unread.
 - **Commit messages and PR descriptions:** Never add `Co-Authored-By`, `Generated with [Claude Code]`, `Claude-Session:`, or any AI attribution. The `commit-msg` hook is **blocking**: it rejects AI attribution, affirmatory language, and >72-char subjects. Follow `ravintio-north-star/standards/commit-standards.md`.
 - **Do not invent APIs:** Only call endpoints that explicitly exist in the provided OpenAPI interfaces.
 
@@ -55,7 +56,7 @@ A session works on a `feat/` or `hotfix/` branch in the main working tree, with 
 
 ## Commit Granularly, Continuously
 
-Commit each real artifact at once. Coaching records group by topic. See `references/orchestrator-discovery-records.md` in the orchestrator skill.
+Commit each real artifact at once.
 
 ## Escalation
 

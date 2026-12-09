@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "2 backlog entries across 1 themes."
+summary: "1 backlog entries across 1 themes."
 ---
 # Backlog index
 
@@ -10,5 +10,4 @@ summary: "2 backlog entries across 1 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000070 | Read a range, not the whole file | medium | open | 2026-12-08 |
 | 0000075 | The loop hook blocks a subagent wait | medium | open | 2026-12-09 |

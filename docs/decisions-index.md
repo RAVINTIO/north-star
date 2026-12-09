@@ -64,6 +64,7 @@
 | [ADR-0056](adr/0056-meter-until.md) | Meter the post-merge work with --until | accepted |
 | [ADR-0057](adr/0057-loop-stop-and-range-rows.md) | Add the loop stop fix, read ranges, and two re-measures to the roadmap | accepted |
 | [ADR-0058](adr/0058-loop-continue-hook.md) | Block the end of a turn while a roadmap row is open | accepted |
+| [ADR-0059](adr/0059-read-ranges-rule.md) | Read a line range in place of a whole file | accepted |
 
 ## Status key
 
