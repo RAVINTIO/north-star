@@ -60,7 +60,7 @@ flowchart LR
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `ravintio-north-star/templates/standard-boot.md`, `ravintio-north-star/tests/read-ranges.test.mjs` | 1 | The only change | none |
-| U2 (living docs) | U1 | none | 2 | The run changes no doc under `docs/` apart from its ADR | none |
+| U2 (living docs) | U1 | `docs/decisions-index.md` | 2 | The index row follows the ADR | none |
 
 ## Assumptions
 

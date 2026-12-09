@@ -79,3 +79,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-09T21:12:21Z)
 - Done: U1 (content, inline, none, 2026-12-09T21:12:21Z)
 - Tests run: REQ-001: read-ranges.test.mjs, body-trim.test.mjs, gates.test.mjs (2026-12-09T21:12:21Z)
+- RED: U2 (2026-12-09T21:12:22Z)
+- GREEN: U2 (2026-12-09T21:12:32Z)
+- Done: U2 (content, inline, none, 2026-12-09T21:12:32Z)
+- Tests run: full suite: 226 passed, 0 failed (2026-12-09T21:12:49Z)
+- Deviation: U2 wrote the ADR-0059 index row, so the plan names it (2026-12-09T21:12:49Z)
