@@ -79,3 +79,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001 (U2): the Step 3 test cut the section at its own heading. The agent matched the next heading after a newline (2026-12-09T03:46:08Z)
 - GREEN: U2 (2026-12-09T03:46:12Z)
 - Done: U2 (content, inline, none, 2026-12-09T03:46:12Z)
+- GREEN: U1 (2026-12-09T03:46:49Z)
+- Rework: REQ-001 (U1): the implementer added loop-continue to the Codex fallback list. Codex does not run it, so the agent removed it (2026-12-09T03:46:49Z)

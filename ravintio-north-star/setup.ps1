@@ -648,7 +648,8 @@ function Merge-EnforcementHookSettings {
     )
     $stopEntries = @(
         (New-HookEntry '.*' 'check-reply-prefix' $HooksDir),
-        (New-HookEntry '.*' 'check-reply-writing' $HooksDir)
+        (New-HookEntry '.*' 'check-reply-writing' $HooksDir),
+        (New-HookEntry '.*' 'loop-continue' $HooksDir)
     )
     $postToolEntries = @(
         (New-HookEntry '.*' 'clock-context' $HooksDir)
@@ -737,7 +738,7 @@ function Merge-EnforcementHookSettings {
             $existing.hooks | Add-Member -NotePropertyName 'Stop' -NotePropertyValue @() -Force
         }
         $filtered = @(Remove-RavintioHookCommands -Entries $existing.hooks.Stop `
-            -Pattern '(^|[\s"''/\\])(check-reply-prefix|check-reply-writing)\.mjs\b')
+            -Pattern '(^|[\s"''/\\])(check-reply-prefix|check-reply-writing|loop-continue)\.mjs\b')
         $existing.hooks.Stop = $filtered + $stopEntries
 
         # Merge PostToolUse the same way (0000499 req-001).
