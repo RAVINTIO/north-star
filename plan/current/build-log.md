@@ -49,12 +49,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T21:11:05Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-09T21:11:56Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `51` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Consistency check: clean on the first run (2026-12-09T21:11:56Z)
+- Complete: P1 (2026-12-09T21:11:56Z)
