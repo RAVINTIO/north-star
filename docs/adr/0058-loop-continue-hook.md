@@ -1,7 +1,7 @@
 ---
 title: "ADR 0058: Loop continue Stop hook"
 summary: "A Stop hook blocks the end of a turn while the north star is active and a roadmap row is open."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
