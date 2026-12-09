@@ -41,3 +41,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: token-meter.md gains one line on reading a run that began after /clear (2026-12-09T21:05:29Z)
 - P0 exchange (acceptance): Q: acceptance check / A: the line lands, the suite passes, and the post-merge record compares with 0000058 (2026-12-09T21:05:29Z)
 - P0 exchange (version): Q: version bump / A: 0.22.0 to 0.23.0, the minor feature-run default (2026-12-09T21:05:29Z)
+- Design confirmed: agent (2026-12-09T21:05:41Z) (2026-12-09T21:05:41Z)
