@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T03:41:00Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-09T03:42:57Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `117` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -40,3 +40,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: a Stop hook blocks the stop while a roadmap row stays open. A Blocked: or Question: reply passes (2026-12-09T03:42:20Z)
 - P0 exchange (acceptance): Q: acceptance check / A: hook tests for each case, a setup wiring test, and the full suite (2026-12-09T03:42:20Z)
 - P0 exchange (version): Q: version bump / A: 0.21.0 to 0.22.0, the minor feature-run default (2026-12-09T03:42:20Z)
+- Design confirmed: agent (2026-12-09T03:42:57Z) (2026-12-09T03:42:57Z)
+- Complete: P0 (2026-12-09T03:42:57Z)
