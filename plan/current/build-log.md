@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Track: light (one Stop hook, its wiring, and one skill line) (2026-12-09T03:42:15Z)
+- Backlog pickup: 0000069 pulled in (it is this row). 0000070 left for row 23 (2026-12-09T03:42:15Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: a Stop hook blocks the stop while a roadmap row stays open. A Blocked: or Question: reply passes (2026-12-09T03:42:20Z)
+- P0 exchange (acceptance): Q: acceptance check / A: hook tests for each case, a setup wiring test, and the full suite (2026-12-09T03:42:20Z)
+- P0 exchange (version): Q: version bump / A: 0.21.0 to 0.22.0, the minor feature-run default (2026-12-09T03:42:20Z)
