@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -27,6 +27,8 @@ Then fix every outstanding item from the 0000058 review and the backlog, and mea
 - Shorten the Bash output of the pack scripts and the agent's own reads.
 - Meter the loop end as well as P0 to P4.
 - Repeat the re-measure, so two runs show the normal spread.
+
+Then stop the loop from ending a turn while a planned or active roadmap row remains (backlog 0000069). Re-measure the same small run in a session started after `/clear`, so the mean compares with 0000058. Then read file ranges in place of whole files (backlog 0000070), and re-measure again after `/clear`.
 
 ## Limits
 
