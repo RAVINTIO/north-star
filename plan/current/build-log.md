@@ -41,3 +41,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (behaviour): Q: expected behaviour / A: the boot template tells the agent to find a line, then read a range (2026-12-09T21:10:34Z)
 - P0 exchange (acceptance): Q: acceptance check / A: a test finds the rule in both boot files, and the cap holds (2026-12-09T21:10:34Z)
 - P0 exchange (version): Q: version bump / A: 0.23.0 to 0.24.0, the minor feature-run default (2026-12-09T21:10:34Z)
+- Design confirmed: agent (2026-12-09T21:10:48Z) (2026-12-09T21:10:48Z)
