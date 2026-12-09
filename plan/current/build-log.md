@@ -60,3 +60,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Consistency check: clean on the first run, with a none docs unit (ADR-0053) (2026-12-09T22:58:47Z)
 - Complete: P1 (2026-12-09T22:58:47Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T22:58:52Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-09T22:58:59Z)
+- GREEN: U1 (2026-12-09T22:59:03Z)
+- Done: U1 (content, inline, none, 2026-12-09T22:59:03Z)
