@@ -43,3 +43,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (version): Q: version bump / A: 0.24.0 to 0.25.0, the minor feature-run default (2026-12-09T22:57:46Z)
 - Design confirmed: agent (2026-12-09T22:58:07Z) (2026-12-09T22:58:07Z)
 - Complete: P0 (2026-12-09T22:58:17Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T22:58:22Z` |
+| End | `2026-12-09T22:58:47Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `25` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Consistency check: clean on the first run, with a none docs unit (ADR-0053) (2026-12-09T22:58:47Z)
+- Complete: P1 (2026-12-09T22:58:47Z)
