@@ -81,3 +81,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-09T03:46:12Z)
 - GREEN: U1 (2026-12-09T03:46:49Z)
 - Rework: REQ-001 (U1): the implementer added loop-continue to the Codex fallback list. Codex does not run it, so the agent removed it (2026-12-09T03:46:49Z)
+- RED: U3 (2026-12-09T03:47:01Z)
+- Refactor: U1 no change worth making (2026-12-09T03:47:11Z)
+- GREEN: U3 (2026-12-09T03:47:20Z)
+- Done: U3 (content, inline, none, 2026-12-09T03:47:20Z)
