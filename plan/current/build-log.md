@@ -66,14 +66,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T21:11:56Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-09T21:12:50Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `54` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U1 (2026-12-09T21:12:07Z)
 - GREEN: U1 (2026-12-09T21:12:21Z)
@@ -84,3 +84,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-09T21:12:32Z)
 - Tests run: full suite: 226 passed, 0 failed (2026-12-09T21:12:49Z)
 - Deviation: U2 wrote the ADR-0059 index row, so the plan names it (2026-12-09T21:12:49Z)
+- Complete: P2 (2026-12-09T21:12:50Z)
