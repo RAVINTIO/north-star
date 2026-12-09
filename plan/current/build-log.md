@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 224 passed, 0 failed, 1 skipped (2026-12-09T21:05:12Z)
+- Backlog pickup: 0000069 discarded (0000071 shipped its fix in PR #27). 0000070 left for row 23. 0000075 left (no row serves it) (2026-12-09T21:05:12Z)
