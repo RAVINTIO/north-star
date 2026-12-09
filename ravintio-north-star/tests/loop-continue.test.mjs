@@ -215,7 +215,7 @@ test("req-001-loop-continue: the install lifecycle list names loop-continue", ()
 test("req-001-loop-continue: north-star Step 3 names the /clear stop and the same turn rule", () => {
   const skill = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
   const step3 = skill.slice(skill.search(/^#+ .*Step 3/m));
-  const nextHeading = step3.slice(1).search(/^#+ /m);
+  const nextHeading = step3.slice(1).search(/\n#+ /);
   const section = nextHeading === -1 ? step3 : step3.slice(0, nextHeading + 1);
   assert.ok(section.includes("/clear"), "Step 3 must name /clear");
   assert.ok(section.includes("same turn"), "Step 3 must name the same turn rule");

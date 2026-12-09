@@ -76,3 +76,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - RED: U1 (2026-12-09T03:45:33Z)
 - RED: U2 (2026-12-09T03:45:33Z)
+- Rework: REQ-001 (U2): the Step 3 test cut the section at its own heading. The agent matched the next heading after a newline (2026-12-09T03:46:08Z)
+- GREEN: U2 (2026-12-09T03:46:12Z)
+- Done: U2 (content, inline, none, 2026-12-09T03:46:12Z)
