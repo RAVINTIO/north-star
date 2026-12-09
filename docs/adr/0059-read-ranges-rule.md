@@ -1,7 +1,7 @@
 ---
 title: "ADR 0059: Read ranges rule"
 summary: "The boot template tells the agent to read a line range in place of a whole file."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
