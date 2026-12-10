@@ -30,7 +30,7 @@ Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the h
 
 `build-log-phase.mjs line` and the `prose-on-write.mjs` hook run the prose rules before any commit.
 
-The `loop-continue.mjs` Stop hook blocks the end of a turn while a roadmap row is open. A `Blocked:` or `Question:` reply ends the turn.
+The `loop-continue.mjs` Stop hook blocks a stop while a roadmap row is open. A `Blocked:` or `Question:` reply or a subagent wait ends the turn.
 
 The files in `plan/` and `docs/` carry all run state. The agent commits every artifact at each context bookend and never asks the human to clear context. After a host compaction or a human `/clear`, resume detection continues from the files.
 

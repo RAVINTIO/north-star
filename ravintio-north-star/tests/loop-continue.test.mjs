@@ -383,3 +383,11 @@ test("req-001-subagent-wait: a 5,000-line transcript with a pending launch decid
   assert.ok(Date.now() - start < 1000, "the hook took 1 s or more");
   assert.equal(r.stdout.trim(), "");
 });
+
+test("req-001-subagent-wait: the hook standard and the overview name the pending subagent pass", () => {
+  const standard = readFileSync(join(PACK, "standards/hook-enforcement.md"), "utf-8");
+  const line = standard.split("\n").find((l) => l.startsWith("- **loop-continue**")) ?? "";
+  assert.match(line, /subagent/, "the loop-continue standard line must name the subagent pass");
+  const overview = readFileSync(join(PACK, "..", "docs/architecture-overview.md"), "utf-8");
+  assert.match(overview, /loop-continue\.mjs[^\n]*\n?[^\n]*subagent/, "the overview must name the subagent pass");
+});
