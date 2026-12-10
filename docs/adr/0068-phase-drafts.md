@@ -1,7 +1,7 @@
 ---
 title: "ADR 0068: Phase drafts"
 summary: "p0-draft.mjs drafts the P1 files and the P3 reports with a --phase flag."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
