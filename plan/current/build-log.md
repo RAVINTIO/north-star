@@ -98,3 +98,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-002 (U3): the inner runner inherited NODE_TEST_CONTEXT and ran no test, so the test clears it and asserts a pass count (2026-12-10T04:41:56Z)
 - Rework: REQ-002 (U3): the GREEN at 04:41:56Z was wrong, because the test still failed on housekeeping req-003-run-file-ignores. The consumer copy now holds the root .gitignore lines that setup adds (2026-12-10T04:42:41Z)
 - Tests run: REQ-002: consumer-suite.test.mjs (2 passed, 0 failed) (2026-12-10T04:42:41Z)
+- RED: U4 (2026-12-10T04:42:52Z)
+- GREEN: U4 (2026-12-10T04:43:27Z)
+- Done: U4 (content, inline, none, 2026-12-10T04:43:27Z)
