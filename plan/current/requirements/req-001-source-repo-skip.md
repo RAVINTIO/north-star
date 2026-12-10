@@ -17,16 +17,17 @@ As a human who imports the pack, I run `pack-tests` in my repo, so that CI goes 
 
 ## Functional Requirements
 - `tests/helpers.mjs` exports `SOURCE_REPO`. It is true when the repo root `product.yml` holds `id: "ravintio-north-star"`.
-- Each of the five tests that read `product.yml` or `docs/` at the repo root takes a `skip` option with a reason when `SOURCE_REPO` is false.
+- Six tests read `product.yml`, `docs/`, or the workflow copy at the repo root.
+- Each of them skips with a reason when `SOURCE_REPO` is false.
 
 ## Acceptance Criteria
 - [ ] AC-1: Consumer skip
   - Given a repo with no `product.yml`
-  - When the agent runs the five tests
+  - When the agent runs the six tests
   - Then each skips and names the reason
 - [ ] AC-2: Source run
   - Given this repo
-  - When the agent runs the five tests
+  - When the agent runs the six tests
   - Then each runs and passes
 - [ ] AC-3: The flag
   - Given a `product.yml` with another id, with the source id, and none at all
