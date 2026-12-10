@@ -64,3 +64,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Complete: P1 (2026-12-10T04:54:59Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T04:55:03Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-10T04:55:38Z)
+- GREEN: U1 (2026-12-10T04:56:21Z)
+- Done: U1 (code, inline, none, 2026-12-10T04:56:21Z)
+- Tests run: REQ-001, REQ-002: ship-draft.test.mjs (6 passed) (2026-12-10T04:56:21Z)
+- Rework: REQ-002 (U1): the refusal fixtures put the bad line outside the body, so they now put it in What changed (2026-12-10T04:56:24Z)
