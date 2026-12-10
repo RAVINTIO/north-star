@@ -83,3 +83,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T05:12:01Z)
 - Done: U1 (code, inline, none, 2026-12-10T05:12:01Z)
 - Tests run: REQ-001: phase-block.test.mjs, checks.test.mjs (2026-12-10T05:12:01Z)
+- RED: U2 (2026-12-10T05:12:17Z)
+- GREEN: U2 (2026-12-10T05:12:39Z)
+- Done: U2 (code, inline, none, 2026-12-10T05:12:39Z)
+- Tests run: REQ-002: log-fidelity.test.mjs, body-trim.test.mjs (2026-12-10T05:12:39Z)
