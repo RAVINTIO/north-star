@@ -48,3 +48,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock complete. All four scenario paths captured. (2026-12-10T02:20:41Z)
 - Design confirmed: agent (2026-12-10T02:20:41Z) (2026-12-10T02:20:41Z)
 - Complete: P0 (2026-12-10T02:20:41Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T02:20:46Z` |
+| End | `2026-12-10T02:21:59Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `73` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Consistency check: clean on the first run (2026-12-10T02:21:59Z)
+- Complete: P1 (2026-12-10T02:21:59Z)
