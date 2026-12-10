@@ -81,7 +81,7 @@ const FACTS = [
   [/\(signal: pack source beside the \d{7} archive\)/, lastId && `(signal: pack source beside the ${lastId.slice(0, 7)} archive)`],
   [/roadmap row \d+/, row && `roadmap row ${row.order}`],
 ];
-const SET = /^(\| Detection signal \||\| Git pre-flight \||- Current version: |- Prior features: |- Backlog: )/;
+const SET = /^(\| Detection signal \||\| Git pre-flight \||- Current version: |- Prior features: |- Backlog: |- Adoption mode: )/;
 const facts = (text) => FACTS.reduce((t, [re, line]) => (line ? t.replace(re, line) : t), text);
 
 const reviews = [];

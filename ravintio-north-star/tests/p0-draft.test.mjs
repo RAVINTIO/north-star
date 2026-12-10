@@ -121,7 +121,7 @@ test("req-002-draft-facts: the drafts name the newest archive, its PR, the versi
   assert.match(disc, /^- Backlog: none open\.$/m);
   assert.match(read(dir, "design.md"), /signal: pack source beside the 0000008 archive/);
   assert.match(read(dir, "feature-brief.md"), /from roadmap row 12 and/);
-  assert.doesNotMatch(r.stdout, /Review: [^\n]*(Detection signal|Git pre-flight|Prior features|Backlog:)/);
+  assert.doesNotMatch(r.stdout, /Review: [^\n]*(Detection signal|Git pre-flight|Prior features|Backlog:|Adoption mode)/);
 });
 
 test("req-002-draft-facts: a prose breach in a draft prints as a Review line", (t) => {
