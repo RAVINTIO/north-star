@@ -391,3 +391,27 @@ test("req-001-subagent-wait: the hook standard and the overview name the pending
   const overview = readFileSync(join(PACK, "..", "docs/architecture-overview.md"), "utf-8");
   assert.match(overview, /loop-continue\.mjs[^\n]*\n?[^\n]*subagent/, "the overview must name the subagent pass");
 });
+
+// 0000085 REQ-001: the line shapes a live run wrote, with the text cut (ADR-0071).
+// The launch result is a user line whose tool_result content is a text-block array.
+// The notification arrives as an api-request-blob line whose message holds a text block.
+const LIVE_LAUNCHED = (id) => ({
+  parentUuid: "p", isSidechain: false, type: "user", uuid: "u", timestamp: "2026-12-10T05:36:20.000Z",
+  toolUseResult: {}, sessionId: "s", version: "v", gitBranch: "feat/x",
+  message: { role: "user", content: [{ tool_use_id: id, type: "tool_result", content: [{ type: "text", text: "Async agent launched successfully. (metadata)\nagentId: a2" }] }] },
+});
+const LIVE_NOTIFICATION = (id) => ({
+  type: "api-request-blob", sessionId: "s", hash: "h",
+  message: { content: [{ type: "text", text: `[SYSTEM NOTIFICATION]\n<task-notification>\n<task-id>a2</task-id>\n<tool-use-id>${id}</tool-use-id>\n<status>completed</status>\n</task-notification>` }] },
+});
+
+test("req-001-live-wait: the live line shapes pass the stop before the notification and block it after", (t) => {
+  const waiting = waitProject(t, AGENT_LAUNCH("toolu_live"), LIVE_LAUNCHED("toolu_live"), ASSISTANT_TEXT(RESUMING));
+  const before = runHook(HOOK, payload(waiting, { last_assistant_message: RESUMING }), { cwd: waiting });
+  assert.equal(before.status, 0);
+  assert.equal(before.stdout.trim(), "");
+  const done = waitProject(t, AGENT_LAUNCH("toolu_live"), LIVE_LAUNCHED("toolu_live"), LIVE_NOTIFICATION("toolu_live"), ASSISTANT_TEXT(RESUMING));
+  const after = runHook(HOOK, payload(done, { last_assistant_message: RESUMING }), { cwd: done });
+  assert.equal(after.status, 0);
+  assert.equal(blockOf(after.stdout).decision, "block");
+});

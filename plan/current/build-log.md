@@ -79,3 +79,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T05:36:20Z)
+- Subagent: docs edit pass on ADR-0071 launched in the background (1 agent) (2026-12-10T05:37:20Z)
+- Live check: during the wait the hook exited 0 with no block on this session's transcript (2026-12-10T05:37:20Z)
+- Live check: after the notification the hook blocked the stop (2026-12-10T05:37:20Z)
+- Live check: the subagent ended in 8.6 s, before the turn ended (2026-12-10T05:37:20Z)
+- Docs edit pass: subagent, 1 cycle, 5 edits to ADR-0071, prose-check exit 0 (2026-12-10T05:37:20Z)
+- GREEN: U1 (2026-12-10T05:37:20Z)
+- Done: U1 (code, inline, none, 2026-12-10T05:37:20Z)
+- Tests run: REQ-001: loop-continue.test.mjs (30 passed) (2026-12-10T05:37:20Z)

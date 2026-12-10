@@ -15,7 +15,7 @@ version: "0.1.0"
 
 ## Context
 
-ADR-0061 lets the `loop-continue` hook pass a stop while a launched subagent has no notification. Its tests build the transcript lines by hand. No run has met the real lines.
+ADR-0061 lets the `loop-continue` hook pass a stop while a launched subagent has no notification. Its tests build the transcript lines by hand. No run has tested the hook against real transcript lines.
 
 ## Decision
 
@@ -23,12 +23,19 @@ ADR-0061 lets the `loop-continue` hook pass a stop while a launched subagent has
 2. Before the turn ends, the agent feeds the hook this session's transcript and records the result.
 3. A regression test copies the real line shapes, with no message text.
 
+## Result
+
+- During the wait, the hook read this session's transcript, exited 0, and wrote no block.
+- After the notification, the same hook blocked the stop.
+- The notification arrived as an `api-request-blob` line, a shape the hand-built tests lacked. The hook read it with no change.
+- The subagent ended in 8.6 seconds, before the agent's turn ended. So the turn did not end during a wait.
+
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
-| Test inside a re-measure | One row fewer | The subagent adds responses to the measure | ADR-0063 keeps the re-measures clean |
-| Trust the hand-built tests | No live run | A format change in the host goes unseen | The goal asks for a live run |
+| Test inside a re-measure | No extra roadmap row | The subagent's responses distort the re-measure | ADR-0063 keeps the re-measures clean |
+| Trust the hand-built tests | No live run | A format change in the host goes unseen | The north star requires a live run |
 
 ## Affected Components
 
@@ -39,7 +46,7 @@ ADR-0061 lets the `loop-continue` hook pass a stop while a launched subagent has
 ## Consequences
 
 **Positive:**
-- The hook's subagent pass holds against the host's real lines.
+- The live run shows that the hook's subagent pass accepts the host's real lines.
 
 **Negative:**
 - The run spends the subagent's tokens on a docs pass that an inline pass could do.
@@ -47,4 +54,4 @@ ADR-0061 lets the `loop-continue` hook pass a stop while a launched subagent has
 ## Related ADRs
 
 - ADR-0061 - related-to: the subagent wait
-- ADR-0063 - related-to: this row
+- ADR-0063 - related-to: re-measures stay free of subagent responses
