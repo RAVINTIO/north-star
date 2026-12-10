@@ -88,3 +88,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T02:23:31Z)
 - Done: U2 (code, inline, none, 2026-12-10T02:23:31Z)
 - Tests run: REQ-002: ravintio-north-star/tests/p0-draft.test.mjs (4 passed) (2026-12-10T02:23:31Z)
+- RED: U3 (2026-12-10T02:23:52Z)
+- GREEN: U3 (2026-12-10T02:23:59Z)
+- Done: U3 (code, inline, none, 2026-12-10T02:23:59Z)
+- Tests run: REQ-003: ravintio-north-star/tests/phase-block.test.mjs (8 passed) (2026-12-10T02:23:59Z)
+- Deviation: REQ-003 now asks for one stderr line with every form, to keep the one-line refusal contract (2026-12-10T02:23:59Z)

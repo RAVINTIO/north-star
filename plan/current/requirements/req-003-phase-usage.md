@@ -16,7 +16,7 @@ version: "0.1.0"
 As the agent, I read the argument form of each `build-log-phase.mjs` command from its usage, so that one call shows it.
 
 ## Functional Requirements
-- With no command or an unknown command, `build-log-phase.mjs` prints one usage line per command on stderr.
+- With no command or an unknown command, `build-log-phase.mjs` prints one stderr line that holds the argument form of each command.
 - Each usage line names the command and its arguments: `init`, `open`, `close`, `line`, and `summary`.
 - The script still exits 2 and changes no file.
 
