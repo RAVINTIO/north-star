@@ -2,7 +2,7 @@
 
 **Feature:** Consumer pack tests
 **Version:** 0.29.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#38](https://github.com/RAVINTIO/ravintio-north-star/pull/38). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
