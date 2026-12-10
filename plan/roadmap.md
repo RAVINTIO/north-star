@@ -42,7 +42,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 28 | 0000090-consumer-pack-tests | Consumer pack tests | `pack-tests` passes in a repo that imports the pack, and the archive log check reads only a run's own commits | shipped | [#38](https://github.com/RAVINTIO/ravintio-north-star/pull/38) |
 | 29 | 0000091-pack-suite-on-main | Pack suite on main | The pack workflow runs the full pack suite on each push to `main`, so a PR guard can't hide a failure | shipped | [#39](https://github.com/RAVINTIO/ravintio-north-star/pull/39) |
 | 30 | 0000079-ship-draft | Ship draft | P4 drafts the changelog, build report, and PR body from a like run, so the small run's P4 takes fewer than 12 responses | shipped | [#40](https://github.com/RAVINTIO/ravintio-north-star/pull/40) |
-| 31 | 0000080-p0-draft-facts | P0 draft facts | `p0-draft.mjs` fills the facts `run-start.mjs` prints and passes the prose check, so P0 needs no fix of a stale fact | active | - |
+| 31 | 0000080-p0-draft-facts | P0 draft facts | `p0-draft.mjs` fills the facts `run-start.mjs` prints and passes the prose check, so P0 needs no fix of a stale fact | shipped | [#41](https://github.com/RAVINTIO/ravintio-north-star/pull/41) |
 | 32 | 0000081-error-cuts | Error cuts | The four avoidable errors of 0000078 no longer cost a response | planned | - |
 | 33 | 0000082-p1-p3-draft | P1 and P3 draft | P1 and P3 draft their artifacts from a like run | planned | - |
 | 34 | 0000083-phase-next | Phase next | One command closes a phase and opens the next | planned | - |
@@ -129,3 +129,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T04:52:18Z: 0000079-ship-draft set to active (first planned row).
 - 2026-12-10T04:59:52Z: 0000079-ship-draft set to shipped (PR 40 squashed into main).
 - 2026-12-10T05:00:04Z: 0000080-p0-draft-facts set to active (first planned row).
+- 2026-12-10T05:07:49Z: 0000080-p0-draft-facts set to shipped (PR 41 squashed into main).
