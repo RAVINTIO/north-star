@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 275 passed, 0 failed, 1 skipped (2026-12-10T05:34:59Z)
+- Backlog pickup: no open entry (2026-12-10T05:34:59Z)
+- Track: standard (one live check and one regression test) (2026-12-10T05:34:59Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: a turn ends while a background subagent works (2026-12-10T05:35:00Z)
+- P0 exchange (acceptance): Q: acceptance check / A: the hook fed this transcript writes no block (2026-12-10T05:35:00Z)
+- P0 exchange (version): Q: version bump / A: 0.36.0 to 0.37.0, the minor feature-run default (2026-12-10T05:35:00Z)
+- Scope Lock (happy): launch, end the turn, resume on the notification [source: agent] (2026-12-10T05:35:00Z)
+- Scope Lock (first-run): with no subagent, the hook blocks as before [source: agent] (2026-12-10T05:35:00Z)
+- Scope Lock (error): if the hook blocks the wait, this row fixes the hook [source: agent] (2026-12-10T05:35:00Z)
+- Scope Lock (continuity): the build log records each step [source: agent] (2026-12-10T05:35:00Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T05:35:00Z)
+- Design confirmed: agent (2026-12-10T05:35:00Z)
