@@ -26,6 +26,7 @@ Each re-measure records the total with and without `--until`, so it still compar
 A re-measure that misses `/clear` compares with the last record that also began after `/clear` only once a clean run follows (ADR-0057).
 A re-measure after one pack change compares with the last clean re-measure, so the gap shows that change alone (ADR-0059).
 Two matching re-measures in a row show the spread between runs of the same change (ADR-0048).
+A re-measure after two pack changes measures them together, so its record names both (ADR-0060).
 Each re-measure plan names `U1 (living docs)` with `none` in its Writes cell because the run changes no doc (ADR-0053).
 
 ## What the script does
