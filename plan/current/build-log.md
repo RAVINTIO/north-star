@@ -103,9 +103,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T05:05:01Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T05:06:26Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `85` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -113,3 +113,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Rework: REQ-002 (U2): the swapped adoption line still printed a Review line (2026-12-10T05:05:46Z)
+- Tests run: full suite, clean clone: 258 passed, 0 failed, 1 skipped (2026-12-10T05:06:26Z)
+- Tests run: full suite after the P3 fix: 259 passed, 0 failed (2026-12-10T05:06:26Z)
+- OS gap: local macos, CI ubuntu (2026-12-10T05:06:26Z)
+- Docs edit pass: inline, 1 cycle, no edit, prose-check exit 0 (2026-12-10T05:06:26Z)
+- Complete: P3 (2026-12-10T05:06:26Z)
