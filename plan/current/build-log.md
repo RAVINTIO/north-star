@@ -83,15 +83,50 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T22:46:11Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T22:47:36Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `85` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
 - OS gap: local macos, CI ubuntu (2026-12-10T22:47:01Z)
 - Tests run: clean clone: 279 passed, 0 failed, 2 skipped, no new baseline failure (2026-12-10T22:47:01Z)
 - Docs edit pass: subagent, 3 docs, 1 cycle, 3 edits to ADR-0072, prose-check exit 0 (2026-12-10T22:47:31Z)
+- Complete: P3 (2026-12-10T22:47:36Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T22:47:36Z` |
+| End | `2026-12-10T22:47:54Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `18` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 2 (2026-12-10T22:47:54Z)
+- Complete: P4 (2026-12-10T22:47:54Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `7` |
+| Total wall clock (s) | `453` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |

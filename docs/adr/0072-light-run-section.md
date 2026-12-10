@@ -1,7 +1,7 @@
 ---
 title: "ADR 0072: Light run section"
 summary: "A light run reads one short section for P1 to P4 in place of the four phase skills."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
