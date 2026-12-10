@@ -104,14 +104,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T02:24:50Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T02:26:09Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `79` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: subagent (over 30 added lines), 4 docs, 1 cycle, 2 edits in 2 docs, prose-check exit 0 (2026-12-10T02:25:59Z)
 - Live stop: the turn end at 02:25 passed while the docs subagent ran, with no block (2026-12-10T02:25:59Z)
+- OS gap: local macos, CI ubuntu (2026-12-10T02:26:09Z)
+- Accepted: REQ-001 to REQ-003 and NFR-002 verified. NFR-001 waits for row 27 (2026-12-10T02:26:09Z)
+- Complete: P3 (2026-12-10T02:26:09Z)
