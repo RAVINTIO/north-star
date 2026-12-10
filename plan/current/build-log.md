@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T23:00:17Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T23:01:01Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `44` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator (light run) |
 | Agents spawned | `0` |
@@ -76,3 +76,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-10T23:00:28Z)
 - Tests run: REQ-001: prose check and docs ship check (2026-12-10T23:00:57Z)
 - Tests run: full suite: 281 passed, 0 failed (2026-12-10T23:00:57Z)
+- Complete: P2 (2026-12-10T23:01:01Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T23:01:01Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-10T23:01:41Z)
+- Tests run: clean clone: 279 passed, 0 failed, 2 skipped, no new baseline failure (2026-12-10T23:01:41Z)
+- Docs edit pass: token-meter.md, 1 cycle, no edit, prose-check exit 0 (2026-12-10T23:01:41Z)
