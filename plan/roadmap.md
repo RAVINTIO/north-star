@@ -45,7 +45,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 31 | 0000080-p0-draft-facts | P0 draft facts | `p0-draft.mjs` fills the facts `run-start.mjs` prints and passes the prose check, so P0 needs no fix of a stale fact | shipped | [#41](https://github.com/RAVINTIO/ravintio-north-star/pull/41) |
 | 32 | 0000081-error-cuts | Error cuts | The four avoidable errors of 0000078 no longer cost a response | shipped | [#42](https://github.com/RAVINTIO/ravintio-north-star/pull/42) |
 | 33 | 0000082-p1-p3-draft | P1 and P3 draft | P1 and P3 draft their artifacts from a like run | shipped | [#43](https://github.com/RAVINTIO/ravintio-north-star/pull/43) |
-| 34 | 0000083-phase-next | Phase next | One command closes a phase and opens the next | planned | - |
+| 34 | 0000083-phase-next | Phase next | One command closes a phase and opens the next | active | - |
 | 35 | 0000084-meter-loop-tail | Meter the loop tail | The meter record counts the loop end through its final merge | planned | - |
 | 36 | 0000085-subagent-live-check | Subagent live check | A run waits on a background subagent, and the `loop-continue` hook lets the turn end | planned | - |
 | 37 | 0000086-remeasure-run-10 | Tenth re-measure run | The same small run after `/clear`, after rows 28 to 36 | planned | - |
@@ -134,3 +134,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T05:16:04Z: 0000081-error-cuts set to shipped (PR 42 squashed into main).
 - 2026-12-10T05:16:10Z: 0000082-p1-p3-draft set to active (first planned row).
 - 2026-12-10T05:23:06Z: 0000082-p1-p3-draft set to shipped (PR 43 squashed into main).
+- 2026-12-10T05:23:13Z: 0000083-phase-next set to active (first planned row).
