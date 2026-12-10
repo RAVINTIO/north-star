@@ -307,3 +307,79 @@ test("req-001-loop-continue: Question: after another status word does not let th
   assert.equal(r.status, 0);
   assert.equal(blockOf(r.stdout).decision, "block");
 });
+
+// req-001-subagent-wait: a launched subagent with no task notification lets the stop through.
+const AGENT_LAUNCH = (id) => ({
+  type: "assistant",
+  message: { role: "assistant", content: [{ type: "tool_use", id, name: "Agent", input: { description: "review" } }] },
+});
+const AGENT_LAUNCHED = (id) => ({
+  type: "user",
+  message: {
+    role: "user",
+    content: [{ type: "tool_result", tool_use_id: id, content: [{ type: "text", text: "Async agent launched successfully. agentId: a1" }] }],
+  },
+});
+const NOTIFICATION_TEXT = (id) =>
+  `<task-notification>\n<task-id>a1</task-id>\n<tool-use-id>${id}</tool-use-id>\n<status>completed</status>\n</task-notification>`;
+const QUEUED_NOTIFICATION = (id) => ({ type: "queue-operation", operation: "enqueue", content: NOTIFICATION_TEXT(id) });
+const USER_NOTIFICATION = (id) => ({ type: "user", message: { role: "user", content: NOTIFICATION_TEXT(id) } });
+const RESUMING = "03:00 P2 Implement: Resuming: a reviewer is checking U1.";
+
+function waitProject(t, ...entries) {
+  return project(t, {
+    "plan/north-star.md": NORTH_ACTIVE,
+    "plan/roadmap.md": ROADMAP_OPEN,
+    "transcript.jsonl": transcript(...entries),
+  });
+}
+
+test("req-001-subagent-wait: a launched subagent with no notification lets the stop through", (t) => {
+  const dir = waitProject(t, AGENT_LAUNCH("a-1"), AGENT_LAUNCHED("a-1"), ASSISTANT_TEXT(RESUMING));
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: RESUMING }), { cwd: dir });
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout.trim(), "");
+});
+
+test("req-001-subagent-wait: one finished and one pending subagent still let the stop through", (t) => {
+  const dir = waitProject(
+    t,
+    AGENT_LAUNCH("a-1"), AGENT_LAUNCHED("a-1"),
+    AGENT_LAUNCH("a-2"), AGENT_LAUNCHED("a-2"),
+    QUEUED_NOTIFICATION("a-1"),
+    ASSISTANT_TEXT(RESUMING),
+  );
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: RESUMING }), { cwd: dir });
+  assert.equal(r.stdout.trim(), "");
+});
+
+test("req-001-subagent-wait: a queued notification for the launch restores the block", (t) => {
+  const dir = waitProject(t, AGENT_LAUNCH("a-1"), AGENT_LAUNCHED("a-1"), QUEUED_NOTIFICATION("a-1"), ASSISTANT_TEXT(RESUMING));
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: RESUMING }), { cwd: dir });
+  assert.equal(blockOf(r.stdout).decision, "block");
+});
+
+test("req-001-subagent-wait: a notification in a user message restores the block", (t) => {
+  const dir = waitProject(t, AGENT_LAUNCH("a-1"), AGENT_LAUNCHED("a-1"), USER_NOTIFICATION("a-1"), ASSISTANT_TEXT(RESUMING));
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: RESUMING }), { cwd: dir });
+  assert.equal(blockOf(r.stdout).decision, "block");
+});
+
+test("req-001-subagent-wait: a background Bash command does not let the stop through", (t) => {
+  const bashBg = {
+    type: "user",
+    message: { role: "user", content: [{ type: "tool_result", tool_use_id: "b-1", content: "Command running in background with ID: b1." }] },
+  };
+  const dir = waitProject(t, ASSISTANT_TOOL, bashBg, ASSISTANT_TEXT(RESUMING));
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: RESUMING }), { cwd: dir });
+  assert.equal(blockOf(r.stdout).decision, "block");
+});
+
+test("req-001-subagent-wait: a 5,000-line transcript with a pending launch decides in under 1 s", (t) => {
+  const filler = Array.from({ length: 5000 }, () => TOOL_RESULT);
+  const dir = waitProject(t, AGENT_LAUNCH("a-1"), AGENT_LAUNCHED("a-1"), ...filler, ASSISTANT_TEXT(RESUMING));
+  const start = Date.now();
+  const r = runHook(HOOK, payload(dir, { last_assistant_message: RESUMING }), { cwd: dir });
+  assert.ok(Date.now() - start < 1000, "the hook took 1 s or more");
+  assert.equal(r.stdout.trim(), "");
+});
