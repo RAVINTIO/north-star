@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { PACK, runScript, tempDir } from "./helpers.mjs";
+import { PACK, runScript, tempDir, SOURCE_ONLY } from "./helpers.mjs";
 
 const OLD = "0000004-demo-run-2";
 const NEW = "0000009-demo-run-3";
@@ -75,7 +75,7 @@ test("req-002-p0-draft: the script ends in under 2 s", (t) => {
   assert.ok(Date.now() - start < 2000);
 });
 
-test("req-002-p0-draft: the P0 start reference and the overview name the draft", () => {
+test("req-002-p0-draft: the P0 start reference and the overview name the draft", SOURCE_ONLY, () => {
   const ref = readFileSync(join(PACK, "skills/ravintio-orchestrator/references/orchestrator-p0-start-actions.md"), "utf8");
   const step = ref.split("\n").find((l) => l.includes("rule: p0-start-discovery-md")) ?? "";
   assert.match(step, /Like run:/);

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { PACK, runHook, tempDir } from "./helpers.mjs";
+import { PACK, runHook, tempDir, SOURCE_ONLY } from "./helpers.mjs";
 
 const HOOK = "hooks/enforcement/loop-continue.mjs";
 
@@ -384,7 +384,7 @@ test("req-001-subagent-wait: a 5,000-line transcript with a pending launch decid
   assert.equal(r.stdout.trim(), "");
 });
 
-test("req-001-subagent-wait: the hook standard and the overview name the pending subagent pass", () => {
+test("req-001-subagent-wait: the hook standard and the overview name the pending subagent pass", SOURCE_ONLY, () => {
   const standard = readFileSync(join(PACK, "standards/hook-enforcement.md"), "utf-8");
   const line = standard.split("\n").find((l) => l.startsWith("- **loop-continue**")) ?? "";
   assert.match(line, /subagent/, "the loop-continue standard line must name the subagent pass");

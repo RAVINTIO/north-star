@@ -39,6 +39,19 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 25 | 0000076-subagent-wait | Subagent wait | The `loop-continue` hook lets a turn end while it waits on a background subagent (backlog 0000075) | shipped | [#33](https://github.com/RAVINTIO/ravintio-north-star/pull/33) |
 | 26 | 0000077-p0-response-cut | P0 response cut | The small run's P0 takes fewer responses than the 28 in 0000074 | shipped | [#34](https://github.com/RAVINTIO/ravintio-north-star/pull/34) |
 | 27 | 0000078-remeasure-run-9 | Ninth re-measure run | The same small run after `/clear`, after both changes | shipped | [#35](https://github.com/RAVINTIO/ravintio-north-star/pull/35) |
+| 28 | 0000090-consumer-pack-tests | Consumer pack tests | `pack-tests` passes in a repo that imports the pack, and the archive log check reads only a run's own commits | active | - |
+| 29 | 0000091-pack-suite-on-main | Pack suite on main | The pack workflow runs the full pack suite on each push to `main`, so a PR guard can't hide a failure | planned | - |
+| 30 | 0000079-ship-draft | Ship draft | P4 drafts the changelog, build report, and PR body from a like run, so the small run's P4 takes fewer than 12 responses | planned | - |
+| 31 | 0000080-p0-draft-facts | P0 draft facts | `p0-draft.mjs` fills the facts `run-start.mjs` prints and passes the prose check, so P0 needs no fix of a stale fact | planned | - |
+| 32 | 0000081-error-cuts | Error cuts | The four avoidable errors of 0000078 no longer cost a response | planned | - |
+| 33 | 0000082-p1-p3-draft | P1 and P3 draft | P1 and P3 draft their artifacts from a like run | planned | - |
+| 34 | 0000083-phase-next | Phase next | One command closes a phase and opens the next | planned | - |
+| 35 | 0000084-meter-loop-tail | Meter the loop tail | The meter record counts the loop end through its final merge | planned | - |
+| 36 | 0000085-subagent-live-check | Subagent live check | A run waits on a background subagent, and the `loop-continue` hook lets the turn end | planned | - |
+| 37 | 0000086-remeasure-run-10 | Tenth re-measure run | The same small run after `/clear`, after rows 28 to 36 | planned | - |
+| 38 | 0000087-remeasure-run-11 | Eleventh re-measure run | A repeat of row 37 after `/clear`, so the pair shows the spread | planned | - |
+| 39 | 0000088-light-context | Light context | A light-track run re-reads less fixed context per response | planned | - |
+| 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | The same small run after `/clear`, after the context cut | planned | - |
 
 ## Change log
 
@@ -107,3 +120,6 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T02:27:39Z: 0000077-p0-response-cut set to shipped (PR 34 squashed into main).
 - 2026-12-10T04:13:54Z: 0000078-remeasure-run-9 set to active (first planned row).
 - 2026-12-10T04:18:51Z: 0000078-remeasure-run-9 set to shipped (PR 35 squashed into main).
+- 2026-12-10T04:32:04Z: Rows 28 to 39 added from the extended north star (ADR-0063).
+- 2026-12-10T04:32:40Z: 0000090-consumer-pack-tests set to active (first planned row).
+- 2026-12-10T04:37:50Z: Row 29, 0000091-pack-suite-on-main, added from the human's consumer report (ADR-0064). Row 28 gains the archive log check fix.
