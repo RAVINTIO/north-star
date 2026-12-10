@@ -93,7 +93,7 @@ None.
 
 **Error / sad path:** If a check fails, a hook blocks, or the run needs a subagent, the agent loads that phase's skill and follows it.
 
-**Cross-session continuity:** The build log records `ravintio-light-track` under Skills loaded, so a resume reads the same section.
+**Cross-session continuity:** The build log records `ravintio-orchestrator (light run)` under Skills loaded, so a resume reads the same section.
 
 ## Acceptance Criteria
 
