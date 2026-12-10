@@ -15,7 +15,7 @@ version: "0.1.0"
 
 ## Context
 
-The human extended the north star. The goal now asks for the subagent wait fix from backlog 0000075 and a cut to the P0 response count. In 0000074, P0 took 28 of the 62 responses. The goal asks for one re-measure after `/clear` once both land.
+The human extended the north star. The goal now asks for the subagent wait fix from backlog 0000075 and a cut to the P0 response count. In 0000074, P0 took 28 of the 62 responses. The goal asks for one re-measure after `/clear` once both changes merge.
 
 ## Decision
 

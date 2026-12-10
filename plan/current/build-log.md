@@ -85,3 +85,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001 (U2): the overview line took the doc to 809 words against the 800 cap. The agent cut the line (2026-12-10T02:15:56Z)
 - Tests run: full suite: 233 passed, 0 failed (2026-12-10T02:16:13Z)
 - Complete: P2 (2026-12-10T02:16:13Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T02:16:17Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Docs edit pass: subagent (109 added lines), 5 docs, 1 cycle, 5 edits in 3 docs, prose-check exit 0 (2026-12-10T02:17:15Z)
+- Live stop: the turn end at 02:17 passed while the docs subagent ran, with no block (2026-12-10T02:17:15Z)

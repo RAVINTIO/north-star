@@ -19,7 +19,7 @@ The agent ends a turn to wait on a background subagent. The `loop-continue` hook
 
 ## Decision
 
-1. The hook reads the transcript once. It lists each tool result that opens with `Async agent launched`, by tool-use id.
+1. The hook reads the transcript once. It lists the tool-use id of each tool result that opens with `Async agent launched`.
 2. It drops each id that a `<task-notification>` names.
 3. If any id remains, the hook lets the stop through.
 4. A background Bash command does not count.
@@ -28,7 +28,7 @@ The agent ends a turn to wait on a background subagent. The `loop-continue` hook
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
-| A marker file the agent writes before it waits | No transcript parse | The agent must remember it, and a stale file passes every stop | Skill text and a new failure mode |
+| A marker file the agent writes before it waits | No transcript parse | The agent must remember it, and a stale file passes every stop | It needs skill text and adds a failure mode |
 | A `Resuming:` reply passes | No transcript parse | Any mid-run reply could use it to stop | It reopens backlog 0000069 |
 | Count background Bash commands too | Covers long suites | A long-lived server passes every stop | Out of scope |
 
@@ -44,7 +44,7 @@ The agent ends a turn to wait on a background subagent. The `loop-continue` hook
 - A subagent wait costs no extra response.
 
 **Negative:**
-- A subagent stopped with no notification lets stops through for the rest of the session.
+- If a subagent ends with no notification, the hook passes every later stop in the session.
 
 ## Related ADRs
 
