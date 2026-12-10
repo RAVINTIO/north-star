@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 245 passed, 0 failed, 1 skipped (2026-12-10T04:48:09Z)
+- Backlog pickup: no open entry (2026-12-10T04:48:09Z)
+- Track: light (one workflow line in two copies, one test line) (2026-12-10T04:48:09Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: pack-tests runs on an open or updated PR and on each push (2026-12-10T04:48:09Z)
+- P0 exchange (acceptance): Q: acceptance check / A: the job test, the copy test, and a live push run on main after the merge (2026-12-10T04:48:09Z)
+- P0 exchange (version): Q: version bump / A: 0.29.0 to 0.30.0, the minor feature-run default (2026-12-10T04:48:09Z)
+- Scope Lock (happy): a squash lands on main and pack-tests runs on that commit [source: agent] (2026-12-10T04:48:09Z)
+- Scope Lock (first-run): a consumer gains the push run when setup copies the new workflow [source: agent] (2026-12-10T04:48:09Z)
+- Scope Lock (error): a failed push run shows a red mark on the main commit [source: agent] (2026-12-10T04:48:09Z)
+- Scope Lock (continuity): not applicable, the job holds no state [source: agent] (2026-12-10T04:48:09Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T04:48:10Z)
+- Design confirmed: agent (2026-12-10T04:48:10Z)
