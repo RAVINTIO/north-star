@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 241 passed, 0 failed, 1 skipped (2026-12-10T04:14:56Z)
+- Backlog pickup: no open entry (2026-12-10T04:14:56Z)
+- Track: light (one doc line, as in 0000074) (2026-12-10T04:14:56Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: one new line in token-meter.md, metered after the merge (2026-12-10T04:14:56Z)
+- P0 exchange (acceptance): Q: acceptance check / A: prose check, full suite, and the meter table in token-baseline.md (2026-12-10T04:14:56Z)
+- P0 exchange (version): Q: version bump / A: 0.27.0 to 0.28.0, the minor feature-run default (2026-12-10T04:14:56Z)
+- Scope Lock (happy): the line lands, the suite passes, and the meter reads every phase [source: agent] (2026-12-10T04:14:56Z)
+- Scope Lock (first-run): not applicable, since eight earlier re-measures set the method [source: agent] (2026-12-10T04:14:56Z)
+- Scope Lock (error): if a phase reads 0 responses, the record names a failure, not a number [source: agent] (2026-12-10T04:14:56Z)
+- Scope Lock (continuity): the record compares with 0000058, 0000072, and 0000074 [source: agent] (2026-12-10T04:14:56Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T04:14:56Z)
+- Design confirmed: agent (2026-12-10T04:14:56Z) (2026-12-10T04:14:57Z)
