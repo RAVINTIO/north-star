@@ -72,6 +72,7 @@
 | [ADR-0064](adr/0064-source-repo-tests-and-archive-range.md) | Skip source-repo tests elsewhere and limit the archive log range | accepted |
 | [ADR-0065](adr/0065-ship-draft.md) | Draft the P4 records and the PR request with ship-draft.mjs | accepted |
 | [ADR-0066](adr/0066-run-facts.md) | One module reads the run facts for both drafts | accepted |
+| [ADR-0067](adr/0067-error-cuts.md) | A confirm command, a GREEN wait, and a boot shell line | proposed |
 
 ## Status key
 
