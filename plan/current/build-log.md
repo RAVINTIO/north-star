@@ -72,3 +72,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T22:45:12Z)
 - Done: U1 (content, inline, none, 2026-12-10T22:45:12Z)
 - Tests run: REQ-001: light-run, context-cut, response-cut, phase-block, gates, body-trim tests, 36 passed (2026-12-10T22:45:12Z)
+- RED: U2 (2026-12-10T22:45:19Z)
+- GREEN: U2 (2026-12-10T22:45:39Z)
+- Done: U2 (content, inline, none, 2026-12-10T22:45:39Z)
+- Tests run: full suite: 281 passed, 0 failed (2026-12-10T22:46:06Z)
