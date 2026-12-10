@@ -4,18 +4,25 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-10T04:19:49Z
+**Achieved:** 2026-12-10T23:04:49Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Three more features shipped, as PRs #33 to #35. Two fixed the loop, and one re-measured the same small run after `/clear`.
+Thirteen more features shipped, as PRs #38 to #50:
 
-- Row 25 lets the `loop-continue` hook pass a stop while a background subagent runs.
-- Row 26 cut P0. `run-start.mjs` prints the P0 facts, and `p0-draft.mjs` drafts P0 from a like run.
-- P0 took 18 responses in 0000078, against 28 in 0000074.
-- The total fell 18.6% from 0000074, to 4,383,097, because the run used 50 responses against 62.
-- The mean per response rose 0.9%, to 87,662. It sits 13.5% below the baseline of 101,313.
+- Two make `pack-tests` pass in a repo that imports the pack.
+- Seven cut the responses of the small run.
+- One cuts the fixed context of a light run.
+- Three re-measure the small run after `/clear`.
+
+The results:
+
+- Rows 30 to 36 draft P0, P1, P3, and P4 from a like run, cut four avoidable errors, and meter the loop tail.
+- Row 39 adds a light-run section that replaces the four phase skills in a light run.
+- In 0000089, the run used 34 responses against 50 in 0000078 and 41 in 0000087.
+- The total fell to 2,602,639, which is 57.9% below the baseline.
+- The mean per response fell to 76,548. It sits 24.4% below the baseline of 101,313.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -50,6 +57,19 @@ Three more features shipped, as PRs #33 to #35. Two fixed the loop, and one re-m
 | 25 | 0000076-subagent-wait | Subagent wait | [#33](https://github.com/RAVINTIO/ravintio-north-star/pull/33) | 0.26.0 |
 | 26 | 0000077-p0-response-cut | P0 response cut | [#34](https://github.com/RAVINTIO/ravintio-north-star/pull/34) | 0.27.0 |
 | 27 | 0000078-remeasure-run-9 | Ninth re-measure run | [#35](https://github.com/RAVINTIO/ravintio-north-star/pull/35) | 0.28.0 |
+| 28 | 0000090-consumer-pack-tests | Consumer pack tests | [#38](https://github.com/RAVINTIO/ravintio-north-star/pull/38) | 0.29.0 |
+| 29 | 0000091-pack-suite-on-main | Pack suite on main | [#39](https://github.com/RAVINTIO/ravintio-north-star/pull/39) | 0.30.0 |
+| 30 | 0000079-ship-draft | Ship draft | [#40](https://github.com/RAVINTIO/ravintio-north-star/pull/40) | 0.31.0 |
+| 31 | 0000080-p0-draft-facts | P0 draft facts | [#41](https://github.com/RAVINTIO/ravintio-north-star/pull/41) | 0.32.0 |
+| 32 | 0000081-error-cuts | Error cuts | [#42](https://github.com/RAVINTIO/ravintio-north-star/pull/42) | 0.33.0 |
+| 33 | 0000082-p1-p3-draft | P1 and P3 draft | [#43](https://github.com/RAVINTIO/ravintio-north-star/pull/43) | 0.34.0 |
+| 34 | 0000083-phase-next | Phase next | [#44](https://github.com/RAVINTIO/ravintio-north-star/pull/44) | 0.35.0 |
+| 35 | 0000084-meter-loop-tail | Meter the loop tail | [#45](https://github.com/RAVINTIO/ravintio-north-star/pull/45) | 0.36.0 |
+| 36 | 0000085-subagent-live-check | Subagent live check | [#46](https://github.com/RAVINTIO/ravintio-north-star/pull/46) | 0.37.0 |
+| 37 | 0000086-remeasure-run-10 | Tenth re-measure run | [#47](https://github.com/RAVINTIO/ravintio-north-star/pull/47) | 0.38.0 |
+| 38 | 0000087-remeasure-run-11 | Eleventh re-measure run | [#48](https://github.com/RAVINTIO/ravintio-north-star/pull/48) | 0.39.0 |
+| 39 | 0000088-light-context | Light context | [#49](https://github.com/RAVINTIO/ravintio-north-star/pull/49) | 0.40.0 |
+| 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | [#50](https://github.com/RAVINTIO/ravintio-north-star/pull/50) | 0.41.0 |
 
 ## Measurements
 
@@ -65,6 +85,9 @@ Three more features shipped, as PRs #33 to #35. Two fixed the loop, and one re-m
 | 0000072 after the loop-continue hook | 4142716 | 45 | 92060 | -33.0% | -9.1% |
 | 0000074 after the read-range rule | 5387130 | 62 | 86889 | -12.8% | -14.2% |
 | 0000078 after the subagent wait and P0 cut | 4383097 | 50 | 87662 | -29.1% | -13.5% |
+| 0000086 after rows 28 to 36 | 4513636 | 51 | 88503 | -27.0% | -12.6% |
+| 0000087, a repeat of 0000086 | 3313671 | 41 | 80821 | -46.4% | -20.2% |
+| 0000089 after the light-run section | 2602639 | 34 | 76548 | -57.9% | -24.4% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
@@ -75,6 +98,10 @@ The 0000066 and 0000067 sessions did not begin after `/clear`, against ADR-0047.
 The 0000072 and 0000074 sessions began after `/clear`, so their means compare with 0000058 (ADR-0057). Each fix sits alone between two clean runs, so the change from 0000072 to 0000074 shows the read-range rule.
 
 The 0000078 session also began after `/clear`. It follows two fixes, so the change from 0000074 shows both together (ADR-0060). The P0 cut accounts for 10 of the 12 fewer responses.
+
+The 0000086 and 0000087 sessions ran the same pack after `/clear`. Their means differ by 8.7%, which is the spread between two runs.
+
+The 0000089 session follows the light-run section alone. Its mean fell 5.3% from 0000087, which is inside the spread. Its response count fell from 41 to 34.
 
 ## Decisions
 
@@ -108,6 +135,16 @@ The 0000078 session also began after `/clear`. It follows two fixes, so the chan
 | ADR-0060 | Subagent wait and P0 cut rows | agent |
 | ADR-0061 | Subagent wait pass | agent |
 | ADR-0062 | P0 facts and draft | agent |
+| ADR-0063 | Response cut and context rows | agent |
+| ADR-0064 | Source-repo tests and archive range | agent |
+| ADR-0065 | Ship draft | agent |
+| ADR-0066 | Run facts | agent |
+| ADR-0067 | Error cuts | agent |
+| ADR-0068 | Phase drafts | agent |
+| ADR-0069 | Phase next | agent |
+| ADR-0070 | Meter the loop tail | agent |
+| ADR-0071 | Subagent live check | agent |
+| ADR-0072 | Light run section | agent |
 
 ## Stops
 
