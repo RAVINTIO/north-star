@@ -118,3 +118,37 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - OS gap: local macos, CI ubuntu (2026-12-10T05:06:26Z)
 - Docs edit pass: inline, 1 cycle, no edit, prose-check exit 0 (2026-12-10T05:06:26Z)
 - Complete: P3 (2026-12-10T05:06:26Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T05:06:31Z` |
+| End | `2026-12-10T05:06:45Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `14` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 1 (2026-12-10T05:06:45Z)
+- Complete: P4 (2026-12-10T05:06:45Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `6` |
+| Total wall clock (s) | `401` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |

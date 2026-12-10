@@ -1,7 +1,7 @@
 ---
 title: "ADR 0066: Run facts"
 summary: "One module reads the run facts, orders archives by start, and feeds both drafts."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
