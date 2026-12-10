@@ -1,7 +1,7 @@
 ---
 title: "ADR 0070: Meter the loop tail"
 summary: "The meter takes --until now, and the review report meters the loop end after its final merge."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
