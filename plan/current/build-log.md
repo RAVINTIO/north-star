@@ -84,3 +84,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T02:22:47Z)
 - Done: U1 (code, inline, none, 2026-12-10T02:22:47Z)
 - Tests run: REQ-001: ravintio-north-star/tests/run-scripts.test.mjs (11 passed) (2026-12-10T02:22:47Z)
+- RED: U2 (2026-12-10T02:23:05Z)
+- GREEN: U2 (2026-12-10T02:23:31Z)
+- Done: U2 (code, inline, none, 2026-12-10T02:23:31Z)
+- Tests run: REQ-002: ravintio-north-star/tests/p0-draft.test.mjs (4 passed) (2026-12-10T02:23:31Z)
