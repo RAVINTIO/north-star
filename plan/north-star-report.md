@@ -4,18 +4,18 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-09T23:03:03Z
+**Achieved:** 2026-12-10T04:19:49Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Four more features shipped, as PRs #27 to #30. Two fixed the loop, and two re-measured the same small run after `/clear`.
+Three more features shipped, as PRs #33 to #35. Two fixed the loop, and one re-measured the same small run after `/clear`.
 
-- Row 21 added the `loop-continue` Stop hook. The loop no longer sits idle while a row remains.
-- Row 23 added the read-range rule. The agent reads a line range in place of a whole file.
-- After the read-range rule, the mean per response fell 5.6%, from 92,060 in 0000072 to 86,889 in 0000074.
-- That mean sits 14.2% below the baseline of 101,313 and 2.9% below 0000058.
-- The total rose 30.0% from 0000072, to 5,387,130, because the run used 62 responses against 45.
+- Row 25 lets the `loop-continue` hook pass a stop while a background subagent runs.
+- Row 26 cut P0. `run-start.mjs` prints the P0 facts, and `p0-draft.mjs` drafts P0 from a like run.
+- P0 took 18 responses in 0000078, against 28 in 0000074.
+- The total fell 18.6% from 0000074, to 4,383,097, because the run used 50 responses against 62.
+- The mean per response rose 0.9%, to 87,662. It sits 13.5% below the baseline of 101,313.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -47,6 +47,9 @@ Four more features shipped, as PRs #27 to #30. Two fixed the loop, and two re-me
 | 22 | 0000072-remeasure-run-7 | Seventh re-measure run | [#28](https://github.com/RAVINTIO/ravintio-north-star/pull/28) | 0.23.0 |
 | 23 | 0000073-read-ranges | Read ranges | [#29](https://github.com/RAVINTIO/ravintio-north-star/pull/29) | 0.24.0 |
 | 24 | 0000074-remeasure-run-8 | Eighth re-measure run | [#30](https://github.com/RAVINTIO/ravintio-north-star/pull/30) | 0.25.0 |
+| 25 | 0000076-subagent-wait | Subagent wait | [#33](https://github.com/RAVINTIO/ravintio-north-star/pull/33) | 0.26.0 |
+| 26 | 0000077-p0-response-cut | P0 response cut | [#34](https://github.com/RAVINTIO/ravintio-north-star/pull/34) | 0.27.0 |
+| 27 | 0000078-remeasure-run-9 | Ninth re-measure run | [#35](https://github.com/RAVINTIO/ravintio-north-star/pull/35) | 0.28.0 |
 
 ## Measurements
 
@@ -61,6 +64,7 @@ Four more features shipped, as PRs #27 to #30. Two fixed the loop, and two re-me
 | 0000067, a repeat of 0000066 | 3790591 | 12 | 315883 | -38.7% | +211.8% |
 | 0000072 after the loop-continue hook | 4142716 | 45 | 92060 | -33.0% | -9.1% |
 | 0000074 after the read-range rule | 5387130 | 62 | 86889 | -12.8% | -14.2% |
+| 0000078 after the subagent wait and P0 cut | 4383097 | 50 | 87662 | -29.1% | -13.5% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
@@ -69,6 +73,8 @@ The 0000058 session also began after `/clear`, so it compares with 0000054 on th
 The 0000066 and 0000067 sessions did not begin after `/clear`, against ADR-0047. Each carried a compacted summary and the work of earlier runs, so their means read about three times the baseline. Their response counts do compare, and they fell from 35 to 14 and 12. With `--until`, the post-merge work added 306,325 tokens to 0000066 and 967,965 to 0000067.
 
 The 0000072 and 0000074 sessions began after `/clear`, so their means compare with 0000058 (ADR-0057). Each fix sits alone between two clean runs, so the change from 0000072 to 0000074 shows the read-range rule.
+
+The 0000078 session also began after `/clear`. It follows two fixes, so the change from 0000074 shows both together (ADR-0060). The P0 cut accounts for 10 of the 12 fewer responses.
 
 ## Decisions
 
@@ -99,6 +105,9 @@ The 0000072 and 0000074 sessions began after `/clear`, so their means compare wi
 | ADR-0057 | Loop stop and read range rows | agent |
 | ADR-0058 | Loop continue Stop hook | agent |
 | ADR-0059 | Read ranges rule | agent |
+| ADR-0060 | Subagent wait and P0 cut rows | agent |
+| ADR-0061 | Subagent wait pass | agent |
+| ADR-0062 | P0 facts and draft | agent |
 
 ## Stops
 
@@ -109,7 +118,7 @@ The 0000072 and 0000074 sessions began after `/clear`, so their means compare wi
 
 ## Open items
 
-- 0000075 (medium): the loop hook blocks a subagent wait.
+- None. Row 25 closed backlog 0000075.
 
 ## Departures
 
