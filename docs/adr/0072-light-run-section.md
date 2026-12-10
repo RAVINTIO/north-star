@@ -15,11 +15,11 @@ version: "0.1.0"
 
 ## Context
 
-The north star asks for a cut to the fixed context that each response of a light-track run re-reads. A light run loads the four phase skill bodies, 35,567 characters, one per phase. Each body stays in context for every later response. A light run on the happy path uses a small part of each body. The skill body cap in `body-trim.test.mjs` leaves 9 characters, so the cut adds no skill body text.
+The north star asks for a cut to the fixed context of a light-track run. Each response re-reads that context. A light run loads four phase skill bodies, one per phase. Together they hold 35,567 characters. Each body stays in context for every later response. A light run on the happy path uses a small part of each body. The skill body cap in `body-trim.test.mjs` leaves 9 characters of room. The cut therefore adds no skill body text.
 
 ## Decision
 
-1. `orchestrator-light-discovery.md` gains a `## Light run: P1 to P4` section of at most 7,000 characters. The orchestrator reads that reference at P0 of a light run already.
+1. `orchestrator-light-discovery.md` gains a `## Light run: P1 to P4` section of at most 7,000 characters. The orchestrator already reads that reference at P0 of a light run.
 2. A `phase-light-run` rule in `orchestrator-phase-invocation.md` tells a light run to use that section in place of the four phase skills.
 3. If a check fails, a hook blocks, or the run needs a subagent, the agent loads that phase's skill and follows it.
 4. The build log records `ravintio-orchestrator (light run)` under Skills loaded from P1 to P4.
