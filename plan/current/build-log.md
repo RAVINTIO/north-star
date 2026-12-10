@@ -34,4 +34,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | `none` |
+| Notes | Track: light (two reference edits and one test, no component or schema). Baseline started 2026-12-10T22:40:30Z in a clean clone: 277 tests, 0 failures. Backlog: none open. Skills inbox: empty. |
