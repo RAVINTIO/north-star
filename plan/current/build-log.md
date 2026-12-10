@@ -70,9 +70,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T04:48:52Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T04:49:47Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `55` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -83,3 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T04:49:20Z)
 - Done: U1 (code, inline, none, 2026-12-10T04:49:20Z)
 - Tests run: REQ-001: ci-pack-tests.test.mjs, consumer-suite.test.mjs (5 passed) (2026-12-10T04:49:20Z)
+- RED: U2 (2026-12-10T04:49:21Z)
+- GREEN: U2 (2026-12-10T04:49:22Z)
+- Done: U2 (content, inline, none, 2026-12-10T04:49:22Z)
+- Tests run: full suite: 246 passed, 0 failed (2026-12-10T04:49:47Z)
+- Complete: P2 (2026-12-10T04:49:47Z)
