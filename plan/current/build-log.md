@@ -87,3 +87,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T05:12:39Z)
 - Done: U2 (code, inline, none, 2026-12-10T05:12:39Z)
 - Tests run: REQ-002: log-fidelity.test.mjs, body-trim.test.mjs (2026-12-10T05:12:39Z)
+- RED: U3 (2026-12-10T05:12:47Z)
+- GREEN: U3 (2026-12-10T05:12:57Z)
+- Done: U3 (content, inline, none, 2026-12-10T05:12:57Z)
+- Tests run: REQ-003: read-ranges, body-trim, gates (11 passed) (2026-12-10T05:12:57Z)
