@@ -260,3 +260,19 @@ test("req-001-archive-order: an archive with no start sorts first and the facts 
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /^Last archive: plan\/_archive\/0000005-early-2026-12-01$/m);
 });
+
+// 0000082 REQ-002: run-start names the phase form of the draft (ADR-0068).
+test("req-002-phase-rules: run-start names --phase 1 and --phase 3 after the Draft line", (t) => {
+  const fid = "0000009-demo-run-3";
+  const dir = factsRepo(t, fid, { archives: ["0000004-demo-run-2-2026-12-01"] });
+  const r = start(dir, [fid]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^Draft P1 and P3: .*--phase 1.*--phase 3/m);
+});
+
+test("req-002-phase-rules: the plan and validate skills name the phase drafts", () => {
+  for (const [skill, n] of [["ravintio-plan", 1], ["ravintio-validate-and-accept", 3]]) {
+    const t = readFileSync(join(PACK, "skills", skill, "SKILL.md"), "utf8");
+    assert.match(t, new RegExp(`p0-draft\\.mjs[^\\n]*--phase ${n}`), skill);
+  }
+});

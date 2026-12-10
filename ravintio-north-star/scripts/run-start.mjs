@@ -158,4 +158,5 @@ const like = archives.filter((n) => stem(n.slice(8, -11)) === rowStem).at(-1);
 if (like) {
   console.log(`Like run: plan/_archive/${like}`);
   console.log(`Draft: node ravintio-north-star/scripts/p0-draft.mjs ${fid} --from plan/_archive/${like}`);
+  console.log('Draft P1 and P3: add --phase 1 at the P1 start and --phase 3 at the P3 start (0000082)');
 }
