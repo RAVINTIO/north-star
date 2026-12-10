@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 264 passed, 0 failed, 1 skipped (2026-12-10T05:17:23Z)
+- Backlog pickup: no open entry (2026-12-10T05:17:23Z)
+- Track: standard (one script change and two skill lines) (2026-12-10T05:17:23Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: P1 and P3 draft their files from a like run (2026-12-10T05:17:23Z)
+- P0 exchange (acceptance): Q: acceptance check / A: script tests and a live P1 and P3 draft for row 37 (2026-12-10T05:17:23Z)
+- P0 exchange (version): Q: version bump / A: 0.33.0 to 0.34.0, the minor feature-run default (2026-12-10T05:17:23Z)
+- Scope Lock (happy): the agent runs the draft with --phase, then fixes each Review line [source: agent] (2026-12-10T05:17:23Z)
+- Scope Lock (first-run): with no like run, no draft command prints [source: agent] (2026-12-10T05:17:23Z)
+- Scope Lock (error): a like run with no file for the phase makes the script refuse [source: agent] (2026-12-10T05:17:24Z)
+- Scope Lock (continuity): the drafts sit in plan/current for resume detection [source: agent] (2026-12-10T05:17:24Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T05:17:24Z)
+- Design confirmed: agent (2026-12-10T05:17:24Z)
