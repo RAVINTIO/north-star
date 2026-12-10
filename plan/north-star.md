@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -31,6 +31,18 @@ Then fix every outstanding item from the 0000058 review and the backlog, and mea
 Then stop the loop from ending a turn while a planned or active roadmap row remains (backlog 0000069). Re-measure the same small run in a session started after `/clear`, so the mean compares with 0000058. Then read file ranges in place of whole files (backlog 0000070), and re-measure again after `/clear`.
 
 Then let the `loop-continue` hook allow a turn that waits on a subagent (backlog 0000075). Then cut the responses that P0 takes in the small run. In 0000074, P0 took 28 of the 62 responses. Re-measure the same small run after `/clear`.
+
+Then cut the responses the small run still takes. In 0000078, P4 took 12 of the 50 responses, and five responses fixed avoidable errors:
+
+- Draft the P4 changelog, build report, and PR body from a like run.
+- Fill the P0 draft from the facts that `run-start.mjs` prints, and run the prose check on the draft.
+- Remove the avoidable errors: the confirmation stamp format, `git add` with a shell variable, the same-second GREEN, and the zsh word split.
+- Draft the P1 and P3 artifacts from a like run.
+- Close one phase and open the next in one command.
+- Meter the loop end through its final merge.
+- Run the subagent wait from 0000076 live once.
+
+Re-measure the same small run after `/clear`, twice, so the pair shows the spread. Then lower the fixed context that each response of a light-track run re-reads, and re-measure once more after `/clear`.
 
 ## Limits
 
