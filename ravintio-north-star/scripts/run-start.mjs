@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync, lstatSync, existsSync, unlinkSync, readdir
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { archivesByStart } from './run-facts.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SPEEDS = ['standard', 'fast'];
@@ -142,7 +143,8 @@ try {
   if (m) versionLine = `Version: ${m[1]}.${m[2]}.${m[3] ?? 0}, next minor ${m[1]}.${Number(m[2]) + 1}.0`;
 } catch {}
 console.log(versionLine);
-const archives = dirs('plan/_archive').filter((n) => /^\d{7}-.+-\d{4}-\d{2}-\d{2}$/.test(n));
+// Start order, not id order, names the newest run (0000080, ADR-0066).
+const archives = archivesByStart();
 console.log(`Last archive: ${archives.length ? `plan/_archive/${archives.at(-1)}` : 'none'}`);
 const open = dirs('plan/backlog').filter((n) => /^\d{7}-/.test(n)).map((n) => n.slice(0, 7));
 console.log(`Backlog: ${open.length ? open.join(', ') : 'none open'}`);
