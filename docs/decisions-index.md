@@ -67,6 +67,7 @@
 | [ADR-0059](adr/0059-read-ranges-rule.md) | Read a line range in place of a whole file | accepted |
 | [ADR-0060](adr/0060-subagent-wait-and-p0-rows.md) | Add the subagent wait fix, a P0 cut, and a re-measure | accepted |
 | [ADR-0061](adr/0061-subagent-wait-pass.md) | Let a stop through while a subagent runs | accepted |
+| [ADR-0062](adr/0062-p0-facts-and-draft.md) | Print the P0 facts and draft P0 from a matching run | proposed |
 
 ## Status key
 
