@@ -1,7 +1,7 @@
 ---
 title: "ADR 0064: Source-repo tests and archive range"
 summary: "Pack tests that read the source repo skip elsewhere, and the log check reads only an archived run's own commits."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

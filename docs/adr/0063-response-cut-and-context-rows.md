@@ -1,7 +1,7 @@
 ---
 title: "ADR 0063: Response cut and context rows"
 summary: "The roadmap gains the consumer test fix, seven response cuts, two re-measures, a light-track context cut, and one more re-measure."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
