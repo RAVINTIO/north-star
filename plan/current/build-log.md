@@ -66,14 +66,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T02:14:33Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T02:16:13Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `100` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U1 (2026-12-10T02:15:10Z)
 - GREEN: U1 (2026-12-10T02:15:24Z)
@@ -82,3 +82,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2 (2026-12-10T02:15:35Z)
 - GREEN: U2 (2026-12-10T02:15:44Z)
 - Done: U2 (content, inline, none, 2026-12-10T02:15:44Z)
+- Rework: REQ-001 (U2): the overview line took the doc to 809 words against the 800 cap. The agent cut the line (2026-12-10T02:15:56Z)
+- Tests run: full suite: 233 passed, 0 failed (2026-12-10T02:16:13Z)
+- Complete: P2 (2026-12-10T02:16:13Z)
