@@ -48,7 +48,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 34 | 0000083-phase-next | Phase next | One command closes a phase and opens the next | shipped | [#44](https://github.com/RAVINTIO/ravintio-north-star/pull/44) |
 | 35 | 0000084-meter-loop-tail | Meter the loop tail | The meter record counts the loop end through its final merge | shipped | [#45](https://github.com/RAVINTIO/ravintio-north-star/pull/45) |
 | 36 | 0000085-subagent-live-check | Subagent live check | A run waits on a background subagent, and the `loop-continue` hook lets the turn end | shipped | [#46](https://github.com/RAVINTIO/ravintio-north-star/pull/46) |
-| 37 | 0000086-remeasure-run-10 | Tenth re-measure run | The same small run after `/clear`, after rows 28 to 36 | planned | - |
+| 37 | 0000086-remeasure-run-10 | Tenth re-measure run | The same small run after `/clear`, after rows 28 to 36 | active | - |
 | 38 | 0000087-remeasure-run-11 | Eleventh re-measure run | A repeat of row 37 after `/clear`, so the pair shows the spread | planned | - |
 | 39 | 0000088-light-context | Light context | A light-track run re-reads less fixed context per response | planned | - |
 | 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | The same small run after `/clear`, after the context cut | planned | - |
@@ -140,3 +140,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T05:33:53Z: 0000084-meter-loop-tail set to shipped (PR 45 squashed into main).
 - 2026-12-10T05:34:13Z: 0000085-subagent-live-check set to active (first planned row).
 - 2026-12-10T05:40:03Z: 0000085-subagent-live-check set to shipped (PR 46 squashed into main).
+- 2026-12-10T22:27:54Z: 0000086-remeasure-run-10 set to active (first planned row).
