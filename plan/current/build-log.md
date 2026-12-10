@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 252 passed, 0 failed, 1 skipped (2026-12-10T05:01:13Z)
+- Backlog pickup: no open entry (2026-12-10T05:01:13Z)
+- Track: standard (one new module and three script changes) (2026-12-10T05:01:13Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: the drafts carry the current facts, and run-start names the newest run (2026-12-10T05:01:13Z)
+- P0 exchange (acceptance): Q: acceptance check / A: script tests and a live draft for row 37 on a scratch copy (2026-12-10T05:01:13Z)
+- P0 exchange (version): Q: version bump / A: 0.31.0 to 0.32.0, the minor feature-run default (2026-12-10T05:01:13Z)
+- Scope Lock (happy): run-start names the newest run, and the draft fills the facts [source: agent] (2026-12-10T05:01:13Z)
+- Scope Lock (first-run): with no archive, no like run prints, and P0 is by hand [source: agent] (2026-12-10T05:01:13Z)
+- Scope Lock (error): a prose breach in a draft prints as a Review line [source: agent] (2026-12-10T05:01:14Z)
+- Scope Lock (continuity): the drafts sit in plan/current for resume detection [source: agent] (2026-12-10T05:01:14Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T05:01:14Z)
+- Design confirmed: agent (2026-12-10T05:01:14Z)
