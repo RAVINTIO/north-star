@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 269 passed, 0 failed, 1 skipped (2026-12-10T05:24:08Z)
+- Backlog pickup: no open entry (2026-12-10T05:24:08Z)
+- Track: standard (one script command and one rule) (2026-12-10T05:24:08Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: one command closes a phase and opens the next (2026-12-10T05:24:08Z)
+- P0 exchange (acceptance): Q: acceptance check / A: script tests and live use from this run's P2 end (2026-12-10T05:24:08Z)
+- P0 exchange (version): Q: version bump / A: 0.34.0 to 0.35.0, the minor feature-run default (2026-12-10T05:24:08Z)
+- Scope Lock (happy): at a phase end, next runs, then the log commits [source: agent] (2026-12-10T05:24:08Z)
+- Scope Lock (first-run): P0 opens from run-start, so next first runs at the P0 end [source: agent] (2026-12-10T05:24:08Z)
+- Scope Lock (error): with P{n} not open, next refuses and writes nothing [source: agent] (2026-12-10T05:24:08Z)
+- Scope Lock (continuity): the blocks sit in the build log for resume detection [source: agent] (2026-12-10T05:24:08Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T05:24:08Z)
+- Design confirmed: agent (2026-12-10T05:24:08Z)
