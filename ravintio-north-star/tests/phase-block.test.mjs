@@ -133,7 +133,7 @@ test("req-002-rules: the P0 start, phase, and ship rules name the script command
   assert.match(p0, /build-log-phase\.mjs init/);
   assert.match(p0, /open 0/);
   assert.match(rule(`${ref}orchestrator-phase-invocation.md`, "phase-build-log-first"), /build-log-phase\.mjs open/);
-  assert.match(rule(`${ref}orchestrator-phase-invocation.md`, "phase-close-block"), /build-log-phase\.mjs close/);
+  assert.match(rule(`${ref}orchestrator-phase-invocation.md`, "phase-close-block"), /build-log-phase\.mjs next/);
   const ship = readFileSync(join(PACK, "skills/ravintio-ship/SKILL.md"), "utf8");
   const at = ship.indexOf("Fill the Summary table");
   assert.ok(at >= 0, "ship Step 3 has the Summary paragraph");
@@ -207,4 +207,47 @@ test("req-001-confirm-stamp: the P0 gate rule names the confirm command", () => 
   const t = readFileSync(join(PACK, "skills/ravintio-orchestrator/references/orchestrator-p0-gate.md"), "utf8");
   const start = t.indexOf("<!-- rule: p0-gate-agent-confirm -->");
   assert.match(t.slice(start, t.indexOf("<!-- rule:", start + 10)), /build-log-phase\.mjs confirm/);
+});
+
+// 0000083 REQ-001: next closes one phase and opens the next (ADR-0069).
+function nextLog(t) {
+  const dir = tempDir(t);
+  const log = join(dir, "build-log.md");
+  assert.equal(phase(log, ["init", "0000009-demo"], "2026-12-10T17:00:00Z").status, 0);
+  assert.equal(phase(log, ["open", "0", "--skills", "a"], "2026-12-10T17:00:00Z").status, 0);
+  assert.equal(phase(log, ["close", "0"], "2026-12-10T17:01:00Z").status, 0);
+  assert.equal(phase(log, ["open", "1", "--skills", "ravintio-plan"], "2026-12-10T17:01:00Z").status, 0);
+  return log;
+}
+
+test("req-001-phase-next: next closes P1 with its counts and opens P2 at the same time", (t) => {
+  const log = nextLog(t);
+  const r = phase(log, ["next", "1", "--skills", "ravintio-implement", "--agents", "2", "--tier", "cheaper"], "2026-12-10T17:05:00Z");
+  assert.equal(r.status, 0, r.stderr);
+  const text = readFileSync(log, "utf8");
+  const p1 = text.slice(text.indexOf("### P1:"), text.indexOf("### P2:"));
+  assert.match(p1, /\| End \| `2026-12-10T17:05:00Z` \|/);
+  assert.match(p1, /\| Agents spawned \| `2` \|/);
+  assert.match(p1, /- Complete: P1 \(2026-12-10T17:05:00Z\)/);
+  const p2 = text.slice(text.indexOf("### P2:"));
+  assert.match(p2, /\| Start \| `2026-12-10T17:05:00Z` \|/);
+  assert.match(p2, /\| Model tier \| cheaper \|/);
+  assert.match(p2, /\| Skills loaded \| ravintio-implement \|/);
+  assert.match(r.stdout, /Complete: P1[\s\S]*### P2: Implement/);
+});
+
+test("req-001-phase-next: a refusal exits 2 and leaves the log as it was", (t) => {
+  const log = nextLog(t);
+  const before = readFileSync(log, "utf8");
+  for (const args of [["next", "0", "--skills", "x"], ["next", "4", "--skills", "x"], ["next", "1"], ["next", "2", "--skills", "x"]]) {
+    const r = phase(log, args, "2026-12-10T17:05:00Z");
+    assert.equal(r.status, 2, args.join(" "));
+    assert.equal(readFileSync(log, "utf8"), before, args.join(" "));
+  }
+});
+
+test("req-001-phase-next: the phase close rule names next", () => {
+  const t = readFileSync(join(PACK, "skills/ravintio-orchestrator/references/orchestrator-phase-invocation.md"), "utf8");
+  const start = t.indexOf("<!-- rule: phase-close-block -->");
+  assert.match(t.slice(start, t.indexOf("\n", start)), /build-log-phase\.mjs next \{n\}/);
 });
