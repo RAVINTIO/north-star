@@ -64,3 +64,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Complete: P1 (2026-12-10T05:18:09Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T05:18:14Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-10T05:18:26Z)
+- Rework: REQ-001 (U1): with no --phase flag the id parse skipped the first argument (2026-12-10T05:18:56Z)
+- GREEN: U1 (2026-12-10T05:18:56Z)
+- Done: U1 (code, inline, none, 2026-12-10T05:18:56Z)
+- Tests run: REQ-001: p0-draft.test.mjs (10 passed) (2026-12-10T05:18:56Z)

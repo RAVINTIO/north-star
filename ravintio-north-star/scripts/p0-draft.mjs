@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Drafts the P0 artifacts from a matching earlier run (0000077 REQ-002, ADR-0062).
 //
-// Usage: node p0-draft.mjs <feature-id> --from plan/_archive/<run>
+// Usage: node p0-draft.mjs <feature-id> --from plan/_archive/<run> [--phase 0|1|3]
+//   --phase 1 drafts the P1 files and each requirement. --phase 3 drafts the P3 reports (0000082).
 //   Run from the repo root, after run-start.mjs. The script:
 //   1. Reads discovery.md, design.md, and feature-brief.md from the archived run.
 //   2. Swaps the old feature id and slug for the new ones.
@@ -16,13 +17,18 @@
 //
 // The script never runs a git write. A refusal exits 2 with one stderr line and writes no file.
 
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { archivesByStart, archiveId, prOf, versionOf, openBacklog, roadmapRow } from './run-facts.mjs';
 
-const FILES = ['discovery.md', 'design.md', 'feature-brief.md'];
+// The files each phase drafts (0000082, ADR-0068). P1 also drafts each requirement file.
+const PHASES = {
+  0: ['discovery.md', 'design.md', 'feature-brief.md'],
+  1: ['story-map.md', 'execution-plan.md', 'scope.md', 'risk-register.md', 'domain-glossary.md', 'requirements/'],
+  3: ['verification-report.md', 'security-report.md', 'acceptance-evidence.md'],
+};
 const REVIEW_CAP = 20;
 
 function refuse(message) {
@@ -33,7 +39,9 @@ function refuse(message) {
 const args = process.argv.slice(2);
 const fromAt = args.indexOf('--from');
 const from = fromAt >= 0 ? args[fromAt + 1] : undefined;
-const fid = args.find((a, i) => !a.startsWith('--') && i !== fromAt + 1);
+const phaseAt = args.indexOf('--phase');
+const phase = phaseAt >= 0 ? args[phaseAt + 1] : '0';
+const fid = args.find((a, i) => !a.startsWith('--') && i !== fromAt + 1 && (phaseAt < 0 || i !== phaseAt + 1));
 if (!fid || !/^\d{7}-[a-z0-9]+(-[a-z0-9]+)*$/.test(fid ?? '')) refuse(`malformed or missing feature id. Usage: p0-draft.mjs <feature-id> --from plan/_archive/<run>`);
 if (!from) refuse('no --from archive');
 if (!existsSync(from) || !statSync(from).isDirectory()) refuse(`no archive at ${from}`);
@@ -42,8 +50,16 @@ if (!existsSync('plan/current')) refuse('no plan/current/. Run run-start.mjs fir
 const match = basename(from).match(/^(\d{7}-.+)-\d{4}-\d{2}-\d{2}$/);
 if (!match) refuse(`${from} is not an archive folder name`);
 const oldId = match[1];
-const sources = FILES.filter((f) => existsSync(join(from, f)));
-if (!sources.length) refuse(`${from} holds no P0 artifact`);
+if (!PHASES[phase]) refuse(`--phase must be 0, 1, or 3, not ${phase}`);
+const sources = PHASES[phase].flatMap((f) => {
+  if (!f.endsWith('/')) return existsSync(join(from, f)) ? [f] : [];
+  try {
+    return readdirSync(join(from, f)).filter((n) => n.endsWith('.md')).sort().map((n) => f + n);
+  } catch {
+    return [];
+  }
+});
+if (!sources.length) refuse(`${from} holds no P${phase} artifact`);
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const exact = (s) => new RegExp(`(?<![\\w.])${escape(s)}(?![\\w])`, 'g');
@@ -93,6 +109,7 @@ for (const f of sources) {
     continue;
   }
   const text = facts(rewrite(readFileSync(join(from, f), 'utf8')));
+  mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, text);
   written.push(target);
   console.log(`wrote ${target}`);
@@ -112,4 +129,4 @@ if (written.length) {
 }
 for (const r of reviews.slice(0, REVIEW_CAP)) console.log(r);
 if (reviews.length > REVIEW_CAP) console.log(`Review: ${reviews.length - REVIEW_CAP} more line(s)`);
-console.log('Next: edit what differs, then stamp the design confirmation.');
+console.log(phase === '0' ? 'Next: edit what differs, then stamp the design confirmation.' : 'Next: edit what differs from this run.');
