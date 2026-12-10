@@ -2,7 +2,7 @@
 
 **Feature:** Subagent live check
 **Version:** 0.37.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#46](https://github.com/RAVINTIO/ravintio-north-star/pull/46). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
