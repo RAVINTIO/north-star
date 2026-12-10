@@ -1,7 +1,7 @@
 ---
 title: "ADR 0061: Subagent wait pass"
 summary: "The loop-continue hook lets a stop through while a launched subagent has no task notification."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

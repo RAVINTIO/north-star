@@ -65,8 +65,8 @@
 | [ADR-0057](adr/0057-loop-stop-and-range-rows.md) | Add the loop stop fix, read ranges, and two re-measures to the roadmap | accepted |
 | [ADR-0058](adr/0058-loop-continue-hook.md) | Block the end of a turn while a roadmap row is open | accepted |
 | [ADR-0059](adr/0059-read-ranges-rule.md) | Read a line range in place of a whole file | accepted |
-| [ADR-0060](adr/0060-subagent-wait-and-p0-rows.md) | Add the subagent wait fix, a P0 cut, and a re-measure | proposed |
-| [ADR-0061](adr/0061-subagent-wait-pass.md) | Let a stop through while a subagent runs | proposed |
+| [ADR-0060](adr/0060-subagent-wait-and-p0-rows.md) | Add the subagent wait fix, a P0 cut, and a re-measure | accepted |
+| [ADR-0061](adr/0061-subagent-wait-pass.md) | Let a stop through while a subagent runs | accepted |
 
 ## Status key
 

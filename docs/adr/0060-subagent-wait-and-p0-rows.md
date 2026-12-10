@@ -1,7 +1,7 @@
 ---
 title: "ADR 0060: Subagent wait and P0 cut rows"
 summary: "The roadmap gains the subagent wait fix, a P0 response cut, and one re-measure after /clear."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
