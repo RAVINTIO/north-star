@@ -98,11 +98,30 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T05:31:47Z` |
+| End | `2026-12-10T05:32:31Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `44` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Tests run: full suite, clean clone: 275 passed, 0 failed, 1 skipped (2026-12-10T05:32:31Z)
+- OS gap: local macos, CI ubuntu (2026-12-10T05:32:31Z)
+- Docs edit pass: inline, 1 cycle, no edit, prose-check exit 0 (2026-12-10T05:32:31Z)
+- Complete: P3 (2026-12-10T05:32:31Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T05:32:31Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
