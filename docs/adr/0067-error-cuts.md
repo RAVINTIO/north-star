@@ -1,7 +1,7 @@
 ---
 title: "ADR 0067: Error cuts"
 summary: "A confirm command, a GREEN wait, and a boot shell line remove four avoidable errors."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
