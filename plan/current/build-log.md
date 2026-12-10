@@ -35,3 +35,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 241 passed, 0 failed, 1 skipped (2026-12-10T04:35:22Z)
+- Backlog pickup: no open entry (2026-12-10T04:35:22Z)
+- Track: standard (one helper and six test files change) (2026-12-10T04:35:22Z)
+- Reproduction: scratch consumer repo with setup, 237 passed, 5 failed (2026-12-10T04:35:22Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: source-repo tests skip outside the source repo and run inside it (2026-12-10T04:35:22Z)
+- P0 exchange (acceptance): Q: acceptance check / A: the full pack suite passes in a scratch consumer repo (2026-12-10T04:35:22Z)
+- P0 exchange (version): Q: version bump / A: 0.28.0 to 0.29.0, the minor feature-run default (2026-12-10T04:35:22Z)
+- Scope Lock (happy): in a consumer repo the five tests skip with a reason and the suite passes [source: agent] (2026-12-10T04:35:22Z)
+- Scope Lock (first-run): a repo with no product.yml counts as a consumer [source: agent] (2026-12-10T04:35:22Z)
+- Scope Lock (error): in the source repo a missing doc still fails its test [source: agent] (2026-12-10T04:35:22Z)
+- Scope Lock (continuity): not applicable, the tests hold no state [source: agent] (2026-12-10T04:35:22Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T04:35:22Z)
+- Design confirmed: agent (2026-12-10T04:35:22Z)
