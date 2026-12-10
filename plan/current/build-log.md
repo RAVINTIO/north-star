@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 272 passed, 0 failed, 1 skipped (2026-12-10T05:29:57Z)
+- Backlog pickup: no open entry (2026-12-10T05:29:57Z)
+- Track: standard (one flag value and one template section) (2026-12-10T05:29:57Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: the report meters the loop end through its final merge (2026-12-10T05:29:57Z)
+- P0 exchange (acceptance): Q: acceptance check / A: meter tests, a template test, and a live --until now run (2026-12-10T05:29:57Z)
+- P0 exchange (version): Q: version bump / A: 0.35.0 to 0.36.0, the minor feature-run default (2026-12-10T05:29:58Z)
+- Scope Lock (happy): after the final merge, the meter runs with --until now [source: agent] (2026-12-10T05:29:58Z)
+- Scope Lock (first-run): with no archived run, the section reads not recorded [source: agent] (2026-12-10T05:29:58Z)
+- Scope Lock (error): a bad --until value exits 2 [source: agent] (2026-12-10T05:29:58Z)
+- Scope Lock (continuity): the meter reads the archived log, so a new session can run it [source: agent] (2026-12-10T05:29:58Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T05:29:58Z)
+- Design confirmed: agent (2026-12-10T05:29:58Z)
