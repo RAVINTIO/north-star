@@ -71,3 +71,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1 (2026-12-10T22:36:19Z)
 - GREEN: U1 (2026-12-10T22:36:25Z)
 - Done: U1 (content, inline, none, 2026-12-10T22:36:25Z)
+- RED: U2 (2026-12-10T22:36:26Z)
+- GREEN: U2 (2026-12-10T22:36:30Z)
+- Done: U2 (content, inline, none, 2026-12-10T22:36:30Z)
+- Tests run: REQ-001: prose check and docs ship check (2026-12-10T22:36:58Z) (2026-12-10T22:36:58Z)
+- Tests run: full suite: 277 passed, 0 failed (2026-12-10T22:36:58Z) (2026-12-10T22:36:58Z)
