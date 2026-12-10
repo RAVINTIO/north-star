@@ -1,7 +1,7 @@
 ---
 title: "ADR 0062: P0 facts and draft"
 summary: "run-start.mjs prints the P0 facts, and p0-draft.mjs drafts P0 from a matching earlier run."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
