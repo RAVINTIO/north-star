@@ -130,3 +130,52 @@ test("req-002-draft-facts: a prose breach in a draft prints as a Review line", (
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /^Review: plan\/current\/discovery\.md:\d+ sentence-length/m);
 });
+
+// 0000082 REQ-001: --phase 1 and --phase 3 draft the P1 files and P3 reports (ADR-0068).
+function phaseRepo(t) {
+  const dir = repo(t);
+  const a = join(dir, ARCHIVE);
+  mkdirSync(join(a, "requirements"), { recursive: true });
+  for (const f of ["story-map.md", "execution-plan.md", "scope.md", "risk-register.md", "domain-glossary.md"]) {
+    writeFileSync(join(a, f), `# ${f} - ${OLD}\n\n**Feature:** ${OLD}\n**Version:** 0.5.0\n`);
+  }
+  writeFileSync(join(a, "requirements/req-001-measure.md"), `# REQ-001\n\n**Feature:** ${OLD}\n`);
+  writeFileSync(join(a, "requirements/req-002-demo-run-2.md"), `# REQ-002\n`);
+  for (const f of ["verification-report.md", "security-report.md", "acceptance-evidence.md"]) {
+    writeFileSync(join(a, f), `# ${f} - ${OLD}\n\n**Feature:** ${OLD}\n`);
+  }
+  return dir;
+}
+
+test("req-001-phase-drafts: --phase 1 drafts the P1 files and each requirement", (t) => {
+  const dir = phaseRepo(t);
+  const r = draft(dir, [NEW, "--from", ARCHIVE, "--phase", "1"]);
+  assert.equal(r.status, 0, r.stderr);
+  for (const f of ["story-map.md", "execution-plan.md", "scope.md", "risk-register.md", "domain-glossary.md", "requirements/req-001-measure.md"]) {
+    assert.match(read(dir, f), new RegExp(`\\*\\*Feature:\\*\\* ${NEW}`), f);
+    assert.match(r.stdout, new RegExp(`wrote plan/current/${f}`));
+  }
+  assert.match(read(dir, "scope.md"), /\*\*Version:\*\* 0\.8\.0/);
+  assert.ok(existsSync(join(dir, "plan/current/requirements/req-002-demo-run-3.md")), "the file name takes the new slug");
+  assert.ok(!existsSync(join(dir, "plan/current/design.md")), "no P0 file");
+  assert.ok(!existsSync(join(dir, "plan/current/security-report.md")), "no P3 file");
+});
+
+test("req-001-phase-drafts: --phase 3 drafts the three reports", (t) => {
+  const dir = phaseRepo(t);
+  const r = draft(dir, [NEW, "--from", ARCHIVE, "--phase", "3"]);
+  assert.equal(r.status, 0, r.stderr);
+  for (const f of ["verification-report.md", "security-report.md", "acceptance-evidence.md"]) {
+    assert.match(read(dir, f), new RegExp(NEW), f);
+  }
+  assert.deepEqual(readdirSync(join(dir, "plan/current")).sort(), ["acceptance-evidence.md", "security-report.md", "verification-report.md"]);
+});
+
+test("req-001-phase-drafts: a bad phase, or a like run with no file for it, exits 2 and writes nothing", (t) => {
+  for (const [args, dir] of [[["--phase", "2"], phaseRepo(t)], [["--phase", "3"], repo(t)]]) {
+    const r = draft(dir, [NEW, "--from", ARCHIVE, ...args]);
+    assert.equal(r.status, 2, r.stdout);
+    assert.match(r.stderr, /^p0-draft: /);
+    assert.deepEqual(readdirSync(join(dir, "plan/current")), []);
+  }
+});
