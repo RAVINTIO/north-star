@@ -14,8 +14,8 @@
 //   line <text>
 //        Adds "- {text} ({time})" inside the newest block.
 //   summary --self-corrections N [--skipped list]
-//   confirm [--design F]: the design stamp and the confirmed line (0000081)
 //        Closes P4 and appends the Summary, with each total worked out from the blocks.
+//   confirm [--design F]: the design stamp and the confirmed line (0000081)
 //        Refuses an existing Summary or a P4 block that is not open.
 //
 // The script reads the clock and writes each time itself, so no session types one.
