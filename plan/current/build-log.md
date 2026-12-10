@@ -118,3 +118,37 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - OS gap: local macos, CI ubuntu (2026-12-10T02:26:09Z)
 - Accepted: REQ-001 to REQ-003 and NFR-002 verified. NFR-001 waits for row 27 (2026-12-10T02:26:09Z)
 - Complete: P3 (2026-12-10T02:26:09Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T02:26:14Z` |
+| End | `2026-12-10T02:26:23Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `9` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 0 (2026-12-10T02:26:23Z)
+- Complete: P4 (2026-12-10T02:26:23Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `7` |
+| Total wall clock (s) | `452` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
