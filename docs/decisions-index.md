@@ -68,6 +68,8 @@
 | [ADR-0060](adr/0060-subagent-wait-and-p0-rows.md) | Add the subagent wait fix, a P0 cut, and a re-measure | accepted |
 | [ADR-0061](adr/0061-subagent-wait-pass.md) | Let a stop through while a subagent runs | accepted |
 | [ADR-0062](adr/0062-p0-facts-and-draft.md) | Print the P0 facts and draft P0 from a matching run | accepted |
+| [ADR-0063](adr/0063-response-cut-and-context-rows.md) | Add the consumer test fix, response cuts, and context cut rows | proposed |
+| [ADR-0064](adr/0064-source-repo-tests-and-archive-range.md) | Skip source-repo tests elsewhere and limit the archive log range | proposed |
 
 ## Status key
 
