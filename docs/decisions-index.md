@@ -73,6 +73,7 @@
 | [ADR-0065](adr/0065-ship-draft.md) | Draft the P4 records and the PR request with ship-draft.mjs | accepted |
 | [ADR-0066](adr/0066-run-facts.md) | One module reads the run facts for both drafts | accepted |
 | [ADR-0067](adr/0067-error-cuts.md) | A confirm command, a GREEN wait, and a boot shell line | accepted |
+| [ADR-0068](adr/0068-phase-drafts.md) | p0-draft.mjs drafts the P1 files and the P3 reports | proposed |
 
 ## Status key
 
