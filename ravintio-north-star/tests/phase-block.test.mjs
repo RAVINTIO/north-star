@@ -171,3 +171,40 @@ test("req-003-phase-usage: an unknown or missing command prints each argument fo
     }
   }
 });
+
+// 0000081 REQ-001: confirm writes the design stamp in any locale (ADR-0067).
+function confirmRepo(t, design = "# Design\n\n## Confirmation\n") {
+  const dir = tempDir(t);
+  const log = join(dir, "build-log.md");
+  assert.equal(phase(log, ["init", "0000009-demo"], "2026-12-10T17:00:00Z").status, 0);
+  assert.equal(phase(log, ["open", "0", "--skills", "ravintio-orchestrator"], "2026-12-10T17:00:00Z").status, 0);
+  if (design !== null) writeFileSync(join(dir, "design.md"), design);
+  return { dir, log, design: join(dir, "design.md") };
+}
+
+test("req-001-confirm-stamp: confirm writes the stamp and the confirmed line", (t) => {
+  const { log, design } = confirmRepo(t);
+  const r = runScript(SCRIPT, ["confirm", "--design", design, "--log", log], { env: { RAVINTIO_MARK_CLOCK: "2026-12-10T17:05:00Z", LC_ALL: "fi_FI.UTF-8", LANG: "fi_FI.UTF-8" } });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(readFileSync(design, "utf8"), /\nAgent confirmed against plan\/north-star\.md: yes \/\/ Date and Time confirmed: 10 Dec 2026 @ 05:05 PM UTC\n$/);
+  assert.match(readFileSync(log, "utf8"), /^- Design confirmed: agent \(2026-12-10T17:05:00Z\)$/m);
+  const am = confirmRepo(t);
+  assert.equal(runScript(SCRIPT, ["confirm", "--design", am.design, "--log", am.log], { env: { RAVINTIO_MARK_CLOCK: "2026-12-10T00:07:00Z" } }).status, 0);
+  assert.match(readFileSync(am.design, "utf8"), /@ 12:07 AM UTC\n$/);
+});
+
+test("req-001-confirm-stamp: confirm refuses with no design or a confirmed one and writes nothing", (t) => {
+  for (const design of [null, "# Design\n\nAgent confirmed against plan/north-star.md: yes // Date and Time confirmed: 1 Dec 2026 @ 01:00 AM UTC\n"]) {
+    const repo = confirmRepo(t, design);
+    const before = readFileSync(repo.log, "utf8");
+    const r = phase(repo.log, ["confirm", "--design", repo.design], "2026-12-10T17:05:00Z");
+    assert.equal(r.status, 2);
+    assert.equal(readFileSync(repo.log, "utf8"), before);
+  }
+});
+
+test("req-001-confirm-stamp: the P0 gate rule names the confirm command", () => {
+  const t = readFileSync(join(PACK, "skills/ravintio-orchestrator/references/orchestrator-p0-gate.md"), "utf8");
+  const start = t.indexOf("<!-- rule: p0-gate-agent-confirm -->");
+  assert.match(t.slice(start, t.indexOf("<!-- rule:", start + 10)), /build-log-phase\.mjs confirm/);
+});
