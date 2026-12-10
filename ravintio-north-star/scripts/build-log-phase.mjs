@@ -14,6 +14,7 @@
 //   line <text>
 //        Adds "- {text} ({time})" inside the newest block.
 //   summary --self-corrections N [--skipped list]
+//   confirm [--design F]: the design stamp and the confirmed line (0000081)
 //        Closes P4 and appends the Summary, with each total worked out from the blocks.
 //        Refuses an existing Summary or a P4 block that is not open.
 //
@@ -29,13 +30,15 @@ import { checkText } from '../hooks/enforcement/prose-rules.mjs';
 const NAMES = ['Discovery', 'Plan', 'Implement', 'Validate and Accept', 'Ship'];
 // The argument form of each command, printed on an unknown command (0000077 REQ-003).
 const USAGE = 'Use init <feature-id> [--speed S] | open <n> --skills S [--tier T] [--notes N] | ' +
-  'close <n> [--agents N] [--mcp N] [--batches N] | line <text> | summary --self-corrections N [--skipped list]';
+  'close <n> [--agents N] [--mcp N] [--batches N] | line <text> | summary --self-corrections N [--skipped list] | ' +
+  'confirm [--design F]';
 const COMMANDS = {
   init: ['speed', 'tool', 'primary-model', 'cheaper-model'],
   open: ['skills', 'tier', 'notes'],
   close: ['agents', 'mcp', 'batches'],
   line: [],
   summary: ['self-corrections', 'skipped'],
+  confirm: ['design'],
 };
 
 function refuse(message) {
@@ -222,6 +225,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
   if (!blocks(text).length) refuse('the log has no phase block');
   write(append(text, [logLine]));
   process.stdout.write(`${logLine}\n`);
+} else if (command === 'confirm') {
+  // Writes the design stamp with a time built in code, so no locale can change
+  // its AM or PM (0000081, ADR-0067).
+  const designFile = flags.design ?? 'plan/current/design.md';
+  let design;
+  try {
+    design = readFileSync(designFile, 'utf8');
+  } catch {
+    refuse(`no design at ${designFile}`);
+  }
+  if (/^Agent confirmed against/m.test(design)) refuse(`${designFile} already holds a confirmation line`);
+  const text = read();
+  if (!blocks(text).length) refuse('the log has no phase block');
+  const d = new Date(time);
+  const pad = (n) => String(n).padStart(2, '0');
+  const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()];
+  const hour = d.getUTCHours() % 12 || 12;
+  const stamp = `${pad(d.getUTCDate())} ${month} ${d.getUTCFullYear()} @ ${pad(hour)}:${pad(d.getUTCMinutes())} ${d.getUTCHours() < 12 ? 'AM' : 'PM'} UTC`;
+  const line = `Agent confirmed against plan/north-star.md: yes // Date and Time confirmed: ${stamp}`;
+  writeFileSync(designFile, `${design.replace(/\n*$/, '\n')}\n${line}\n`);
+  write(append(text, [`- Design confirmed: agent (${time})`]));
+  process.stdout.write(`${line}\n- Design confirmed: agent (${time})\n`);
 } else if (command === 'summary') {
   const corrections = whole('self-corrections');
   if (corrections === undefined) refuse('summary needs --self-corrections');
