@@ -87,3 +87,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-10T04:16:07Z)
 - Tests run: full suite: 242 passed, 0 failed (2026-12-10T04:16:25Z)
 - Complete: P2 (2026-12-10T04:16:25Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T04:16:29Z` |
+| End | `2026-12-10T04:17:00Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `31` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Tests run: full suite, clean clone: 241 passed, 0 failed, 1 skipped (2026-12-10T04:17:00Z)
+- OS gap: local macos, CI ubuntu (2026-12-10T04:17:00Z)
+- Docs edit pass: inline, 1 cycle, no edit, prose-check exit 0 (2026-12-10T04:17:00Z)
+- Complete: P3 (2026-12-10T04:17:00Z)
