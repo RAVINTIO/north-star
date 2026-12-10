@@ -535,3 +535,51 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - Two `prose-check.mjs` calls without `check`.
   - One edit to remove times that `build-log-phase.mjs line` added twice.
 - The `--until` time is the measure time. Row 39 changes the pack next, and row 40 measures it.
+
+## Re-measure: 0000089-remeasure-run-12
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run begins after `/clear` and measures the light-run section from 0000088 (ADR-0072). ADR-0056 adds the total with `--until`.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000089-remeasure-run-12` |
+| PR | [#50](https://github.com/RAVINTIO/ravintio-north-star/pull/50) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` |
+| Run window | `2026-12-10T22:59:02Z` to `2026-12-10T23:03:12Z` |
+| Measured | `2026-12-10T23:04:01Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000089-remeasure-run-12-2026-12-10/build-log.md`, then the same with `--until 2026-12-10T23:04:01Z` |
+| Sessions | One main session. The run dispatched no subagent |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 24 | 748939 | 25070 | 774033 | 12 |
+| P1 | 8 | 305276 | 2974 | 308258 | 4 |
+| P2 | 8 | 316135 | 2447 | 318590 | 4 |
+| P3 | 10 | 408461 | 2730 | 411201 | 5 |
+| P4 | 18 | 783408 | 7131 | 790557 | 9 |
+| Total | 68 | 2562219 | 40352 | 2602639 | 34 |
+| post-merge (with `--until`) | 18 | 827693 | 5461 | 833172 | 9 |
+| Total with `--until` | 86 | 3389912 | 45813 | 3435811 | 43 |
+
+### Change from the baseline and the clean re-measures
+
+| Measure | Baseline | 0000058 | 0000072 | 0000074 | 0000078 | 0000086 | 0000087 | This run | Change from baseline | Change from 0000058 | Change from 0000072 | Change from 0000074 | Change from 0000078 | Change from 0000086 | Change from 0000087 |
+|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|
+| Total input tokens | 6180115 | 3133422 | 4142716 | 5387130 | 4383097 | 4513636 | 3313671 | 2602639 | -3577476 (-57.9%) | -530783 (-16.9%) | -1540077 (-37.2%) | -2784491 (-51.7%) | -1780458 (-40.6%) | -1910997 (-42.3%) | -711032 (-21.5%) |
+| Responses | 61 | 35 | 45 | 62 | 50 | 51 | 41 | 34 | -27 (-44.3%) | -1 (-2.9%) | -11 (-24.4%) | -28 (-45.2%) | -16 (-32.0%) | -17 (-33.3%) | -7 (-17.1%) |
+| Mean tokens per response | 101313 | 89526 | 92060 | 86889 | 87662 | 88503 | 80821 | 76548 | -24765 (-24.4%) | -12978 (-14.5%) | -15512 (-16.8%) | -10341 (-11.9%) | -11114 (-12.7%) | -11955 (-13.5%) | -4273 (-5.3%) |
+| Mean with `--until` | 101313 | 89526 | 93744 | 90983 | 89890 | 90168 | 83067 | 79903 | -21410 (-21.1%) | -9623 (-10.7%) | -13841 (-14.8%) | -11080 (-12.2%) | -9987 (-11.1%) | -10265 (-11.4%) | -3164 (-3.8%) |
+
+### Notes
+
+- The session began after `/clear`, and the light-run section from 0000088 landed after 0000087. The mean fell by 5.3% from 0000087, to 24.4% below the baseline.
+- The fall is smaller than the 8.7% spread between 0000086 and 0000087. One run cannot split the light-run section from the spread.
+- P0 used 12 responses against 15 in 0000087.
+- P1 to P3 used 13 responses against 16 in 0000087. P4 used 9 against 10.
+- Three responses fixed avoidable errors:
+  - One `block-forced-add` block, for a `git add` with a shell variable.
+  - One `merge-guard` block, for a merge chained after `git checkout --detach`.
+  - One edit to reword the drafted story line in the requirement.
+- The post-merge row holds the merge record and this record, up to the measure time. No later run starts, and the loop-end line follows this record.
