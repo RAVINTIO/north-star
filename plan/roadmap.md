@@ -51,7 +51,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 37 | 0000086-remeasure-run-10 | Tenth re-measure run | The same small run after `/clear`, after rows 28 to 36 | shipped | [#47](https://github.com/RAVINTIO/ravintio-north-star/pull/47) |
 | 38 | 0000087-remeasure-run-11 | Eleventh re-measure run | A repeat of row 37 after `/clear`, so the pair shows the spread | shipped | [#48](https://github.com/RAVINTIO/ravintio-north-star/pull/48) |
 | 39 | 0000088-light-context | Light context | A light-track run re-reads less fixed context per response | shipped | [#49](https://github.com/RAVINTIO/ravintio-north-star/pull/49) |
-| 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | The same small run after `/clear`, after the context cut | active | - |
+| 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | The same small run after `/clear`, after the context cut | shipped | [#50](https://github.com/RAVINTIO/ravintio-north-star/pull/50) |
 
 ## Change log
 
@@ -147,3 +147,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T22:40:21Z: 0000088-light-context set to active (first planned row).
 - 2026-12-10T22:49:13Z: 0000088-light-context set to shipped (PR 49 squashed into main).
 - 2026-12-10T22:59:02Z: 0000089-remeasure-run-12 set to active (first planned row).
+- 2026-12-10T23:03:42Z: 0000089-remeasure-run-12 set to shipped (PR 50 squashed into main).
