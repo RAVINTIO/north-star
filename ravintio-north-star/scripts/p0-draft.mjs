@@ -103,7 +103,8 @@ const facts = (text) => FACTS.reduce((t, [re, line]) => (line ? t.replace(re, li
 const reviews = [];
 const written = [];
 for (const f of sources) {
-  const target = join('plan/current', f);
+  // A file name that holds the old slug takes the new one (0000082).
+  const target = join('plan/current', f.replace(oldId.slice(8), fid.slice(8)));
   if (existsSync(target)) {
     console.log(`kept ${target}`);
     continue;

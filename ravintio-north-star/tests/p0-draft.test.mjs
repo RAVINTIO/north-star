@@ -140,6 +140,7 @@ function phaseRepo(t) {
     writeFileSync(join(a, f), `# ${f} - ${OLD}\n\n**Feature:** ${OLD}\n**Version:** 0.5.0\n`);
   }
   writeFileSync(join(a, "requirements/req-001-measure.md"), `# REQ-001\n\n**Feature:** ${OLD}\n`);
+  writeFileSync(join(a, "requirements/req-002-demo-run-2.md"), `# REQ-002\n`);
   for (const f of ["verification-report.md", "security-report.md", "acceptance-evidence.md"]) {
     writeFileSync(join(a, f), `# ${f} - ${OLD}\n\n**Feature:** ${OLD}\n`);
   }
@@ -155,6 +156,7 @@ test("req-001-phase-drafts: --phase 1 drafts the P1 files and each requirement",
     assert.match(r.stdout, new RegExp(`wrote plan/current/${f}`));
   }
   assert.match(read(dir, "scope.md"), /\*\*Version:\*\* 0\.8\.0/);
+  assert.ok(existsSync(join(dir, "plan/current/requirements/req-002-demo-run-3.md")), "the file name takes the new slug");
   assert.ok(!existsSync(join(dir, "plan/current/design.md")), "no P0 file");
   assert.ok(!existsSync(join(dir, "plan/current/security-report.md")), "no P3 file");
 });

@@ -93,3 +93,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (content, inline, none, 2026-12-10T05:19:56Z)
 - Tests run: full suite: 270 passed, 0 failed (2026-12-10T05:20:23Z)
 - Complete: P2 (2026-12-10T05:20:23Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T05:20:28Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Rework: REQ-001 (U1): a requirement file name kept the old slug (2026-12-10T05:21:03Z)
