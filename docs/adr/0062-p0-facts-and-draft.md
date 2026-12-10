@@ -25,7 +25,7 @@ P0 of the small run took 28 responses in 0000074. Eight read the 0000072 archive
    - the open backlog ids
    - the skills inbox state
 2. If an archive shares the row's slug stem, `run-start.mjs` also prints a `Like run:` line and the `p0-draft.mjs` command.
-3. `p0-draft.mjs` copies the discovery, design, and brief of the like run with the new id and versions. It drops the confirmation line and lists each line that names another feature id.
+3. `p0-draft.mjs` copies the discovery, design, and brief of the like run. It sets the new id and versions. It drops the confirmation line and lists each line that names another feature id.
 4. `build-log-phase.mjs` prints the argument form of each command in its usage message.
 
 ## Alternatives Considered

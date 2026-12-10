@@ -98,3 +98,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (content, inline, none, 2026-12-10T02:24:25Z)
 - Tests run: full suite: 242 passed, 0 failed (2026-12-10T02:24:46Z)
 - Complete: P2 (2026-12-10T02:24:46Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T02:24:50Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Docs edit pass: subagent (over 30 added lines), 4 docs, 1 cycle, 2 edits in 2 docs, prose-check exit 0 (2026-12-10T02:25:59Z)
+- Live stop: the turn end at 02:25 passed while the docs subagent ran, with no block (2026-12-10T02:25:59Z)
