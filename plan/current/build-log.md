@@ -99,9 +99,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T05:20:28Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T05:21:46Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `78` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -109,3 +109,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Rework: REQ-001 (U1): a requirement file name kept the old slug (2026-12-10T05:21:03Z)
+- Tests run: full suite, clean clone: 269 passed, 0 failed, 1 skipped (2026-12-10T05:21:46Z)
+- Tests run: full suite after the P3 fix: 270 passed, 0 failed (2026-12-10T05:21:46Z)
+- OS gap: local macos, CI ubuntu (2026-12-10T05:21:46Z)
+- Docs edit pass: inline, 1 cycle, no edit, prose-check exit 0 (2026-12-10T05:21:46Z)
+- Complete: P3 (2026-12-10T05:21:46Z)
