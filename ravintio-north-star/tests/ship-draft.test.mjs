@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { runScript, tempDir } from "./helpers.mjs";
+import { PACK, runScript, tempDir } from "./helpers.mjs";
 
 const OLD = "0000004-demo-run-2";
 const NEW = "0000009-demo-run-3";
@@ -162,4 +162,15 @@ test("req-002-pr-request: a credential pattern stops the request and stays unpri
   assert.match(r.stderr, /possible credential/);
   assert.doesNotMatch(r.stdout + r.stderr, /aaaaaaaa/);
   assert.equal(existsSync(join(dir, "out/pr.json")), false);
+});
+
+// req-003-ship-skill-text: ship names both modes (0000079, ADR-0065).
+test("req-003-ship-skill-text: ship Step 1 and the request-file rule name the script", () => {
+  const ship = readFileSync(join(PACK, "skills/ravintio-ship/SKILL.md"), "utf8");
+  const step1 = ship.slice(ship.indexOf("### Step 1"), ship.indexOf("### Step 2"));
+  assert.match(step1, /ship-draft\.mjs \{feature-id\} --from/);
+  const rule = ship.slice(ship.indexOf("<!-- rule: shp-pr-request-file -->"), ship.indexOf("<!-- rule: rm-ship-option1-commands -->"));
+  assert.match(rule, /ship-draft\.mjs \{feature-id\} --pr \{file\}/);
+  assert.match(rule, /Write tool/);
+  assert.match(rule, /pulls --input \{file\}/);
 });

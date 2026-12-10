@@ -84,3 +84,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, inline, none, 2026-12-10T04:56:21Z)
 - Tests run: REQ-001, REQ-002: ship-draft.test.mjs (6 passed) (2026-12-10T04:56:21Z)
 - Rework: REQ-002 (U1): the refusal fixtures put the bad line outside the body, so they now put it in What changed (2026-12-10T04:56:24Z)
+- RED: U2 (2026-12-10T04:56:33Z)
+- GREEN: U2 (2026-12-10T04:57:00Z)
+- Done: U2 (content, inline, none, 2026-12-10T04:57:00Z)
+- Tests run: REQ-003: ship-draft, host-commands, housekeeping, body-trim (20 passed) (2026-12-10T04:57:00Z)
