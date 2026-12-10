@@ -11,11 +11,12 @@
 //   5. Sets the row to "active" and appends a change-log line.
 //   6. Writes plan/.orchestrator-active, plan/.orchestrator-ack (the session id, or the time), and plan/.run-speed.
 //   7. Prints the baseline command from baseline-command.mjs and the paths to commit.
+//   8. Prints the P0 facts: version, last archive, backlog, skills inbox, and any like run (ADR-0062).
 //
 // The script never runs a git write. RAVINTIO_MARK_CLOCK replaces the clock for tests.
 // A refusal exits 2 with one stderr line and changes no file.
 
-import { readFileSync, writeFileSync, lstatSync, existsSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, lstatSync, existsSync, unlinkSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -125,3 +126,34 @@ if (base.status === 0) {
   console.log(`Baseline: no command. ${base.stderr.trim()}`);
 }
 console.log(`Commit: git add ${ROADMAP} plan/current/build-log.md plan/.orchestrator-active plan/.orchestrator-ack`);
+
+// P0 facts (0000077 REQ-001, ADR-0062). A missing source prints none and never fails the start.
+function dirs(path) {
+  try {
+    return readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  } catch {
+    return [];
+  }
+}
+const stem = (slug) => slug.replace(/-\d+$/, '');
+let versionLine = 'Version: none';
+try {
+  const m = readFileSync('product.yml', 'utf8').match(/^version:\s*["']?(\d+)\.(\d+)(?:\.(\d+))?["']?\s*$/m);
+  if (m) versionLine = `Version: ${m[1]}.${m[2]}.${m[3] ?? 0}, next minor ${m[1]}.${Number(m[2]) + 1}.0`;
+} catch {}
+console.log(versionLine);
+const archives = dirs('plan/_archive').filter((n) => /^\d{7}-.+-\d{4}-\d{2}-\d{2}$/.test(n));
+console.log(`Last archive: ${archives.length ? `plan/_archive/${archives.at(-1)}` : 'none'}`);
+const open = dirs('plan/backlog').filter((n) => /^\d{7}-/.test(n)).map((n) => n.slice(0, 7));
+console.log(`Backlog: ${open.length ? open.join(', ') : 'none open'}`);
+let inbox = 0;
+try {
+  inbox = readdirSync('ravintio-north-star/skills-inbox', { recursive: true }).filter((n) => String(n).endsWith('SKILL.md')).length;
+} catch {}
+console.log(`Skills inbox: ${inbox ? `${inbox} SKILL.md file(s)` : 'empty'}`);
+const rowStem = stem(fid.slice(8));
+const like = archives.filter((n) => stem(n.slice(8, -11)) === rowStem).at(-1);
+if (like) {
+  console.log(`Like run: plan/_archive/${like}`);
+  console.log(`Draft: node ravintio-north-star/scripts/p0-draft.mjs ${fid} --from plan/_archive/${like}`);
+}

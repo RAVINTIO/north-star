@@ -158,3 +158,16 @@ test("req-001-line-check: a 30-word line breaks sentence-length, exits 2, and le
   assert.match(r.stderr, /sentence-length/);
   assert.equal(readFileSync(log, "utf8"), before);
 });
+
+// 0000077 REQ-003: the usage names the argument form of each command (ADR-0062).
+test("req-003-phase-usage: an unknown or missing command prints each argument form", (t) => {
+  const dir = tempDir(t);
+  for (const args of [["dance"], []]) {
+    const r = runScript("scripts/build-log-phase.mjs", args, { cwd: dir });
+    assert.equal(r.status, 2);
+    assert.equal(r.stderr.trim().split("\n").length, 1, "one stderr line");
+    for (const form of ["init <feature-id>", "open <n> --skills", "close <n>", "line <text>", "summary --self-corrections"]) {
+      assert.ok(r.stderr.includes(form), `the usage names ${form}`);
+    }
+  }
+});

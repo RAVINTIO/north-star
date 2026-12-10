@@ -185,3 +185,48 @@ test("req-003-rules: the P0 start rules, ship Steps 5 and 6, and the template na
   assert.doesNotMatch(template, /Copy and fill in this block/);
   assert.match(after(template, "<!--", "-->"), /build-log-phase\.mjs/);
 });
+
+// 0000077 REQ-001: run-start prints the facts P0 needs (ADR-0062).
+function factsRepo(t, fid, { version = '"0.4.0"', archives = [], backlog = [] } = {}) {
+  const dir = repo(t);
+  writeFileSync(join(dir, "plan/roadmap.md"), ROADMAP("planned").replaceAll(FID, fid));
+  writeFileSync(join(dir, "product.yml"), `id: "x"\n${version ? `version: ${version}\n` : ""}baselineCommand: "node --test"\n`);
+  for (const a of archives) mkdirSync(join(dir, "plan/_archive", a), { recursive: true });
+  for (const b of backlog) mkdirSync(join(dir, "plan/backlog", b), { recursive: true });
+  return dir;
+}
+
+test("req-001-run-start-facts: run-start prints the version, last archive, backlog, and inbox", (t) => {
+  const dir = factsRepo(t, FID, {
+    archives: ["0000004-alpha-2026-12-01", "0000006-beta-2026-12-02"],
+    backlog: ["0000011-open-item"],
+  });
+  const r = start(dir);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^Version: 0\.4\.0, next minor 0\.5\.0$/m);
+  assert.match(r.stdout, /^Last archive: plan\/_archive\/0000006-beta-2026-12-02$/m);
+  assert.match(r.stdout, /^Backlog: 0000011$/m);
+  assert.match(r.stdout, /^Skills inbox: empty$/m);
+  assert.doesNotMatch(r.stdout, /^Like run:/m);
+});
+
+test("req-001-run-start-facts: a matching archive prints the like run and the draft command", (t) => {
+  const fid = "0000009-demo-run-3";
+  const dir = factsRepo(t, fid, {
+    archives: ["0000002-demo-run-2025-01-01", "0000004-demo-run-2-2026-12-01", "0000006-other-2026-12-02"],
+  });
+  const r = start(dir, [fid]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^Like run: plan\/_archive\/0000004-demo-run-2-2026-12-01$/m);
+  assert.match(r.stdout, /^Draft: node ravintio-north-star\/scripts\/p0-draft\.mjs 0000009-demo-run-3 --from plan\/_archive\/0000004-demo-run-2-2026-12-01$/m);
+});
+
+test("req-001-run-start-facts: missing facts print none and the start still succeeds", (t) => {
+  const dir = factsRepo(t, FID, { version: "" });
+  const r = start(dir);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^Version: none$/m);
+  assert.match(r.stdout, /^Last archive: none$/m);
+  assert.match(r.stdout, /^Backlog: none open$/m);
+  assert.ok(r.stdout.trim().split("\n").length < 12, "run-start prints under 12 lines");
+});

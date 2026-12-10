@@ -27,6 +27,9 @@ import { dirname } from 'node:path';
 import { checkText } from '../hooks/enforcement/prose-rules.mjs';
 
 const NAMES = ['Discovery', 'Plan', 'Implement', 'Validate and Accept', 'Ship'];
+// The argument form of each command, printed on an unknown command (0000077 REQ-003).
+const USAGE = 'Use init <feature-id> [--speed S] | open <n> --skills S [--tier T] [--notes N] | ' +
+  'close <n> [--agents N] [--mcp N] [--batches N] | line <text> | summary --self-corrections N [--skipped list]';
 const COMMANDS = {
   init: ['speed', 'tool', 'primary-model', 'cheaper-model'],
   open: ['skills', 'tier', 'notes'],
@@ -42,7 +45,7 @@ function refuse(message) {
 
 const args = process.argv.slice(2);
 const command = args.shift();
-if (!command || !COMMANDS[command]) refuse(`unknown command ${command ?? '(none)'}. Use init, open, close, line, or summary`);
+if (!command || !COMMANDS[command]) refuse(`unknown command ${command ?? '(none)'}. ${USAGE}`);
 
 const positional = [];
 const flags = {};
