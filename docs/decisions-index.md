@@ -70,7 +70,7 @@
 | [ADR-0062](adr/0062-p0-facts-and-draft.md) | Print the P0 facts and draft P0 from a matching run | accepted |
 | [ADR-0063](adr/0063-response-cut-and-context-rows.md) | Add the consumer test fix, response cuts, and context cut rows | accepted |
 | [ADR-0064](adr/0064-source-repo-tests-and-archive-range.md) | Skip source-repo tests elsewhere and limit the archive log range | accepted |
-| [ADR-0065](adr/0065-ship-draft.md) | Draft the P4 records and the PR request with ship-draft.mjs | proposed |
+| [ADR-0065](adr/0065-ship-draft.md) | Draft the P4 records and the PR request with ship-draft.mjs | accepted |
 
 ## Status key
 

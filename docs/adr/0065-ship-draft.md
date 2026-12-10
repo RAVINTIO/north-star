@@ -1,7 +1,7 @@
 ---
 title: "ADR 0065: Ship draft"
 summary: "A script drafts the changelog and build report from a like run, and writes the PR request with its checks."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
