@@ -70,6 +70,15 @@ None
 ## Repo Instructions
 None
 
+## Requirement change
+
+The human reported a sixth source-repo test and a defect in the archive log check (additive change in P1).
+
+- `ci-pack-tests.test.mjs:39` compares the repo workflow with the pack file. A consumer may change its copy on purpose, so it is a source-repo test.
+- `build-log-check.mjs` checks 10 and 13 search `plan/current/` paths from the commit that added the log to `HEAD`. For an archived log, later runs reuse those paths, so the search finds their commits. A squash-merged archive with no `Merged:` line fails this way.
+- REQ-003 limits the search for an archived log to the commits up to the one that added the archive path.
+- The CI run of the pack suite on `main` becomes roadmap row 29.
+
 ## Confirmation
 
 Agent confirmed against plan/north-star.md: yes // Date and Time confirmed: 10 Dec 2026 @ 04:35 AM UTC
