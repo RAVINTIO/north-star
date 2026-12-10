@@ -38,5 +38,5 @@ No program reported missing.
 
 - Docs: `docs/architecture-overview.md`, `docs/decisions-index.md`, ADR-0063, ADR-0064, and `testing-standards.md`.
 - Mode: inline, because the docs add under 30 lines (ADR-0054).
-- Cycles: 1. The pass cut the overview from 833 to under 800 words and split one 26-word sentence.
+- Cycles: 1, with no edit. P2 had already cut the overview under 800 words and split one 26-word sentence.
 - Final `prose-check.mjs` exit code: 0.
