@@ -43,12 +43,32 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T22:42:42Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T22:43:43Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `61` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Complete: P1 (2026-12-10T22:43:43Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T22:43:43Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-10T22:43:58Z)
+- GREEN: U1 (2026-12-10T22:45:12Z)
+- Done: U1 (content, inline, none, 2026-12-10T22:45:12Z)
+- Tests run: REQ-001: light-run, context-cut, response-cut, phase-block, gates, body-trim tests, 36 passed (2026-12-10T22:45:12Z)
