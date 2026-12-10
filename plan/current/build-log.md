@@ -87,3 +87,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T05:03:50Z)
 - Done: U2 (code, inline, none, 2026-12-10T05:03:50Z)
 - Tests run: REQ-002: p0-draft.test.mjs (7 passed) (2026-12-10T05:03:50Z)
+- RED: U3 (2026-12-10T05:04:01Z)
+- Rework: REQ-003 (U3): the title block split an if and its else (2026-12-10T05:04:19Z)
+- GREEN: U3 (2026-12-10T05:04:19Z)
+- Done: U3 (code, inline, none, 2026-12-10T05:04:20Z)
+- Tests run: REQ-003: ship-draft.test.mjs (9 passed) (2026-12-10T05:04:20Z)

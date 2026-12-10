@@ -174,3 +174,19 @@ test("req-003-ship-skill-text: ship Step 1 and the request-file rule name the sc
   assert.match(rule, /Write tool/);
   assert.match(rule, /pulls --input \{file\}/);
 });
+
+// 0000080 REQ-003: the changelog title comes from the roadmap row (ADR-0066).
+test("req-003-ship-title: the Feature line holds the roadmap title", (t) => {
+  const dir = repo(t);
+  writeFileSync(join(dir, "plan/roadmap.md"), `| 33 | ${NEW} | Third demo run | x | active | - |\n`);
+  assert.equal(draft(dir).status, 0);
+  const log = readFileSync(join(dir, `plan/changelog/${NEW}-2026-12-05.md`), "utf8");
+  assert.match(log, /^\*\*Feature:\*\* Third demo run$/m);
+});
+
+test("req-003-ship-title: with no roadmap row, a Review line names the Feature line", (t) => {
+  const dir = repo(t);
+  const r = draft(dir);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /^Review: plan\/changelog\/0000009-demo-run-3-2026-12-05\.md:3: \*\*Feature:\*\* Demo run$/m);
+});
