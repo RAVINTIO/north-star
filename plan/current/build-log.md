@@ -93,3 +93,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (code, inline, none, 2026-12-10T02:23:59Z)
 - Tests run: REQ-003: ravintio-north-star/tests/phase-block.test.mjs (8 passed) (2026-12-10T02:23:59Z)
 - Deviation: REQ-003 now asks for one stderr line with every form, to keep the one-line refusal contract (2026-12-10T02:23:59Z)
+- RED: U4 (2026-12-10T02:24:09Z)
+- GREEN: U4 (2026-12-10T02:24:25Z)
+- Done: U4 (content, inline, none, 2026-12-10T02:24:25Z)
