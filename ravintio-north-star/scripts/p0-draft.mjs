@@ -10,11 +10,17 @@
 //   4. Drops each line that opens with "Agent confirmed against", so the design needs a new stamp.
 //   5. Writes each draft to plan/current/ and keeps a file that exists.
 //   6. Prints up to 20 "Review:" lines, one per draft line that names another feature id.
+//   7. Swaps in the current facts from run-facts.mjs: the newest archive, its PR, the
+//      version, the prior feature, the backlog, and the roadmap row (0000080, ADR-0066).
+//   8. Runs prose-check.mjs on the drafts and prints each breach as a "Review:" line.
 //
 // The script never runs a git write. A refusal exits 2 with one stderr line and writes no file.
 
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { archivesByStart, archiveId, prOf, versionOf, openBacklog, roadmapRow } from './run-facts.mjs';
 
 const FILES = ['discovery.md', 'design.md', 'feature-brief.md'];
 const REVIEW_CAP = 20;
@@ -59,22 +65,51 @@ function rewrite(text) {
   return out.split('\n').filter((l) => !l.startsWith('Agent confirmed against')).join('\n');
 }
 
+// The current facts replace the like run's in the lines a script can read (0000080, ADR-0066).
+const last = archivesByStart('.').at(-1);
+const lastId = last ? archiveId(last) : null;
+const pr = lastId ? prOf('.', lastId) : null;
+const version = versionOf('.');
+const backlog = openBacklog('.');
+const row = roadmapRow('.', fid);
+const FACTS = [
+  [/^\| Detection signal \|.*$/m, last && `| Detection signal | \`the pack source sits beside plan/_archive/${last}\` |`],
+  [/^\| Git pre-flight \|.*$/m, `| Git pre-flight | \`feat/${fid} starts at origin/main${pr ? ` (PR #${pr}) plus its merge record` : ''}\` |`],
+  [/^- Current version: .*$/m, version && `- Current version: \`product.yml\` reads \`${version.current}\`.`],
+  [/^- Prior features: .*$/m, last && `- Prior features: \`${lastId}\` (${last.slice(-10)}) shipped the last row.`],
+  [/^- Backlog: .*$/m, backlog.length ? `- Backlog: open entries ${backlog.join(', ')}. Decide each one.` : '- Backlog: none open.'],
+  [/\(signal: pack source beside the \d{7} archive\)/, lastId && `(signal: pack source beside the ${lastId.slice(0, 7)} archive)`],
+  [/roadmap row \d+/, row && `roadmap row ${row.order}`],
+];
+const SET = /^(\| Detection signal \||\| Git pre-flight \||- Current version: |- Prior features: |- Backlog: |- Adoption mode: )/;
+const facts = (text) => FACTS.reduce((t, [re, line]) => (line ? t.replace(re, line) : t), text);
+
 const reviews = [];
+const written = [];
 for (const f of sources) {
   const target = join('plan/current', f);
   if (existsSync(target)) {
     console.log(`kept ${target}`);
     continue;
   }
-  const text = rewrite(readFileSync(join(from, f), 'utf8'));
+  const text = facts(rewrite(readFileSync(join(from, f), 'utf8')));
   writeFileSync(target, text);
+  written.push(target);
   console.log(`wrote ${target}`);
   text.split('\n').forEach((line, i) => {
     const ids = line.match(/(?<!\d)\d{7}(?!\d)/g) ?? [];
-    if (ids.some((id) => id !== fid.slice(0, 7))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
+    if (!SET.test(line.trim()) && ids.some((id) => id !== fid.slice(0, 7))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
   });
 }
 if (!versions) console.log('Versions: not swapped. Set the version line by hand');
+// The prose check runs now, so a breach shows before the commit hook stops it.
+if (written.length) {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const prose = spawnSync(process.execPath, [join(here, 'prose-check.mjs'), 'check', '--files', ...written], { encoding: 'utf8' });
+  for (const line of prose.stdout.split('\n')) {
+    if (/^\S+:\d+ \S+/.test(line)) reviews.unshift(`Review: ${line.trim()}`);
+  }
+}
 for (const r of reviews.slice(0, REVIEW_CAP)) console.log(r);
 if (reviews.length > REVIEW_CAP) console.log(`Review: ${reviews.length - REVIEW_CAP} more line(s)`);
 console.log('Next: edit what differs, then stamp the design confirmation.');

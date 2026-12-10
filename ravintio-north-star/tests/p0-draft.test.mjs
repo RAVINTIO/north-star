@@ -83,3 +83,50 @@ test("req-002-p0-draft: the P0 start reference and the overview name the draft",
   const overview = readFileSync(join(PACK, "..", "docs/architecture-overview.md"), "utf8");
   assert.match(overview, /p0-draft\.mjs/);
 });
+
+// 0000080 REQ-002: the drafts carry the current facts and the prose check (ADR-0066).
+function factRepo(t) {
+  const dir = repo(t);
+  const like = join(dir, ARCHIVE);
+  writeFileSync(join(like, "discovery.md"), [
+    `# Discovery - ${OLD}`, "",
+    "| Detection signal | `the pack source sits beside plan/_archive/0000003-old-2026-11-30` |",
+    `| Git pre-flight | \`feat/${OLD} starts at origin/main (PR #3) plus its merge record\` |`,
+    "- Current version: `product.yml` reads `0.4.0`.",
+    "- Prior features: `0000003-old` (2026-11-30) shipped the last row.",
+    "- Backlog: `0000001` serves no row, so the run leaves it.",
+    "- Comparison runs: this line runs on for far too many words so that the prose check flags it as one sentence that is much longer than the limit allows here.", "",
+  ].join("\n"));
+  writeFileSync(join(like, "design.md"), `# Design - ${OLD}\n\n- Adoption mode: standard-iterative (signal: pack source beside the 0000003 archive)\n- Version: 0.4.0 to 0.5.0 (minor)\n`);
+  writeFileSync(join(like, "feature-brief.md"), `# Feature Brief - demo-run-2\n\n> The agent drafted this brief from roadmap row 4 and \`plan/north-star.md\`.\n`);
+  writeFileSync(join(like, "build-log.md"), "| Pipeline start | `2026-12-01T01:00:00Z` |\n");
+  const newest = "0000008-latest-2026-12-04";
+  mkdirSync(join(dir, "plan/_archive", newest), { recursive: true });
+  writeFileSync(join(dir, "plan/_archive", newest, "build-log.md"), "| Pipeline start | `2026-12-04T01:00:00Z` |\n");
+  mkdirSync(join(dir, "plan/changelog"), { recursive: true });
+  writeFileSync(join(dir, "plan/changelog/0000008-latest-2026-12-04.md"), "# Changelog\n\n**PR:** [#41](https://example.invalid/41). The north-star skill sets the link\n");
+  writeFileSync(join(dir, "plan/roadmap.md"), `| Order | Feature id | Title |\n|---|---|---|\n| 12 | ${NEW} | Demo run 3 | x | planned | - |\n`);
+  return dir;
+}
+
+test("req-002-draft-facts: the drafts name the newest archive, its PR, the version, the backlog, and the row", (t) => {
+  const dir = factRepo(t);
+  const r = draft(dir);
+  assert.equal(r.status, 0, r.stderr);
+  const disc = read(dir, "discovery.md");
+  assert.match(disc, /^\| Detection signal \| `the pack source sits beside plan\/_archive\/0000008-latest-2026-12-04` \|$/m);
+  assert.match(disc, /^\| Git pre-flight \| `feat\/0000009-demo-run-3 starts at origin\/main \(PR #41\) plus its merge record` \|$/m);
+  assert.match(disc, /^- Current version: `product\.yml` reads `0\.7\.0`\.$/m);
+  assert.match(disc, /^- Prior features: `0000008-latest` \(2026-12-04\) shipped the last row\.$/m);
+  assert.match(disc, /^- Backlog: none open\.$/m);
+  assert.match(read(dir, "design.md"), /signal: pack source beside the 0000008 archive/);
+  assert.match(read(dir, "feature-brief.md"), /from roadmap row 12 and/);
+  assert.doesNotMatch(r.stdout, /Review: [^\n]*(Detection signal|Git pre-flight|Prior features|Backlog:|Adoption mode)/);
+});
+
+test("req-002-draft-facts: a prose breach in a draft prints as a Review line", (t) => {
+  const dir = factRepo(t);
+  const r = draft(dir);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^Review: plan\/current\/discovery\.md:\d+ sentence-length/m);
+});

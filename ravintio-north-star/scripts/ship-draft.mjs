@@ -20,6 +20,7 @@ import { basename, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { roadmapRow } from './run-facts.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REVIEW_CAP = 20;
@@ -74,6 +75,7 @@ function draft(from) {
     .replace(exact(oldId), '\u0000A').replace(exact(oldId.slice(8)), '\u0000B')
     .split('\u0000A').join(fid).split('\u0000B').join(fid.slice(8));
   const reviews = [];
+  let titleCheck = false;
   const write = (target, text) => {
     if (existsSync(target)) return console.log(`kept ${target}`);
     mkdirSync(dirname(target), { recursive: true });
@@ -81,7 +83,7 @@ function draft(from) {
     console.log(`wrote ${target}`);
     text.split('\n').forEach((line, i) => {
       const ids = line.match(/(?<!\d)\d{7}(?!\d)/g) ?? [];
-      if (ids.some((id) => id !== fid.slice(0, 7))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
+      if (ids.some((id) => id !== fid.slice(0, 7)) || (titleCheck && line.startsWith('**Feature:**'))) reviews.push(`Review: ${target}:${i + 1}: ${line.trim().slice(0, 120)}`);
     });
   };
 
@@ -92,6 +94,10 @@ function draft(from) {
       .replace(/^\*\*PR:\*\*.*$/m, PENDING);
     if (version) text = text.replace(/^\*\*Version:\*\* .*$/m, `**Version:** ${version}`);
     else console.log('Version: no "Version: a to b" line in plan/current/design.md. Set it by hand');
+    // The title comes from the roadmap row, or a Review line names it (0000080, ADR-0066).
+    const row = roadmapRow('.', fid);
+    if (row) text = text.replace(/^\*\*Feature:\*\* .*$/m, `**Feature:** ${row.title}`);
+    else titleCheck = true;
     write(join('plan/changelog', `${fid}-${day}.md`), text);
   } else {
     console.log(`Changelog: none for ${oldId}. Write it by hand`);
