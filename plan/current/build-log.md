@@ -35,3 +35,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 225 passed, 0 failed, 1 skipped (2026-12-10T02:12:55Z)
+- Backlog pickup: 0000075 pulled in (it is this row) (2026-12-10T02:12:55Z)
+- Track: light (one hook change, its tests, and two doc lines) (2026-12-10T02:12:55Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: the hook lets a stop through while a launched subagent has no task notification yet (2026-12-10T02:12:55Z)
+- P0 exchange (acceptance): Q: acceptance check / A: hook tests for a pending launch, a finished launch, and no launch, plus the full suite (2026-12-10T02:12:55Z)
+- P0 exchange (version): Q: version bump / A: 0.25.0 to 0.26.0, the minor feature-run default (2026-12-10T02:12:55Z)
