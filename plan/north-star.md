@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -29,6 +29,8 @@ Then fix every outstanding item from the 0000058 review and the backlog, and mea
 - Repeat the re-measure, so two runs show the normal spread.
 
 Then stop the loop from ending a turn while a planned or active roadmap row remains (backlog 0000069). Re-measure the same small run in a session started after `/clear`, so the mean compares with 0000058. Then read file ranges in place of whole files (backlog 0000070), and re-measure again after `/clear`.
+
+Then let the `loop-continue` hook allow a turn that waits on a subagent (backlog 0000075). Then cut the responses that P0 takes in the small run. In 0000074, P0 took 28 of the 62 responses. Re-measure the same small run after `/clear`.
 
 ## Limits
 
