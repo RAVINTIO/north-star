@@ -86,3 +86,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, inline, none, 2026-12-10T04:39:04Z)
 - Tests run: REQ-001: consumer-suite, housekeeping, response-cut, loop-continue, p0-draft, north-star, ci-pack-tests (57 passed) (2026-12-10T04:39:05Z)
 - Deviation: REQ-001 tests live in the new consumer-suite.test.mjs, which U1 creates and U3 extends (2026-12-10T04:39:05Z)
+- RED: U2 (2026-12-10T04:39:45Z)
+- GREEN: U2 (2026-12-10T04:40:38Z)
+- Done: U2 (code, inline, none, 2026-12-10T04:40:38Z)
+- Tests run: REQ-003: archive-log-check.test.mjs (6 passed). Every archived log in this repo passes (2026-12-10T04:40:38Z)
+- Rework: REQ-003 (U2): the existing check 13 test used an archive path, so it now uses plan/current, where check 13 still applies (2026-12-10T04:40:38Z)
