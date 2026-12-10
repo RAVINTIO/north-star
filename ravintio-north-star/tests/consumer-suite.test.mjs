@@ -36,6 +36,8 @@ test("req-002-consumer-suite-test: the pack suite passes in a consumer repo", { 
   writeFileSync(join(dir, "docs/adr/0008-local-viewport.md"), "# ADR-0008\n");
   mkdirSync(join(dir, ".github/workflows"), { recursive: true });
   writeFileSync(join(dir, ".github/workflows/ravintio.yml"), "name: local copy\n");
+  // Setup adds the pack's ignore lines to a consumer's root .gitignore.
+  cpSync(join(PACK, ".gitignore"), join(dir, ".gitignore"));
   const env = { ...process.env, ...GIT_ENV, RAVINTIO_CONSUMER_RUN: "1" };
   // The outer runner sets NODE_TEST_CONTEXT, which would turn the copy's runner into a child.
   delete env.NODE_TEST_CONTEXT;
