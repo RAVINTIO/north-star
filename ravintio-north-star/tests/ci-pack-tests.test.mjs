@@ -28,7 +28,8 @@ test("req-001-pack-tests-job: the pack-tests job runs the pack suite", () => {
 
 test("req-001-pack-tests-job: the job skips the close event and reads the repo only", () => {
   const j = job(workflow(), "pack-tests");
-  assert.match(j, /if: github\.event_name == 'pull_request' && github\.event\.action != 'closed'\n/);
+  // 0000091: the job also runs on a push, so a PR guard in a consumer can't hide a failure.
+  assert.match(j, /if: github\.event_name == 'push' \|\| \(github\.event_name == 'pull_request' && github\.event\.action != 'closed'\)\n/);
   assert.match(j, /permissions:\n\s+contents: read\n/);
   assert.doesNotMatch(j, /: write/);
 });
