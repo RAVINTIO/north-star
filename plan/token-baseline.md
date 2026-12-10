@@ -488,3 +488,50 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - One Stop hook block while a Monitor watched the suite.
   - One `block-forced-add` block, for a `git add` in a shell loop.
 - The `--until` time is the measure time. Row 38 repeats this run after `/clear`.
+
+## Re-measure: 0000087-remeasure-run-11
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run begins after `/clear` and repeats 0000086 with no pack change between (ADR-0063). ADR-0056 adds the total with `--until`.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000087-remeasure-run-11` |
+| PR | [#48](https://github.com/RAVINTIO/ravintio-north-star/pull/48) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` |
+| Run window | `2026-12-10T22:34:48Z` to `2026-12-10T22:39:17Z` |
+| Measured | `2026-12-10T22:39:49Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000087-remeasure-run-11-2026-12-10/build-log.md`, then the same with `--until now` |
+| Sessions | One main session. The run dispatched no subagent |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 30 | 918974 | 23539 | 942543 | 15 |
+| P1 | 8 | 305711 | 5725 | 311444 | 4 |
+| P2 | 14 | 580987 | 6558 | 587559 | 7 |
+| P3 | 10 | 447453 | 7289 | 454752 | 5 |
+| P4 | 20 | 1004835 | 12518 | 1017373 | 10 |
+| Total | 82 | 3257960 | 55629 | 3313671 | 41 |
+| post-merge (with `--until`) | 8 | 422236 | 2083 | 424327 | 4 |
+| Total with `--until` | 90 | 3680196 | 57712 | 3737998 | 45 |
+
+### Change from the baseline and the clean re-measures
+
+| Measure | Baseline | 0000058 | 0000072 | 0000074 | 0000078 | 0000086 | This run | Change from baseline | Change from 0000058 | Change from 0000072 | Change from 0000074 | Change from 0000078 | Change from 0000086 |
+|---------|----------|---------|---------|---------|---------|---------|----------|----------------------|---------------------|---------------------|---------------------|---------------------|---------------------|
+| Total input tokens | 6180115 | 3133422 | 4142716 | 5387130 | 4383097 | 4513636 | 3313671 | -2866444 (-46.4%) | +180249 (+5.8%) | -829045 (-20.0%) | -2073459 (-38.5%) | -1069426 (-24.4%) | -1199965 (-26.6%) |
+| Responses | 61 | 35 | 45 | 62 | 50 | 51 | 41 | -20 (-32.8%) | +6 (+17.1%) | -4 (-8.9%) | -21 (-33.9%) | -9 (-18.0%) | -10 (-19.6%) |
+| Mean tokens per response | 101313 | 89526 | 92060 | 86889 | 87662 | 88503 | 80821 | -20492 (-20.2%) | -8705 (-9.7%) | -11239 (-12.2%) | -6068 (-7.0%) | -6841 (-7.8%) | -7682 (-8.7%) |
+| Mean with `--until` | 101313 | 89526 | 93744 | 90983 | 89890 | 90168 | 83067 | -18246 (-18.0%) | -6459 (-7.2%) | -10677 (-11.4%) | -7916 (-8.7%) | -6823 (-7.6%) | -7101 (-7.9%) |
+
+### Notes
+
+- The session began after `/clear`, and no pack change landed after 0000086. The mean fell by 8.7% from 0000086, to 20.2% below the baseline.
+- The gap of 8.7% between two runs of the same pack is the spread. A later cut smaller than this gap does not show in one run.
+- P0 used 15 responses, the same as 0000086.
+- P1 to P3 used 16 responses against 26 in 0000086. P2 and P3 each ran the full suite in the foreground, in one response.
+- Three responses fixed avoidable errors:
+  - Two `prose-check.mjs` calls without `check`.
+  - One edit to remove times that `build-log-phase.mjs line` added twice.
+- The `--until` time is the measure time. Row 39 changes the pack next, and row 40 measures it.

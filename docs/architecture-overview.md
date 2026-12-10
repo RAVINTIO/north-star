@@ -73,4 +73,4 @@ On request, the `ravintio-workflow-review` skill checks archived runs against th
 - ADR-0010: the loop ends with a report.
 - ADR-0011: CI allows the host PR footer on cloud session branches only.
 - ADR-0046: skill bodies and the boot template hold rules and steps only. ADRs keep the reasons.
-- ADR-0049 to ADR-0056: review fixes to the loop and its checks. `docs/decisions-index.md` lists each one.
+- ADR-0049 to ADR-0072: review fixes and token cuts, such as one short light-run section.

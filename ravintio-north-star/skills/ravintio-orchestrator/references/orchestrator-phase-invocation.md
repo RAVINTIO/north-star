@@ -8,6 +8,7 @@ Conventions for every downstream phase:
 
 - <!-- rule: phase-build-log-first --> **Build log first:** the `next` command below opens each block before any phase work (Hard Limit 9). `build-log-phase.mjs open {n} --skills {skills}` opens one alone. It writes the `### P<n>: {Phase Name}` block and refuses while another block is open. Add a log line with `build-log-phase.mjs line {text}`.
 - <!-- rule: phase-load-skill --> **Load the phase skill before acting.** Read it in full first. Load it in the same response as the `open` command, because the skill load needs no output from that command.
+- <!-- rule: phase-light-run --> **Light run:** on `Track: light`, follow the `Light run: P1 to P4` section of `orchestrator-light-discovery.md` in place of `ravintio-plan`, `ravintio-implement`, `ravintio-validate-and-accept`, and `ravintio-ship`. If a check fails, a hook blocks, or the run needs a subagent, load that phase's skill and follow it from there (ADR-0072).
 - <!-- rule: phase-commit-artifacts --> **Commit** all new artifacts before the phase ends.
 - <!-- rule: phase-push-cadence --> **Push cadence:** push the feature branch at each phase end. A failed push is an exception stop (see Exception Stops).
 - <!-- rule: phase-skills-inbox --> **Skills inbox:** re-check at each transition.
