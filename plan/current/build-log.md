@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 245 passed, 0 failed, 1 skipped (2026-12-10T04:53:51Z)
+- Backlog pickup: no open entry (2026-12-10T04:53:51Z)
+- Track: standard (one new script and the ship skill text) (2026-12-10T04:53:51Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: ship-draft drafts the P4 records from a like run and writes the PR request (2026-12-10T04:53:58Z)
+- P0 exchange (acceptance): Q: acceptance check / A: script tests, a live PR mode run at this run's P4, and the skill body cap (2026-12-10T04:53:58Z)
+- P0 exchange (version): Q: version bump / A: 0.30.0 to 0.31.0, the minor feature-run default (2026-12-10T04:53:58Z)
+- Scope Lock (happy): drafts from the like run, Review lines fixed, one command writes the PR request [source: agent] (2026-12-10T04:53:58Z)
+- Scope Lock (first-run): with no like run, the agent writes the records by hand and uses the PR mode [source: agent] (2026-12-10T04:53:58Z)
+- Scope Lock (error): the PR mode refuses on attribution or a credential pattern and writes no file [source: agent] (2026-12-10T04:53:58Z)
+- Scope Lock (continuity): the drafts sit in plan, so resume detection reads them [source: agent] (2026-12-10T04:53:58Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T04:53:58Z)
+- Design confirmed: agent (2026-12-10T04:53:58Z)
