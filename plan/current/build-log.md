@@ -35,3 +35,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone, 258 passed, 0 failed, 1 skipped (2026-12-10T05:10:06Z)
+- Backlog pickup: no open entry (2026-12-10T05:10:06Z)
+- Track: standard (two script changes and two text changes) (2026-12-10T05:10:06Z)
+- P0 exchange (behaviour): Q: expected behaviour / A: none of the four errors costs a response (2026-12-10T05:10:06Z)
+- P0 exchange (acceptance): Q: acceptance check / A: script tests, the boot test, and live use in this run (2026-12-10T05:10:06Z)
+- P0 exchange (version): Q: version bump / A: 0.32.0 to 0.33.0, the minor feature-run default (2026-12-10T05:10:06Z)
+- Scope Lock (happy): one confirm command, no GREEN refusal, and literal paths [source: agent] (2026-12-10T05:10:06Z)
+- Scope Lock (first-run): with no design.md, confirm refuses and writes nothing [source: agent] (2026-12-10T05:10:07Z)
+- Scope Lock (error): a test clock in the same second still refuses [source: agent] (2026-12-10T05:10:07Z)
+- Scope Lock (continuity): the stamp sits in design.md for resume detection [source: agent] (2026-12-10T05:10:07Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T05:10:07Z)
+- Design confirmed: agent (2026-12-10T05:10:07Z)
