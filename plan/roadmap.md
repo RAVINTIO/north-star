@@ -37,7 +37,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 23 | 0000073-read-ranges | Read ranges | The agent reads a line range in place of a whole file | shipped | [#29](https://github.com/RAVINTIO/ravintio-north-star/pull/29) |
 | 24 | 0000074-remeasure-run-8 | Eighth re-measure run | The same small run after `/clear`, after the read-range rule | shipped | [#30](https://github.com/RAVINTIO/ravintio-north-star/pull/30) |
 | 25 | 0000076-subagent-wait | Subagent wait | The `loop-continue` hook lets a turn end while it waits on a background subagent (backlog 0000075) | shipped | [#33](https://github.com/RAVINTIO/ravintio-north-star/pull/33) |
-| 26 | 0000077-p0-response-cut | P0 response cut | The small run's P0 takes fewer responses than the 28 in 0000074 | planned | - |
+| 26 | 0000077-p0-response-cut | P0 response cut | The small run's P0 takes fewer responses than the 28 in 0000074 | active | - |
 | 27 | 0000078-remeasure-run-9 | Ninth re-measure run | The same small run after `/clear`, after both changes | planned | - |
 
 ## Change log
@@ -103,3 +103,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T02:11:47Z: Rows 25 to 27 added from the extended north star (ADR-0060).
 - 2026-12-10T02:11:50Z: 0000076-subagent-wait set to active (first planned row).
 - 2026-12-10T02:18:48Z: 0000076-subagent-wait set to shipped (PR 33 squashed into main).
+- 2026-12-10T02:18:51Z: 0000077-p0-response-cut set to active (first planned row).
