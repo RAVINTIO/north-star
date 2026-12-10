@@ -40,8 +40,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 26 | 0000077-p0-response-cut | P0 response cut | The small run's P0 takes fewer responses than the 28 in 0000074 | shipped | [#34](https://github.com/RAVINTIO/ravintio-north-star/pull/34) |
 | 27 | 0000078-remeasure-run-9 | Ninth re-measure run | The same small run after `/clear`, after both changes | shipped | [#35](https://github.com/RAVINTIO/ravintio-north-star/pull/35) |
 | 28 | 0000090-consumer-pack-tests | Consumer pack tests | `pack-tests` passes in a repo that imports the pack, and the archive log check reads only a run's own commits | shipped | [#38](https://github.com/RAVINTIO/ravintio-north-star/pull/38) |
-| 29 | 0000091-pack-suite-on-main | Pack suite on main | The pack workflow runs the full pack suite on each push to `main`, so a PR guard can't hide a failure | active | - |
-| 30 | 0000079-ship-draft | Ship draft | P4 drafts the changelog, build report, and PR body from a like run, so the small run's P4 takes fewer than 12 responses | planned | - |
+| 29 | 0000091-pack-suite-on-main | Pack suite on main | The pack workflow runs the full pack suite on each push to `main`, so a PR guard can't hide a failure | shipped | [#39](https://github.com/RAVINTIO/ravintio-north-star/pull/39) |
+| 30 | 0000079-ship-draft | Ship draft | P4 drafts the changelog, build report, and PR body from a like run, so the small run's P4 takes fewer than 12 responses | active | - |
 | 31 | 0000080-p0-draft-facts | P0 draft facts | `p0-draft.mjs` fills the facts `run-start.mjs` prints and passes the prose check, so P0 needs no fix of a stale fact | planned | - |
 | 32 | 0000081-error-cuts | Error cuts | The four avoidable errors of 0000078 no longer cost a response | planned | - |
 | 33 | 0000082-p1-p3-draft | P1 and P3 draft | P1 and P3 draft their artifacts from a like run | planned | - |
@@ -125,3 +125,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T04:37:50Z: Row 29, 0000091-pack-suite-on-main, added from the human's consumer report (ADR-0064). Row 28 gains the archive log check fix.
 - 2026-12-10T04:46:50Z: 0000090-consumer-pack-tests set to shipped (PR 38 squashed into main).
 - 2026-12-10T04:46:56Z: 0000091-pack-suite-on-main set to active (first planned row).
+- 2026-12-10T04:52:11Z: 0000091-pack-suite-on-main set to shipped (PR 39 squashed into main).
+- 2026-12-10T04:52:18Z: 0000079-ship-draft set to active (first planned row).
