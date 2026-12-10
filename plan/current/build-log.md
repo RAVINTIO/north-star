@@ -66,3 +66,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Requirement change: additive: a sixth source-repo test, the archive log check range (REQ-003), and roadmap row 29 (2026-12-10T04:37:26Z)
 - Complete: P1 (2026-12-10T04:38:22Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T04:38:27Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-10T04:38:43Z)
+- GREEN: U1 (2026-12-10T04:39:04Z)
+- Done: U1 (code, inline, none, 2026-12-10T04:39:04Z)
+- Tests run: REQ-001: consumer-suite, housekeeping, response-cut, loop-continue, p0-draft, north-star, ci-pack-tests (57 passed) (2026-12-10T04:39:05Z)
+- Deviation: REQ-001 tests live in the new consumer-suite.test.mjs, which U1 creates and U3 extends (2026-12-10T04:39:05Z)
