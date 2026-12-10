@@ -70,9 +70,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T05:24:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T05:26:25Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `86` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -83,3 +83,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T05:25:51Z)
 - Done: U1 (code, inline, none, 2026-12-10T05:25:51Z)
 - Tests run: REQ-001: phase-block.test.mjs (14 passed) (2026-12-10T05:25:51Z)
+- RED: U2 (2026-12-10T05:25:52Z)
+- GREEN: U2 (2026-12-10T05:26:03Z)
+- Done: U2 (content, inline, none, 2026-12-10T05:26:03Z)
+- Tests run: full suite: 273 passed, 0 failed (2026-12-10T05:26:25Z)
+- Complete: P2 (2026-12-10T05:26:25Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T05:26:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
