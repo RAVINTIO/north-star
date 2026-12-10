@@ -75,6 +75,7 @@
 | [ADR-0067](adr/0067-error-cuts.md) | A confirm command, a GREEN wait, and a boot shell line | accepted |
 | [ADR-0068](adr/0068-phase-drafts.md) | p0-draft.mjs drafts the P1 files and the P3 reports | accepted |
 | [ADR-0069](adr/0069-phase-next.md) | build-log-phase.mjs next closes one phase and opens the next | accepted |
+| [ADR-0070](adr/0070-meter-loop-tail.md) | The meter takes --until now, and the report meters the loop tail | accepted |
 
 ## Status key
 
