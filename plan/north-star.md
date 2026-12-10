@@ -32,6 +32,8 @@ Then stop the loop from ending a turn while a planned or active roadmap row rema
 
 Then let the `loop-continue` hook allow a turn that waits on a subagent (backlog 0000075). Then cut the responses that P0 takes in the small run. In 0000074, P0 took 28 of the 62 responses. Re-measure the same small run after `/clear`.
 
+First make `pack-tests` pass in a repo that imports the pack. Three of its tests fail there.
+
 Then cut the responses the small run still takes. In 0000078, P4 took 12 of the 50 responses, and five responses fixed avoidable errors:
 
 - Draft the P4 changelog, build report, and PR body from a like run.
