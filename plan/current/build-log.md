@@ -83,3 +83,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T05:31:07Z)
 - Done: U1 (code, inline, none, 2026-12-10T05:31:07Z)
 - Tests run: REQ-001: token-meter.test.mjs (13 passed) (2026-12-10T05:31:07Z)
+- RED: U2 (2026-12-10T05:31:08Z)
+- GREEN: U2 (2026-12-10T05:31:12Z)
+- Done: U2 (content, inline, none, 2026-12-10T05:31:12Z)
+- Tests run: REQ-002: loop-tail.test.mjs (1 passed) (2026-12-10T05:31:12Z)
