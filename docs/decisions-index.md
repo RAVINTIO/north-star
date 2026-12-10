@@ -76,6 +76,7 @@
 | [ADR-0068](adr/0068-phase-drafts.md) | p0-draft.mjs drafts the P1 files and the P3 reports | accepted |
 | [ADR-0069](adr/0069-phase-next.md) | build-log-phase.mjs next closes one phase and opens the next | accepted |
 | [ADR-0070](adr/0070-meter-loop-tail.md) | The meter takes --until now, and the report meters the loop tail | accepted |
+| [ADR-0071](adr/0071-subagent-live-check.md) | A run waits on a real background subagent, and a test keeps the real line shapes | proposed |
 
 ## Status key
 
