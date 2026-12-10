@@ -1,7 +1,7 @@
 ---
 title: "ADR 0069: Phase next"
 summary: "build-log-phase.mjs next closes one phase and opens the next in one call."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
