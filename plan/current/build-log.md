@@ -35,3 +35,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Track: light (a one-line doc change, the re-measure row). Baseline started 2026-12-10T22:35:32Z in a clean clone, output in the scratchpad: 277 tests, 0 failures. Backlog: none open. Skills inbox: empty. |
+- Design confirmed: agent (2026-12-10T22:35:41Z)
