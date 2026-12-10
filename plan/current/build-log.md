@@ -102,3 +102,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- OS gap: local macos, CI ubuntu (2026-12-10T22:31:07Z)
+- Tests run: clean clone: 276 passed, 0 failed, 1 skipped, no new baseline failure (2026-12-10T22:31:07Z)
+- Docs edit pass: token-meter.md, 1 line, inline, 1 cycle, prose-check exit 0 (2026-12-10T22:31:07Z)
