@@ -1,7 +1,7 @@
 ---
 title: "ADR 0071: Subagent live check"
 summary: "A run waits on a real background subagent, and a test keeps the real line shapes."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
