@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T04:52:18Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T04:53:59Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `101` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -47,3 +47,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (continuity): the drafts sit in plan, so resume detection reads them [source: agent] (2026-12-10T04:53:58Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-10T04:53:58Z)
 - Design confirmed: agent (2026-12-10T04:53:58Z)
+- Complete: P0 (2026-12-10T04:53:59Z)
