@@ -4,25 +4,19 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-10T23:04:49Z
+**Achieved:** 2026-12-12T03:04:32Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Thirteen more features shipped, as PRs #38 to #50:
-
-- Two make `pack-tests` pass in a repo that imports the pack.
-- Seven cut the responses of the small run.
-- One cuts the fixed context of a light run.
-- Three re-measure the small run after `/clear`.
+One more feature shipped, as PR #52. The human asked for a re-measure after the agent marked the goal achieved. Row 41 repeats 0000089 after `/clear`, with no pack change between.
 
 The results:
 
-- Rows 30 to 36 draft P0, P1, P3, and P4 from a like run, cut four avoidable errors, and meter the loop tail.
-- Row 39 adds a light-run section that replaces the four phase skills in a light run.
-- In 0000089, the run used 34 responses against 50 in 0000078 and 41 in 0000087.
-- The total fell to 2,602,639, which is 57.9% below the baseline.
-- The mean per response fell to 76,548. It sits 24.4% below the baseline of 101,313.
+- In 0000092, the run used 38 responses against 34 in 0000089.
+- The total rose to 3,003,591, which is 51.4% below the baseline.
+- The mean per response rose 3.3%, to 79,042. It sits 22.0% below the baseline of 101,313.
+- The pair 0000089 and 0000092 puts the light-run mean near 77,800, about 4% below 0000087.
 
 `plan/token-baseline.md` holds the baseline and each re-measure.
 
@@ -70,6 +64,7 @@ The results:
 | 38 | 0000087-remeasure-run-11 | Eleventh re-measure run | [#48](https://github.com/RAVINTIO/ravintio-north-star/pull/48) | 0.39.0 |
 | 39 | 0000088-light-context | Light context | [#49](https://github.com/RAVINTIO/ravintio-north-star/pull/49) | 0.40.0 |
 | 40 | 0000089-remeasure-run-12 | Twelfth re-measure run | [#50](https://github.com/RAVINTIO/ravintio-north-star/pull/50) | 0.41.0 |
+| 41 | 0000092-remeasure-run-13 | Thirteenth re-measure run | [#52](https://github.com/RAVINTIO/ravintio-north-star/pull/52) | 0.42.0 |
 
 ## Measurements
 
@@ -88,6 +83,7 @@ The results:
 | 0000086 after rows 28 to 36 | 4513636 | 51 | 88503 | -27.0% | -12.6% |
 | 0000087, a repeat of 0000086 | 3313671 | 41 | 80821 | -46.4% | -20.2% |
 | 0000089 after the light-run section | 2602639 | 34 | 76548 | -57.9% | -24.4% |
+| 0000092, a repeat of 0000089 | 3003591 | 38 | 79042 | -51.4% | -22.0% |
 
 The 0000054 session began after `/clear`, and the 0000051 session carried a compacted summary. The meter cannot split the fall in the mean between that difference and the context cut.
 
@@ -102,6 +98,8 @@ The 0000078 session also began after `/clear`. It follows two fixes, so the chan
 The 0000086 and 0000087 sessions ran the same pack after `/clear`. Their means differ by 8.7%, which is the spread between two runs.
 
 The 0000089 session follows the light-run section alone. Its mean fell 5.3% from 0000087, which is inside the spread. Its response count fell from 41 to 34.
+
+The 0000092 session repeats 0000089 with no pack change between. Its mean rose 3.3%, which is inside the 8.7% spread. P0 took 16 responses against 12, because the draft held 9 stale facts.
 
 ## Decisions
 
@@ -162,3 +160,5 @@ The 0000089 session follows the light-run section alone. Its mean fell 5.3% from
 - Row 14, 0000068, came from a bug report the human filed mid-run. The agent put it before the remaining fixes.
 - Row 17 did not close backlog 0000056 when it picked it up. The loop-end commit closes it.
 - The overview and the decisions index both hit their word caps. ADR-0053 raised the index cap, and row 18 folded eight ADR lines in the overview into one.
+- Row 41 came from a chat request, not from an edit of the north star by the human. The agent wrote the goal line and set the status to `active`.
+- Row 41 held an empty PR cell in place of `-`, so `post-squash.mjs` refused once. The agent fixed the cell and ran the script again.
