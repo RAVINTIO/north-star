@@ -44,6 +44,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-12T03:00:21Z` |
+| End | `2026-12-12T03:00:41Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `20` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator (light run) |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Complete: P1 (2026-12-12T03:00:41Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-12T03:00:41Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
@@ -53,3 +69,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-12T03:00:49Z)
+- GREEN: U1 (2026-12-12T03:00:50Z)
+- Done: U1 (content, inline, none, 2026-12-12T03:00:50Z)
+- RED: U2 (2026-12-12T03:00:50Z)
+- GREEN: U2 (2026-12-12T03:00:51Z)
+- Done: U2 (content, inline, none, 2026-12-12T03:00:51Z)

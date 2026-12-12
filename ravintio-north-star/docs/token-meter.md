@@ -30,6 +30,7 @@ A re-measure after two pack changes measures them together, so its record names 
 A re-measure after a block of pack changes names the roadmap rows it covers, as 0000086 names rows 28 to 36 (ADR-0060).
 A repeat re-measure with no pack change between shows the spread alone, as 0000087 repeats 0000086 (ADR-0063).
 A re-measure after a context cut measures that cut alone, as 0000089 measures the light-run section from 0000088 (ADR-0072).
+A repeat after a context cut shows the spread at the lower context, as 0000092 repeats 0000089 (ADR-0063).
 Each re-measure plan names `U1 (living docs)` with `none` in its Writes cell because the run changes no doc (ADR-0053).
 
 ## What the script does
