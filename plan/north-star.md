@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -45,6 +45,8 @@ Then cut the responses the small run still takes. In 0000078, P4 took 12 of the 
 - Run the subagent wait from 0000076 live once.
 
 Re-measure the same small run after `/clear`, twice, so the pair shows the spread. Then lower the fixed context that each response of a light-track run re-reads, and re-measure once more after `/clear`.
+
+Then re-measure the same small run once more after `/clear`, with no pack change since 0000089, so the record adds a point to the spread.
 
 ## Limits
 
