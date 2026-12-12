@@ -583,3 +583,52 @@ ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run
   - One `merge-guard` block, for a merge chained after `git checkout --detach`.
   - One edit to reword the drafted story line in the requirement.
 - The post-merge row holds the merge record and this record, up to the measure time. No later run starts, and the loop-end line follows this record.
+
+## Re-measure: 0000092-remeasure-run-13
+
+ADR-0039 sets this section, and ADR-0044 adds the mean per response row. The run begins after `/clear` and repeats 0000089 with no pack change between (ADR-0063). ADR-0056 adds the total with `--until`.
+
+| Field | Value |
+|-------|-------|
+| Feature | `0000092-remeasure-run-13` |
+| PR | [#52](https://github.com/RAVINTIO/ravintio-north-star/pull/52) |
+| Change | One added line in `ravintio-north-star/docs/token-meter.md` |
+| Run window | `2026-12-12T02:59:09Z` to `2026-12-12T03:03:13Z` |
+| Measured | `2026-12-12T03:03:49Z` |
+| Command | `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/0000092-remeasure-run-13-2026-12-12/build-log.md`, then the same with `--until 2026-12-12T03:03:49Z` |
+| Sessions | One main session. The run dispatched no subagent |
+
+### Input tokens
+
+| Phase | Uncached | Cache read | Cache write | Total | Responses |
+|-------|----------|------------|-------------|-------|-----------|
+| P0 | 32 | 1101714 | 18150 | 1119896 | 16 |
+| P1 | 10 | 395406 | 2893 | 398309 | 5 |
+| P2 | 8 | 326402 | 2483 | 328893 | 4 |
+| P3 | 10 | 423700 | 3607 | 427317 | 5 |
+| P4 | 16 | 722804 | 6356 | 729176 | 8 |
+| Total | 76 | 2970026 | 33489 | 3003591 | 38 |
+| post-merge (with `--until`) | 14 | 660389 | 3009 | 663412 | 7 |
+| Total with `--until` | 90 | 3630415 | 36498 | 3667003 | 45 |
+
+### Change from the baseline and the clean re-measures
+
+| Measure | Baseline | 0000058 | 0000072 | 0000074 | 0000078 | 0000086 | 0000087 | 0000089 | This run | Change from baseline | Change from 0000058 | Change from 0000072 | Change from 0000074 | Change from 0000078 | Change from 0000086 | Change from 0000087 | Change from 0000089 |
+|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|
+| Total input tokens | 6180115 | 3133422 | 4142716 | 5387130 | 4383097 | 4513636 | 3313671 | 2602639 | 3003591 | -3176524 (-51.4%) | -129831 (-4.1%) | -1139125 (-27.5%) | -2383539 (-44.2%) | -1379506 (-31.5%) | -1510045 (-33.5%) | -310080 (-9.4%) | +400952 (+15.4%) |
+| Responses | 61 | 35 | 45 | 62 | 50 | 51 | 41 | 34 | 38 | -23 (-37.7%) | +3 (+8.6%) | -7 (-15.6%) | -24 (-38.7%) | -12 (-24.0%) | -13 (-25.5%) | -3 (-7.3%) | +4 (+11.8%) |
+| Mean tokens per response | 101313 | 89526 | 92060 | 86889 | 87662 | 88503 | 80821 | 76548 | 79042 | -22271 (-22.0%) | -10484 (-11.7%) | -13018 (-14.1%) | -7847 (-9.0%) | -8620 (-9.8%) | -9461 (-10.7%) | -1779 (-2.2%) | +2494 (+3.3%) |
+| Mean with `--until` | 101313 | 89526 | 93744 | 90983 | 89890 | 90168 | 83067 | 79903 | 81489 | -19824 (-19.6%) | -8037 (-9.0%) | -12255 (-13.1%) | -9494 (-10.4%) | -8401 (-9.3%) | -8679 (-9.6%) | -1578 (-1.9%) | +1586 (+2.0%) |
+
+### Notes
+
+- The session began after `/clear`, and no pack change landed after 0000089. The mean rose by 3.3% from 0000089, to 22.0% below the baseline.
+- The rise sits inside the 8.7% spread between 0000086 and 0000087. The pair 0000089 and 0000092 puts the light-run mean near 77,800, about 4% below 0000087.
+- Before the Pipeline start, the session took 4 responses to extend the goal and add row 41. The meter window leaves them out.
+- P0 used 16 responses against 12 in 0000089. The P0 draft held 9 stale facts across 3 files, and the baseline suite ran inside P0 after the drafts.
+- P1 to P3 used 14 responses against 13 in 0000089. P4 used 8 against 9.
+- Three responses fixed avoidable errors:
+  - One prose-check failure, for a 26-word story line in the requirement.
+  - One `block-forced-add` block, for a `git add` with a shell variable in a loop.
+  - One `post-squash.mjs` refusal, because the new roadmap row held an empty PR cell in place of `-`. This one fell after the merge.
+- The post-merge row holds the merge record and this record, up to the measure time. No later run starts, and the loop-end line follows this record.
